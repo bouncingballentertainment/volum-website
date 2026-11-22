@@ -139,10 +139,11 @@ function sendCapiEvent(eventName, eventId, props) {
 }
 
 // Fire a Meta standard event (e.g. 'Lead'), mirroring plausibleEvent.
-function pixelEvent(name, props) {
+// Pass custom=true for a Meta custom event (fbq 'trackCustom').
+function pixelEvent(name, props, custom) {
   if (getConsent() !== 'accepted') return;
   const eventId = genEventId();
-  if (window.fbq) window.fbq('track', name, props || {}, { eventID: eventId });
+  if (window.fbq) window.fbq(custom ? 'trackCustom' : 'track', name, props || {}, { eventID: eventId });
   sendCapiEvent(name, eventId, props);
 }
 
@@ -479,6 +480,14 @@ function storeClick(store, slot) {
   plausibleEvent('Store_Click', { store: store, slot: slot });
   // Standard Lead event so Meta ads can optimize toward store clicks.
   pixelEvent('Lead', { content_name: 'store_click', store: store, slot: slot });
+  // Per-platform + combined custom events for Meta custom conversions.
+  // The nav "Download" button only scrolls, so it is not a store click here.
+  const perStore = store === 'play' ? 'PlayStoreClick' : store === 'appstore' ? 'AppStoreClick' : null;
+  if (perStore) {
+    const props = { store: store, slot: slot };
+    pixelEvent(perStore, props, true);
+    pixelEvent('StoreButtonClick', props, true);
+  }
 }
 
 function initStoreLinks() {
