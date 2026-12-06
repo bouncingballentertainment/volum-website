@@ -1,6 +1,11 @@
-# Volum
+# Volum (Volum: Gym & Workout Tracker)
 
-> Volum is a free gym tracker app for Android and iPhone that suggests your next weight, sets and reps using an on-device AI Coach (progressive overload). No account needed; workout data stays on your phone.
+> Volum is a free gym & workout tracker and offline workout log for Android and iPhone that suggests your next weight, sets and reps using an on-device AI Coach for progressive overload, strength training, and hypertrophy. No account needed; workout data stays on your phone.
+
+## Store Listings
+- English: Volum: Gym & Workout Tracker
+- Español (LatAm): Volum: Rutina de Gym y Pesas
+- Português (Brasil): Volum: Treino e Musculação
 
 ## Facts
 - Developer: Bouncing Ball Entertainment

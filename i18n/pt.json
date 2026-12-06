@@ -4,6 +4,8 @@
   "og_title": "Volum: App de musculação grátis com sobrecarga progressiva",
   "og_description": "Treino de musculação grátis com sobrecarga progressiva. O AI Coach do Volum, no seu celular, planeja peso, séries e repetições de cada treino. Android e iPhone, sem cadastro.",
   "schema_description": "O Volum é um app de musculação grátis para Android e iPhone que sugere seu próximo peso, séries e repetições com um AI Coach no seu celular. Não precisa de conta; seus dados de treino ficam no seu celular.",
+  "schema_alt_name": "Volum: Treino e Musculação",
+  "schema_feature_list": "Coach IA no celular para sobrecarga progressiva, ficha de treino offline, treinos prontos e personalizados, timer de descanso, recordes pessoais (PRs), gráficos de volume, supersets/drop sets/pirâmides, exportação em PDF",
   "nav_features": "Funcionalidades",
   "nav_how_it_works": "Como Funciona",
   "nav_real_results": "Resultados Reais",
