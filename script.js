@@ -506,7 +506,144 @@ function initStoreLinks() {
 }
 
 
-// Pillars (core features): chips + swipe track, one slow auto pass, pause button.
+// Hero pillars: 6 buttons under the CTAs drive the hero phone + caption.
+// One slow auto pass (only while visible, never after any touch), then it waits for the visitor.
+function initHeroPillars() {
+  const wrap = document.querySelector('.hero-pillars');
+  const frame = document.querySelector('.hero-screen-front');
+  if (!wrap || !frame) return;
+  const btns = Array.from(wrap.querySelectorAll('.hero-pbtn'));
+  const cap = wrap.querySelector('.hero-pcap');
+  const pauseBtn = wrap.querySelector('.hero-ppause');
+  if (btns.length !== 6 || !cap) return;
+  const capStrong = cap.querySelector('strong'), capNote = cap.querySelector('span');
+  const names = ['ai-coach', 'programs', 'privacy', 'build-your-own', 'watch', 'clean-design'];
+  const lang = document.documentElement.lang || 'en';
+  const shots = [];
+  const base = frame.querySelector('img');
+  if (!base) return;
+  base.classList.add('hero-shot', 'is-on');
+  shots[0] = base;
+  let active = 0, userTouched = false, paused = reduceMotion, passDone = false, heroVisible = false;
+  let timer = null, loaded = false, viewTimer = null;
+  const baseAlt = base.getAttribute('alt');
+  btns.forEach((b, i) => {
+    b.setAttribute('role', 'button');
+    b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+  });
+  const setPauseUi = () => {
+    if (!pauseBtn) return;
+    pauseBtn.textContent = paused ? '\u25B6' : '\u275A\u275A';
+    const label = paused ? pauseBtn.dataset.labelPlay : pauseBtn.dataset.labelPause;
+    pauseBtn.setAttribute('aria-label', label); pauseBtn.title = label;
+    pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+  };
+  if (pauseBtn && !reduceMotion) { pauseBtn.hidden = false; setPauseUi(); }
+
+  function loadShots() {
+    if (loaded) return;
+    loaded = true;
+    btns.forEach((b, i) => {
+      if (i === 0) return;
+      const img = new Image();
+      img.className = 'hero-shot';
+      img.decoding = 'async';
+      img.alt = b.dataset.alt || '';
+      img.width = 540; img.height = 900;
+      img.src = b.dataset.img;
+      shots[i] = img;
+      frame.appendChild(img);
+    });
+  }
+
+  function show(i, via) {
+    if (i === active) return;
+    if (!shots[i]) loadShots();
+    const prev = active;
+    active = i;
+    btns.forEach((b, k) => {
+      b.classList.toggle('is-active', k === i);
+      b.classList.remove('is-timing');
+      b.setAttribute('aria-pressed', k === i ? 'true' : 'false');
+    });
+    if (shots[prev]) shots[prev].classList.remove('is-on');
+    if (shots[i]) shots[i].classList.add('is-on');
+    capStrong.textContent = btns[i].dataset.cap;
+    capNote.textContent = btns[i].dataset.note;
+    cap.classList.remove('is-swap'); void cap.offsetWidth; cap.classList.add('is-swap');
+    if (via !== 'auto') { /* announce only after a real tap */ cap.setAttribute('aria-live', 'polite'); }
+    markViewed(i, via);
+  }
+
+  function markViewed(i, via) {
+    clearTimeout(viewTimer);
+    if (!heroVisible) return;
+    viewTimer = setTimeout(() => {
+      const auto = via === 'auto';
+      if (!auto) pillarsSeen.add(names[i]);
+      plausibleEvent('Pillar_Viewed', { pillar: names[i], via: auto ? 'hero_auto' : 'hero_' + via, placement: 'hero', language: lang });
+    }, 1000);
+  }
+
+  function stopAuto() {
+    userTouched = true;
+    clearTimeout(timer); timer = null;
+    btns.forEach(b => b.classList.remove('is-timing'));
+  }
+
+  function step() {
+    timer = null;
+    if (paused || userTouched || passDone || !heroVisible) return;
+    const next = active + 1;
+    if (next >= btns.length) {
+      passDone = true;
+      show(0, 'auto');
+      plausibleEvent('Hero_Pass_Done', { language: lang });
+      return;
+    }
+    show(next, 'auto');
+    arm();
+  }
+
+  function arm() {
+    if (timer || paused || userTouched || passDone || !heroVisible || reduceMotion) return;
+    btns[active].classList.add('is-timing');
+    timer = setTimeout(step, 2600);
+  }
+
+  btns.forEach((b, i) => {
+    b.addEventListener('click', (e) => {
+      e.preventDefault();
+      stopAuto();
+      show(i, 'chip');
+      plausibleEvent('Pillar_Tapped', { pillar: names[i], via: 'hero_chip', placement: 'hero', language: lang });
+    });
+  });
+  ['pointerdown', 'touchstart', 'keydown', 'wheel'].forEach(ev => wrap.addEventListener(ev, stopAuto, { passive: true }));
+  frame.addEventListener('pointerdown', stopAuto, { passive: true });
+
+  if (pauseBtn) {
+    pauseBtn.addEventListener('click', () => {
+      paused = !paused;
+      setPauseUi();
+      if (paused) { clearTimeout(timer); timer = null; btns.forEach(b => b.classList.remove('is-timing')); }
+      else if (!userTouched) { arm(); }
+    });
+  }
+
+  const hero = document.querySelector('.hero');
+  new IntersectionObserver((es) => {
+    heroVisible = es[0].isIntersecting;
+    if (heroVisible) { markViewed(active, 'view'); if (loaded) setTimeout(arm, 1500); }
+    else { clearTimeout(timer); timer = null; clearTimeout(viewTimer); if (!passDone && !userTouched) stopAuto(); }
+  }, { threshold: 0.35 }).observe(hero);
+
+  const kick = () => { loadShots(); if (heroVisible && !reduceMotion) setTimeout(arm, 1500); };
+  if (document.readyState === 'complete') setTimeout(kick, 300);
+  else window.addEventListener('load', () => setTimeout(kick, 300), { once: true });
+}
+
+// Pillars (core features): chips + swipe track (manual; the auto pass lives in the hero).
 // Events: Section_Viewed, Pillar_Viewed (on screen >= 1 s), Pillar_Tapped (real tap/swipe only).
 function initPillars() {
   const sec = document.getElementById('features');
@@ -514,15 +651,13 @@ function initPillars() {
   const track = sec.querySelector('.pillars-track');
   const panels = Array.from(sec.querySelectorAll('.pillar-panel'));
   const chips = Array.from(sec.querySelectorAll('.pillar-chip'));
-  const pauseBtn = sec.querySelector('.pillars-pause');
   if (!track || !panels.length || chips.length !== panels.length) return;
   sec.classList.add('pillars-js');
 
   const names = panels.map(p => p.dataset.pillar);
   const lang = document.documentElement.lang || 'en';
-  let active = 0, visible = false, userTouched = false, passDone = false, hovering = false;
-  let paused = reduceMotion, programmatic = false, autoTimer = null, viewTimer = null, progTimer = null;
-  if (pauseBtn) pauseBtn.hidden = reduceMotion;
+  let active = 0, visible = false;
+  let programmatic = false, viewTimer = null, progTimer = null;
 
   function markViewed(i, via) {
     clearTimeout(viewTimer);
@@ -530,7 +665,7 @@ function initPillars() {
     viewTimer = setTimeout(() => {
       if (pillarsSeen.has(names[i])) return;
       pillarsSeen.add(names[i]);
-      plausibleEvent('Pillar_Viewed', { pillar: names[i], via: via, language: lang });
+      plausibleEvent('Pillar_Viewed', { pillar: names[i], via: via, placement: 'features', language: lang });
     }, 1000);
   }
 
@@ -558,22 +693,10 @@ function initPillars() {
     setActive(i, byUser ? 'tap' : 'auto');
   }
 
-  function stopAuto() { userTouched = true; clearInterval(autoTimer); autoTimer = null; }
-
-  function startAuto() {
-    if (autoTimer || paused || userTouched || passDone || hovering || !visible || reduceMotion) return;
-    autoTimer = setInterval(() => {
-      const next = active + 1;
-      if (next >= panels.length) { passDone = true; clearInterval(autoTimer); autoTimer = null; return; }
-      goTo(next, false);
-    }, 4000);
-  }
-
   chips.forEach((chip, i) => {
     chip.addEventListener('click', () => {
-      stopAuto();
       goTo(i, true);
-      plausibleEvent('Pillar_Tapped', { pillar: names[i], via: 'chip', language: lang });
+      plausibleEvent('Pillar_Tapped', { pillar: names[i], via: 'chip', placement: 'features', language: lang });
     });
     chip.addEventListener('keydown', (e) => {
       const keys = { ArrowRight: 1, ArrowLeft: -1, Home: 'first', End: 'last' };
@@ -592,25 +715,11 @@ function initPillars() {
     raf = requestAnimationFrame(() => {
       const i = Math.max(0, Math.min(panels.length - 1, Math.round(track.scrollLeft / track.clientWidth)));
       if (programmatic || i === active) return;
-      stopAuto();
-      plausibleEvent('Pillar_Tapped', { pillar: names[i], via: 'swipe', language: lang });
+      plausibleEvent('Pillar_Tapped', { pillar: names[i], via: 'swipe', placement: 'features', language: lang });
       setActive(i, 'swipe');
     });
   }, { passive: true });
-  ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(ev => track.addEventListener(ev, stopAuto, { passive: true }));
-  sec.addEventListener('focusin', stopAuto);
-  sec.addEventListener('mouseenter', () => { hovering = true; clearInterval(autoTimer); autoTimer = null; });
-  sec.addEventListener('mouseleave', () => { hovering = false; startAuto(); });
   window.addEventListener('resize', () => { track.scrollTo({ left: active * track.clientWidth, behavior: 'auto' }); });
-
-  if (pauseBtn) {
-    pauseBtn.addEventListener('click', () => {
-      paused = !paused;
-      pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
-      pauseBtn.textContent = paused ? pauseBtn.dataset.labelPlay : pauseBtn.dataset.labelPause;
-      if (paused) { clearInterval(autoTimer); autoTimer = null; } else { startAuto(); }
-    });
-  }
 
   let firstView = true;
   new IntersectionObserver((es) => {
@@ -618,10 +727,8 @@ function initPillars() {
     if (visible) {
       if (firstView) { firstView = false; plausibleEvent('Section_Viewed', { section: 'pillars', language: lang }); }
       markViewed(active, 'view');
-      startAuto();
     } else {
       clearTimeout(viewTimer);
-      clearInterval(autoTimer); autoTimer = null;
     }
   }, { threshold: 0.4 }).observe(sec);
 }
@@ -754,6 +861,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initStoreOrder();
   initStoreLinks();
   initStickyCta();
+  initHeroPillars();
   initPillars();
 
   initPodiumCarousel();
