@@ -1831,7 +1831,10 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   .hero-pcap strong { font-size: 13px; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .hero-ppause { width: 36px; height: 36px; bottom: -6px; }
   /* Phone: bigger, cropped at the fold with a soft fade */
-  .hero-visual { margin-top: 10px; padding-top: 14px; }
+  /* Phone fades out at the bottom (frame + glow disappear into the page), like a scroll hint.
+     Extra top padding / negative margin keep the top glow from being clipped by the mask. */
+  .hero-visual { margin-top: -50px; padding-top: 74px;
+    -webkit-mask-image: linear-gradient(#000 calc(100% - 130px), transparent); mask-image: linear-gradient(#000 calc(100% - 130px), transparent); }
   /* Whole phone, no crop: frame matches the 540x900 screenshots so the sides are not cut */
   .hero-stage { width: 300px; height: calc(240px * 900 / 540 + 14px); }
   .hero-screen-front { width: 240px; left: 30px; aspect-ratio: 540 / 900; }
