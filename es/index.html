@@ -38,7 +38,7 @@
     "name": "Volum",
     "alternateName": "Volum: Rutina de Gym y Pesas",
     "description": "Volum es una app de gimnasio gratis para Android y iPhone que sugiere tu próximo peso, series y repeticiones con un AI Coach en tu celular. No necesitas cuenta; tus datos de entrenamiento se quedan en tu celular.",
-    "featureList": "Coach IA en tu celular para sobrecarga progresiva, registro de entrenamiento sin conexión, rutinas listas y personalizadas, temporizador de descanso, récords personales (PRs), gráficas de volumen, superseries/drop sets/pirámides, exportación en PDF",
+    "featureList": "AI Coach en tu celular para sobrecarga progresiva, programas listos para principiantes e intermedios, videos de los ejercicios, rutinas armadas por músculo, diseño limpio centrado en el entrenamiento, registro de entrenamiento sin conexión, temporizador de descanso, récords personales (PRs), gráficos de volumen, superseries/dropsets/pirámides, exportación a PDF",
     "operatingSystem": "Android, iOS",
     "applicationCategory": "HealthApplication",
     "inLanguage": "es",
@@ -60,12 +60,12 @@
       {
         "@type": "Question",
         "name": "¿Qué es Volum?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Volum es una app de gimnasio gratis para Android y iPhone que sugiere tu próximo peso, series y repeticiones con un AI Coach en tu celular. No necesitas cuenta; tus datos de entrenamiento se quedan en tu celular. El AI Coach funciona con reglas y se ejecuta en tu celular, sin nube." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Volum es una app de gimnasio gratis para Android y iPhone que sugiere tu próximo peso, series y repeticiones con un AI Coach en tu celular. No necesitas cuenta; tus datos de entrenamiento se quedan en tu celular. El AI Coach funciona con reglas y se ejecuta en tu celular." }
       },
       {
         "@type": "Question",
         "name": "¿Qué app te dice exactamente cuánto peso levantar?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Volum te indica el peso, las series y las repeticiones exactas de cada ejercicio antes de empezar. Analiza tu historial de entrenamiento y aplica la sobrecarga progresiva automáticamente con su AI Coach, para que nunca tengas que adivinar tu próximo peso." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Volum te sugiere el peso, las series y las repeticiones de tu próxima sesión antes de empezar. Analiza tu historial de entrenamiento y aplica la sobrecarga progresiva con su AI Coach, para que no tengas que adivinar tu próximo peso." }
       },
       {
         "@type": "Question",
@@ -75,7 +75,7 @@
       {
         "@type": "Question",
         "name": "¿Cómo saber cuándo subir el peso en el gimnasio?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Una regla simple: aumenta el peso cuando completes todas las series y repeticiones planificadas dejando una o dos repeticiones en reserva. Volum lo controla por ti y te dice exactamente cuándo y cuánto añadir en cada sesión." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Una regla simple: aumenta el peso cuando completes todas las series y repeticiones planificadas dejando una o dos repeticiones en reserva. Volum lo controla por ti y te sugiere cuándo y cuánto añadir en cada sesión." }
       },
       {
         "@type": "Question",
@@ -100,7 +100,7 @@
       {
         "@type": "Question",
         "name": "¿Necesito una cuenta y dónde se guardan mis datos?",
-        "acceptedAnswer": { "@type": "Answer", "text": "No necesitas cuenta. Tus entrenamientos, historial y ajustes se guardan solo en tu celular. Volum no tiene sincronización en la nube, así que exporta una copia de seguridad antes de cambiar de celular." }
+        "acceptedAnswer": { "@type": "Answer", "text": "No necesitas cuenta. Tus entrenamientos, historial y ajustes se guardan solo en tu celular. Volum no sincroniza tus datos en línea, así que exporta una copia de seguridad antes de cambiar de celular." }
       },
       {
         "@type": "Question",
@@ -110,7 +110,7 @@
       {
         "@type": "Question",
         "name": "¿Qué incluye Premium?",
-        "acceptedAnswer": { "@type": "Answer", "text": "La versión gratuita incluye la planificación, el registro, el historial y el AI Coach, con anuncios. Premium (mensual, anual o de por vida) quita los anuncios y desbloquea los programas Intermedio y Avanzado, el temporizador de descanso automático, más de 2 técnicas de intensidad de cada tipo (superseries, dropsets y pirámides) y la recuperación de entrenamientos eliminados. Los usuarios nuevos reciben 14 días de prueba de Premium." }
+        "acceptedAnswer": { "@type": "Answer", "text": "La versión gratuita incluye la planificación, el registro, el historial y el AI Coach, con anuncios. Premium (mensual, anual o de por vida) quita los anuncios y desbloquea los programas Intermedio y Avanzado, el temporizador de descanso automático, más superseries, dropsets y pirámides y la recuperación de entrenamientos eliminados. Los usuarios nuevos reciben 14 días de prueba de Premium." }
       },
       {
         "@type": "Question",
@@ -249,72 +249,85 @@
     <div class="hero-scroll-hint" aria-hidden="true"><span></span></div>
   </section>
 
-  <!-- ══════════════════════════════ FEATURES ══════════════════════════════ -->
-  <section class="features" id="features">
+  <!-- ══════════════════════════════ PILLARS (core features) ══════════════════════════════ -->
+  <section class="pillars" id="features" aria-labelledby="pillars-title">
     <div class="container">
-      <p class="eyebrow">Sobrecarga progresiva, automatizada</p>
-      <h2>Cada sesión, Volum actualiza tus pesos y repeticiones por ti. Nunca tendrás que hacer los cálculos.</h2>
-      <p class="features-tagline">Sin hojas de cálculo. Sin adivinar tu próximo peso. Sin complicaciones.</p>
-      <div class="features-grid">
-
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 11l3 3L22 4"/>
-              <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
-            </svg>
-          </div>
-          <h3>Tu sesión, siempre planificada</h3>
-          <p>Cada entrenamiento está planificado antes de que llegues. El peso exacto, las series y las repeticiones. Sin dudas, sin decisiones a mitad del ejercicio.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
-              <polyline points="17 6 23 6 23 12"/>
-            </svg>
-          </div>
-          <h3>Volumen que se acumula</h3>
-          <p>Cada sesión se basa en la anterior. Tus números planificados suben poco a poco, semana tras semana, según tu rendimiento.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="18" y1="20" x2="18" y2="10"/>
-              <line x1="12" y1="20" x2="12" y2="4"/>
-              <line x1="6"  y1="20" x2="6"  y2="14"/>
-            </svg>
-          </div>
-          <h3>Registra cada levantamiento</h3>
-          <p>Récords personales, historial de sesiones y volumen a lo largo del tiempo. Todo en un panel limpio. Mira exactamente hasta dónde has llegado.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M6 9H4.5a2.5 2.5 0 010-5H6"/>
-              <path d="M18 9h1.5a2.5 2.5 0 000-5H18"/>
-              <path d="M4 22h16"/>
-              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
-              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
-              <path d="M18 2H6v7a6 6 0 0012 0V2z"/>
-            </svg>
-          </div>
-          <h3>Hitos y logros</h3>
-          <p>Rachas, RPs, medallas. 100 logros por desbloquear. Progreso que puedes ver y sentir. Cada hito ganado.</p>
-        </div>
-
+      <h2 id="pillars-title">Lo que obtienes con Volum</h2>
+      <p class="pillars-sub">Registra rápido, mira lo que sigue y mantén los datos de tus entrenamientos en tu celular.</p>
+      <div class="pillars-chips" role="tablist" aria-label="Elige una función">
+        <button type="button" class="pillar-chip is-active" role="tab" id="pillar-tab-1" aria-controls="pillar-panel-1" aria-selected="true">Coach IA</button>
+        <button type="button" class="pillar-chip" role="tab" id="pillar-tab-2" aria-controls="pillar-panel-2" aria-selected="false" tabindex="-1">Programas</button>
+        <button type="button" class="pillar-chip" role="tab" id="pillar-tab-3" aria-controls="pillar-panel-3" aria-selected="false" tabindex="-1">Privacidad</button>
+        <button type="button" class="pillar-chip" role="tab" id="pillar-tab-4" aria-controls="pillar-panel-4" aria-selected="false" tabindex="-1">Arma la tuya</button>
+        <button type="button" class="pillar-chip" role="tab" id="pillar-tab-5" aria-controls="pillar-panel-5" aria-selected="false" tabindex="-1">Videos</button>
+        <button type="button" class="pillar-chip" role="tab" id="pillar-tab-6" aria-controls="pillar-panel-6" aria-selected="false" tabindex="-1">Diseño limpio</button>
       </div>
-
-      <div class="features-ai-callout">
-        <span class="features-ai-badge">AI Coach</span>
-        <p>Analiza tu historial de entrenamiento y te dice exactamente cuánto peso añadir hoy. Funciona desde tu primera sesión.</p>
+      <div class="pillars-track">
+        <article class="pillar-panel" role="tabpanel" id="pillar-panel-1" aria-labelledby="pillar-tab-1" data-pillar="ai-coach">
+          <div class="pillar-copy">
+            <h3>Registra hoy. Mira lo que sigue.</h3>
+            <p>Sobrecarga progresiva sin complicarte: registra tus series y el coach IA, en tu celular, te sugiere peso y repeticiones.</p>
+          </div>
+          <figure class="pillar-shot">
+            <img src="/assets/pillars/ai-coach.webp" alt="Pantalla del Coach IA de Volum con el peso, las repeticiones y las series sugeridas para la próxima sesión" width="540" height="900" loading="lazy" decoding="async">
+          </figure>
+        </article>
+        <article class="pillar-panel" role="tabpanel" id="pillar-panel-2" aria-labelledby="pillar-tab-2" data-pillar="programs">
+          <div class="pillar-copy">
+            <h3>Empieza con un plan, no con suposiciones.</h3>
+            <p>Programas listos para principiantes e intermedios. Los de principiante son gratis. Intermedio y Avanzado son Premium, incluidos en los 14 días de prueba.</p>
+          </div>
+          <figure class="pillar-shot">
+            <img src="/assets/pillars/programs.webp" alt="Selector de programas de Volum con los niveles Principiante, Intermedio y Avanzado" width="540" height="900" loading="lazy" decoding="async">
+          </figure>
+        </article>
+        <article class="pillar-panel" role="tabpanel" id="pillar-panel-3" aria-labelledby="pillar-tab-3" data-pillar="privacy">
+          <div class="pillar-copy">
+            <h3>Tus rutinas se quedan en tu celular.</h3>
+            <p>Sin cuenta. Los datos de tus entrenamientos se quedan en tu celular.</p>
+          </div>
+          <figure class="pillar-shot">
+            <img src="/assets/pillars/privacy.webp" alt="Pantalla de exportación de análisis de Volum que indica que los datos se procesan en el dispositivo" width="540" height="900" loading="lazy" decoding="async">
+          </figure>
+        </article>
+        <article class="pillar-panel" role="tabpanel" id="pillar-panel-4" aria-labelledby="pillar-tab-4" data-pillar="build-your-own">
+          <div class="pillar-copy">
+            <h3>Arma tu rutina rápido.</h3>
+            <p>Elige los músculos y luego los ejercicios que te gustan. Crea también tus propios ejercicios.</p>
+          </div>
+          <figure class="pillar-shot">
+            <img src="/assets/pillars/build.webp" alt="Selector de músculos de Volum con pecho, bíceps y cuádriceps seleccionados" width="540" height="900" loading="lazy" decoding="async">
+          </figure>
+        </article>
+        <article class="pillar-panel" role="tabpanel" id="pillar-panel-5" aria-labelledby="pillar-tab-5" data-pillar="watch">
+          <div class="pillar-copy">
+            <h3>Mira cómo se hace, en un toque.</h3>
+            <p>Toca el botón de video para ver cómo se hace el ejercicio. Los videos se reproducen en YouTube.</p>
+          </div>
+          <figure class="pillar-shot">
+            <img src="/assets/pillars/watch.webp" alt="Programa de Volum con un botón rojo de video junto a cada ejercicio" width="540" height="900" loading="lazy" decoding="async">
+          </figure>
+        </article>
+        <article class="pillar-panel" role="tabpanel" id="pillar-panel-6" aria-labelledby="pillar-tab-6" data-pillar="clean-design">
+          <div class="pillar-copy">
+            <h3>Hecha para entrenar.</h3>
+            <p>Diseño limpio, hecho para entrenar. Registra una serie en pocos toques y vuelve a levantar.</p>
+          </div>
+          <figure class="pillar-shot">
+            <img src="/assets/pillars/clean.webp" alt="Pantalla de registro de serie de Volum con controles grandes de peso y repeticiones" width="540" height="900" loading="lazy" decoding="async">
+          </figure>
+        </article>
+      </div>
+      <div class="pillars-controls">
+        <button type="button" class="pillars-pause" data-label-pause="Pausar" data-label-play="Reproducir" aria-pressed="false" hidden>Pausar</button>
+      </div>
+      <div class="store-ctas pillars-cta">
+        <a class="play-cta" data-slot="pillars" href="https://play.google.com/store/apps/details?id=com.volum.app&amp;referrer=utm_source%3Dapp-volum.com%26utm_medium%3Dwebsite%26utm_campaign%3Dpillars" target="_blank" rel="noopener">
+          <img src="/assets/badges/play-es-419.png" alt="Disponible en Google Play" width="646" height="250" loading="lazy">
+        </a>
+        <a class="play-cta appstore-cta" data-slot="pillars" href="https://apps.apple.com/app/id6759938940?ct=pillars" target="_blank" rel="noopener">
+          <img src="/assets/badges/appstore-es.png" alt="Descargar en el App Store" width="120" height="40" loading="lazy">
+        </a>
       </div>
     </div>
   </section>
@@ -337,7 +350,7 @@
           <span class="step-number" aria-hidden="true">02</span>
           <div class="step-dot" aria-hidden="true"></div>
           <h3>Entra sabiendo tu número</h3>
-          <p>Abre la app. Volum te muestra exactamente cuánto levantar hoy. Peso, repeticiones y series ya calculadas.</p>
+          <p>Abre la app. Volum te sugiere cuánto levantar hoy. Peso, repeticiones y series ya calculadas.</p>
         </div>
 
         <div class="step">
@@ -517,11 +530,11 @@
       <div class="faq-list">
         <details class="faq-item">
           <summary>¿Qué es Volum?</summary>
-          <p class="faq-answer">Volum es una app de gimnasio gratis para Android y iPhone que sugiere tu próximo peso, series y repeticiones con un AI Coach en tu celular. No necesitas cuenta; tus datos de entrenamiento se quedan en tu celular. El AI Coach funciona con reglas y se ejecuta en tu celular, sin nube.</p>
+          <p class="faq-answer">Volum es una app de gimnasio gratis para Android y iPhone que sugiere tu próximo peso, series y repeticiones con un AI Coach en tu celular. No necesitas cuenta; tus datos de entrenamiento se quedan en tu celular. El AI Coach funciona con reglas y se ejecuta en tu celular.</p>
         </details>
         <details class="faq-item">
           <summary>¿Qué app te dice exactamente cuánto peso levantar?</summary>
-          <p class="faq-answer">Volum te indica el peso, las series y las repeticiones exactas de cada ejercicio antes de empezar. Analiza tu historial de entrenamiento y aplica la sobrecarga progresiva automáticamente con su AI Coach, para que nunca tengas que adivinar tu próximo peso.</p>
+          <p class="faq-answer">Volum te sugiere el peso, las series y las repeticiones de tu próxima sesión antes de empezar. Analiza tu historial de entrenamiento y aplica la sobrecarga progresiva con su AI Coach, para que no tengas que adivinar tu próximo peso.</p>
         </details>
         <details class="faq-item">
           <summary>¿Cuál es la mejor app para sobrecarga progresiva?</summary>
@@ -529,7 +542,7 @@
         </details>
         <details class="faq-item">
           <summary>¿Cómo saber cuándo subir el peso en el gimnasio?</summary>
-          <p class="faq-answer">Una regla simple: aumenta el peso cuando completes todas las series y repeticiones planificadas dejando una o dos repeticiones en reserva. Volum lo controla por ti y te dice exactamente cuándo y cuánto añadir en cada sesión.</p>
+          <p class="faq-answer">Una regla simple: aumenta el peso cuando completes todas las series y repeticiones planificadas dejando una o dos repeticiones en reserva. Volum lo controla por ti y te sugiere cuándo y cuánto añadir en cada sesión.</p>
         </details>
         <details class="faq-item">
           <summary>¿En qué se diferencia Volum de otras apps de entrenamiento?</summary>
@@ -549,7 +562,7 @@
         </details>
         <details class="faq-item">
           <summary>¿Necesito una cuenta y dónde se guardan mis datos?</summary>
-          <p class="faq-answer">No necesitas cuenta. Tus entrenamientos, historial y ajustes se guardan solo en tu celular. Volum no tiene sincronización en la nube, así que exporta una copia de seguridad antes de cambiar de celular.</p>
+          <p class="faq-answer">No necesitas cuenta. Tus entrenamientos, historial y ajustes se guardan solo en tu celular. Volum no sincroniza tus datos en línea, así que exporta una copia de seguridad antes de cambiar de celular.</p>
         </details>
         <details class="faq-item">
           <summary>¿Volum funciona sin internet?</summary>
@@ -557,7 +570,7 @@
         </details>
         <details class="faq-item">
           <summary>¿Qué incluye Premium?</summary>
-          <p class="faq-answer">La versión gratuita incluye la planificación, el registro, el historial y el AI Coach, con anuncios. Premium (mensual, anual o de por vida) quita los anuncios y desbloquea los programas Intermedio y Avanzado, el temporizador de descanso automático, más de 2 técnicas de intensidad de cada tipo (superseries, dropsets y pirámides) y la recuperación de entrenamientos eliminados. Los usuarios nuevos reciben 14 días de prueba de Premium.</p>
+          <p class="faq-answer">La versión gratuita incluye la planificación, el registro, el historial y el AI Coach, con anuncios. Premium (mensual, anual o de por vida) quita los anuncios y desbloquea los programas Intermedio y Avanzado, el temporizador de descanso automático, más superseries, dropsets y pirámides y la recuperación de entrenamientos eliminados. Los usuarios nuevos reciben 14 días de prueba de Premium.</p>
         </details>
         <details class="faq-item">
           <summary>¿Volum sirve para principiantes?</summary>
@@ -651,6 +664,6 @@
     <a class="sticky-cta-btn" data-slot="sticky" href="https://apps.apple.com/app/id6759938940?ct=sticky" target="_blank" rel="noopener">App Store</a>
   </div>
 
-  <script src="/script.js?v=2.8"></script>
+  <script src="/script.js?v=2.9"></script>
 </body>
 </html>

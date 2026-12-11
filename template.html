@@ -249,72 +249,85 @@
     <div class="hero-scroll-hint" aria-hidden="true"><span></span></div>
   </section>
 
-  <!-- ══════════════════════════════ FEATURES ══════════════════════════════ -->
-  <section class="features" id="features">
+  <!-- ══════════════════════════════ PILLARS (core features) ══════════════════════════════ -->
+  <section class="pillars" id="features" aria-labelledby="pillars-title">
     <div class="container">
-      <p class="eyebrow">{{features_eyebrow}}</p>
-      <h2>{{{features_h2}}}</h2>
-      <p class="features-tagline">{{features_tagline}}</p>
-      <div class="features-grid">
-
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 11l3 3L22 4"/>
-              <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
-            </svg>
-          </div>
-          <h3>{{feat1_h3}}</h3>
-          <p>{{feat1_p}}</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
-              <polyline points="17 6 23 6 23 12"/>
-            </svg>
-          </div>
-          <h3>{{feat2_h3}}</h3>
-          <p>{{feat2_p}}</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="18" y1="20" x2="18" y2="10"/>
-              <line x1="12" y1="20" x2="12" y2="4"/>
-              <line x1="6"  y1="20" x2="6"  y2="14"/>
-            </svg>
-          </div>
-          <h3>{{feat3_h3}}</h3>
-          <p>{{feat3_p}}</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M6 9H4.5a2.5 2.5 0 010-5H6"/>
-              <path d="M18 9h1.5a2.5 2.5 0 000-5H18"/>
-              <path d="M4 22h16"/>
-              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
-              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
-              <path d="M18 2H6v7a6 6 0 0012 0V2z"/>
-            </svg>
-          </div>
-          <h3>{{feat4_h3}}</h3>
-          <p>{{feat4_p}}</p>
-        </div>
-
+      <h2 id="pillars-title">{{pillars_h2}}</h2>
+      <p class="pillars-sub">{{pillars_sub}}</p>
+      <div class="pillars-chips" role="tablist" aria-label="{{pillars_chips_label}}">
+        <button type="button" class="pillar-chip is-active" role="tab" id="pillar-tab-1" aria-controls="pillar-panel-1" aria-selected="true">{{p1_chip}}</button>
+        <button type="button" class="pillar-chip" role="tab" id="pillar-tab-2" aria-controls="pillar-panel-2" aria-selected="false" tabindex="-1">{{p2_chip}}</button>
+        <button type="button" class="pillar-chip" role="tab" id="pillar-tab-3" aria-controls="pillar-panel-3" aria-selected="false" tabindex="-1">{{p3_chip}}</button>
+        <button type="button" class="pillar-chip" role="tab" id="pillar-tab-4" aria-controls="pillar-panel-4" aria-selected="false" tabindex="-1">{{p4_chip}}</button>
+        <button type="button" class="pillar-chip" role="tab" id="pillar-tab-5" aria-controls="pillar-panel-5" aria-selected="false" tabindex="-1">{{p5_chip}}</button>
+        <button type="button" class="pillar-chip" role="tab" id="pillar-tab-6" aria-controls="pillar-panel-6" aria-selected="false" tabindex="-1">{{p6_chip}}</button>
       </div>
-
-      <div class="features-ai-callout">
-        <span class="features-ai-badge">{{ai_badge}}</span>
-        <p>{{features_ai}}</p>
+      <div class="pillars-track">
+        <article class="pillar-panel" role="tabpanel" id="pillar-panel-1" aria-labelledby="pillar-tab-1" data-pillar="ai-coach">
+          <div class="pillar-copy">
+            <h3>{{p1_h3}}</h3>
+            <p>{{p1_p}}</p>
+          </div>
+          <figure class="pillar-shot">
+            <img src="/assets/pillars/ai-coach.webp" alt="{{p1_alt}}" width="540" height="900" loading="lazy" decoding="async">
+          </figure>
+        </article>
+        <article class="pillar-panel" role="tabpanel" id="pillar-panel-2" aria-labelledby="pillar-tab-2" data-pillar="programs">
+          <div class="pillar-copy">
+            <h3>{{p2_h3}}</h3>
+            <p>{{p2_p}}</p>
+          </div>
+          <figure class="pillar-shot">
+            <img src="/assets/pillars/programs.webp" alt="{{p2_alt}}" width="540" height="900" loading="lazy" decoding="async">
+          </figure>
+        </article>
+        <article class="pillar-panel" role="tabpanel" id="pillar-panel-3" aria-labelledby="pillar-tab-3" data-pillar="privacy">
+          <div class="pillar-copy">
+            <h3>{{p3_h3}}</h3>
+            <p>{{p3_p}}</p>
+          </div>
+          <figure class="pillar-shot">
+            <img src="/assets/pillars/privacy.webp" alt="{{p3_alt}}" width="540" height="900" loading="lazy" decoding="async">
+          </figure>
+        </article>
+        <article class="pillar-panel" role="tabpanel" id="pillar-panel-4" aria-labelledby="pillar-tab-4" data-pillar="build-your-own">
+          <div class="pillar-copy">
+            <h3>{{p4_h3}}</h3>
+            <p>{{p4_p}}</p>
+          </div>
+          <figure class="pillar-shot">
+            <img src="/assets/pillars/build.webp" alt="{{p4_alt}}" width="540" height="900" loading="lazy" decoding="async">
+          </figure>
+        </article>
+        <article class="pillar-panel" role="tabpanel" id="pillar-panel-5" aria-labelledby="pillar-tab-5" data-pillar="watch">
+          <div class="pillar-copy">
+            <h3>{{p5_h3}}</h3>
+            <p>{{p5_p}}</p>
+          </div>
+          <figure class="pillar-shot">
+            <img src="/assets/pillars/watch.webp" alt="{{p5_alt}}" width="540" height="900" loading="lazy" decoding="async">
+          </figure>
+        </article>
+        <article class="pillar-panel" role="tabpanel" id="pillar-panel-6" aria-labelledby="pillar-tab-6" data-pillar="clean-design">
+          <div class="pillar-copy">
+            <h3>{{p6_h3}}</h3>
+            <p>{{p6_p}}</p>
+          </div>
+          <figure class="pillar-shot">
+            <img src="/assets/pillars/clean.webp" alt="{{p6_alt}}" width="540" height="900" loading="lazy" decoding="async">
+          </figure>
+        </article>
+      </div>
+      <div class="pillars-controls">
+        <button type="button" class="pillars-pause" data-label-pause="{{pillars_pause}}" data-label-play="{{pillars_play}}" aria-pressed="false" hidden>{{pillars_pause}}</button>
+      </div>
+      <div class="store-ctas pillars-cta">
+        <a class="play-cta" data-slot="pillars" href="https://play.google.com/store/apps/details?id=com.volum.app&amp;referrer=utm_source%3Dapp-volum.com%26utm_medium%3Dwebsite%26utm_campaign%3Dpillars" target="_blank" rel="noopener">
+          <img src="{{play_badge_src}}" alt="{{play_badge_alt}}" width="646" height="250" loading="lazy">
+        </a>
+        <a class="play-cta appstore-cta" data-slot="pillars" href="https://apps.apple.com/app/id6759938940?ct=pillars" target="_blank" rel="noopener">
+          <img src="{{appstore_badge_src}}" alt="{{appstore_badge_alt}}" width="120" height="40" loading="lazy">
+        </a>
       </div>
     </div>
   </section>
@@ -651,6 +664,6 @@
     <a class="sticky-cta-btn" data-slot="sticky" href="https://apps.apple.com/app/id6759938940?ct=sticky" target="_blank" rel="noopener">App Store</a>
   </div>
 
-  <script src="/script.js?v=2.8"></script>
+  <script src="/script.js?v=2.9"></script>
 </body>
 </html>

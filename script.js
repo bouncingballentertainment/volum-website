@@ -476,8 +476,10 @@ function initStepLoop() {
 
 /* ─── PLAUSIBLE NAV EVENTS ───────────────────────── */
 
+const pillarsSeen = new Set();
+
 function storeClick(store, slot) {
-  plausibleEvent('Store_Click', { store: store, slot: slot });
+  plausibleEvent('Store_Click', { store: store, slot: slot, pillars_seen: pillarsSeen.size });
   // Standard Lead event so Meta ads can optimize toward store clicks.
   pixelEvent('Lead', { content_name: 'store_click', store: store, slot: slot });
   // Per-platform + combined custom events for Meta custom conversions.
@@ -503,6 +505,126 @@ function initStoreLinks() {
   });
 }
 
+
+// Pillars (core features): chips + swipe track, one slow auto pass, pause button.
+// Events: Section_Viewed, Pillar_Viewed (on screen >= 1 s), Pillar_Tapped (real tap/swipe only).
+function initPillars() {
+  const sec = document.getElementById('features');
+  if (!sec || !sec.classList.contains('pillars')) return;
+  const track = sec.querySelector('.pillars-track');
+  const panels = Array.from(sec.querySelectorAll('.pillar-panel'));
+  const chips = Array.from(sec.querySelectorAll('.pillar-chip'));
+  const pauseBtn = sec.querySelector('.pillars-pause');
+  if (!track || !panels.length || chips.length !== panels.length) return;
+  sec.classList.add('pillars-js');
+
+  const names = panels.map(p => p.dataset.pillar);
+  const lang = document.documentElement.lang || 'en';
+  let active = 0, visible = false, userTouched = false, passDone = false, hovering = false;
+  let paused = reduceMotion, programmatic = false, autoTimer = null, viewTimer = null, progTimer = null;
+  if (pauseBtn) pauseBtn.hidden = reduceMotion;
+
+  function markViewed(i, via) {
+    clearTimeout(viewTimer);
+    if (!visible) return;
+    viewTimer = setTimeout(() => {
+      if (pillarsSeen.has(names[i])) return;
+      pillarsSeen.add(names[i]);
+      plausibleEvent('Pillar_Viewed', { pillar: names[i], via: via, language: lang });
+    }, 1000);
+  }
+
+  function setActive(i, via) {
+    if (i === active) return;
+    active = i;
+    chips.forEach((c, k) => {
+      const on = k === i;
+      c.classList.toggle('is-active', on);
+      c.setAttribute('aria-selected', on ? 'true' : 'false');
+      c.tabIndex = on ? 0 : -1;
+    });
+    const bar = chips[i].parentElement;
+    if (bar && bar.scrollWidth > bar.clientWidth) {
+      bar.scrollTo({ left: chips[i].offsetLeft - (bar.clientWidth - chips[i].offsetWidth) / 2, behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+    markViewed(i, via);
+  }
+
+  function goTo(i, byUser) {
+    programmatic = true;
+    clearTimeout(progTimer);
+    progTimer = setTimeout(() => { programmatic = false; }, 1400);
+    track.scrollTo({ left: i * track.clientWidth, behavior: reduceMotion ? 'auto' : 'smooth' });
+    setActive(i, byUser ? 'tap' : 'auto');
+  }
+
+  function stopAuto() { userTouched = true; clearInterval(autoTimer); autoTimer = null; }
+
+  function startAuto() {
+    if (autoTimer || paused || userTouched || passDone || hovering || !visible || reduceMotion) return;
+    autoTimer = setInterval(() => {
+      const next = active + 1;
+      if (next >= panels.length) { passDone = true; clearInterval(autoTimer); autoTimer = null; return; }
+      goTo(next, false);
+    }, 4000);
+  }
+
+  chips.forEach((chip, i) => {
+    chip.addEventListener('click', () => {
+      stopAuto();
+      goTo(i, true);
+      plausibleEvent('Pillar_Tapped', { pillar: names[i], via: 'chip', language: lang });
+    });
+    chip.addEventListener('keydown', (e) => {
+      const keys = { ArrowRight: 1, ArrowLeft: -1, Home: 'first', End: 'last' };
+      if (!(e.key in keys)) return;
+      e.preventDefault();
+      let t = e.key === 'Home' ? 0 : e.key === 'End' ? chips.length - 1 : (i + keys[e.key] + chips.length) % chips.length;
+      chips[t].focus();
+      chips[t].click();
+    });
+  });
+
+  // A real swipe: scrolled by the visitor, not by goTo().
+  let raf = 0;
+  track.addEventListener('scroll', () => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      const i = Math.max(0, Math.min(panels.length - 1, Math.round(track.scrollLeft / track.clientWidth)));
+      if (programmatic || i === active) return;
+      stopAuto();
+      plausibleEvent('Pillar_Tapped', { pillar: names[i], via: 'swipe', language: lang });
+      setActive(i, 'swipe');
+    });
+  }, { passive: true });
+  ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(ev => track.addEventListener(ev, stopAuto, { passive: true }));
+  sec.addEventListener('focusin', stopAuto);
+  sec.addEventListener('mouseenter', () => { hovering = true; clearInterval(autoTimer); autoTimer = null; });
+  sec.addEventListener('mouseleave', () => { hovering = false; startAuto(); });
+  window.addEventListener('resize', () => { track.scrollTo({ left: active * track.clientWidth, behavior: 'auto' }); });
+
+  if (pauseBtn) {
+    pauseBtn.addEventListener('click', () => {
+      paused = !paused;
+      pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      pauseBtn.textContent = paused ? pauseBtn.dataset.labelPlay : pauseBtn.dataset.labelPause;
+      if (paused) { clearInterval(autoTimer); autoTimer = null; } else { startAuto(); }
+    });
+  }
+
+  let firstView = true;
+  new IntersectionObserver((es) => {
+    visible = es[0].isIntersecting;
+    if (visible) {
+      if (firstView) { firstView = false; plausibleEvent('Section_Viewed', { section: 'pillars', language: lang }); }
+      markViewed(active, 'view');
+      startAuto();
+    } else {
+      clearTimeout(viewTimer);
+      clearInterval(autoTimer); autoTimer = null;
+    }
+  }, { threshold: 0.4 }).observe(sec);
+}
 
 // Sticky download bar (mobile): appears after the hero scrolls away, hides over the
 // bottom download section and while the cookie banner is open.
@@ -632,6 +754,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initStoreOrder();
   initStoreLinks();
   initStickyCta();
+  initPillars();
 
   initPodiumCarousel();
   initScrollReveal();

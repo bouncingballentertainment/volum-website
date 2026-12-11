@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Volum: Progressive Overload Workout Tracker (Free App)</title>
-  <meta name="description" content="Free workout tracker with an AI coach that plans your exact weight, sets and reps every session. Progressive overload on Android and iPhone. No account needed.">
+  <meta name="description" content="Free workout tracker with an AI Coach that suggests your next weight, sets and reps every session. Progressive overload on Android and iPhone. No account needed.">
   <meta name="apple-itunes-app" content="app-id=6759938940">
 
   <meta property="og:title"       content="Volum: Progressive Overload Workout Tracker (Free App)">
-  <meta property="og:description" content="Free progressive overload workout tracker. Volum's on-device AI Coach plans the exact weight, sets and reps for every session. Android and iPhone, no account needed.">
+  <meta property="og:description" content="Free progressive overload workout tracker. Volum's on-device AI Coach suggests the weight, sets and reps for every session. Android and iPhone, no account needed.">
   <meta property="og:image"       content="https://app-volum.com/assets/og-image.jpg">
   <meta property="og:image:width"  content="1344">
   <meta property="og:image:height" content="768">
@@ -38,7 +38,7 @@
     "name": "Volum",
     "alternateName": "Volum: Gym & Workout Tracker",
     "description": "Volum is a free gym tracker app for Android and iPhone that suggests your next weight, sets and reps using an on-device AI Coach. No account needed; your workout data stays on your phone.",
-    "featureList": "On-device AI Coach for progressive overload, offline workout log, custom and ready-made routines, rest timer, personal records (PRs), volume charts, supersets/dropsets/pyramids, PDF export",
+    "featureList": "On-device AI Coach for progressive overload, ready-made programs for beginner and intermediate lifters, exercise videos, build-your-own workouts by muscle, clean workout-first design, offline workout log, rest timer, personal records (PRs), volume charts, supersets/dropsets/pyramids, PDF export",
     "operatingSystem": "Android, iOS",
     "applicationCategory": "HealthApplication",
     "inLanguage": "en",
@@ -60,12 +60,12 @@
       {
         "@type": "Question",
         "name": "What is Volum?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Volum is a free gym tracker app for Android and iPhone that suggests your next weight, sets and reps using an on-device AI Coach. No account needed; your workout data stays on your phone. The AI Coach is rule-based and runs on your phone, with no cloud." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Volum is a free gym tracker app for Android and iPhone that suggests your next weight, sets and reps using an on-device AI Coach. No account needed; your workout data stays on your phone. The AI Coach is rule-based and runs on your phone." }
       },
       {
         "@type": "Question",
         "name": "What app tells you exactly how much weight to lift?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Volum tells you the exact weight, sets, and reps for every exercise before you start. It analyzes your training history and uses an AI Coach to apply progressive overload automatically, so you never have to guess your next weight at the gym." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Volum suggests the weight, sets and reps for your next session before you start. It analyzes your training history and uses an AI Coach to apply progressive overload, so you don't have to guess your next weight at the gym." }
       },
       {
         "@type": "Question",
@@ -75,7 +75,7 @@
       {
         "@type": "Question",
         "name": "How do I know when to increase weight at the gym?",
-        "acceptedAnswer": { "@type": "Answer", "text": "A simple rule: increase the weight once you can complete all your planned sets and reps with one or two reps left in reserve. Volum tracks this for you and tells you exactly when and how much to add each session." }
+        "acceptedAnswer": { "@type": "Answer", "text": "A simple rule: increase the weight once you can complete all your planned sets and reps with one or two reps left in reserve. Volum tracks this for you and suggests when and how much to add each session." }
       },
       {
         "@type": "Question",
@@ -100,7 +100,7 @@
       {
         "@type": "Question",
         "name": "Do I need an account, and where is my data stored?",
-        "acceptedAnswer": { "@type": "Answer", "text": "No account is needed. Your workouts, history and settings are stored on your phone only. Volum has no cloud sync, so export a backup before you switch phones." }
+        "acceptedAnswer": { "@type": "Answer", "text": "No account is needed. Your workouts, history and settings are stored on your phone only. Volum does not sync your data online, so export a backup before you switch phones." }
       },
       {
         "@type": "Question",
@@ -110,7 +110,7 @@
       {
         "@type": "Question",
         "name": "What does Premium unlock?",
-        "acceptedAnswer": { "@type": "Answer", "text": "The free version covers planning, logging, history and the AI Coach, with ads. Premium (monthly, yearly or lifetime) removes the ads and unlocks the Intermediate and Advanced programs, the automatic rest timer, more than 2 intensity techniques of each type (supersets, drop sets and pyramids) and recovery of deleted workouts. New users get a 14-day Premium trial." }
+        "acceptedAnswer": { "@type": "Answer", "text": "The free version covers planning, logging, history and the AI Coach, with ads. Premium (monthly, yearly or lifetime) removes the ads and unlocks the Intermediate and Advanced programs, the automatic rest timer, more supersets, drop sets and pyramids and recovery of deleted workouts. New users get a 14-day Premium trial." }
       },
       {
         "@type": "Question",
@@ -249,72 +249,85 @@
     <div class="hero-scroll-hint" aria-hidden="true"><span></span></div>
   </section>
 
-  <!-- ══════════════════════════════ FEATURES ══════════════════════════════ -->
-  <section class="features" id="features">
+  <!-- ══════════════════════════════ PILLARS (core features) ══════════════════════════════ -->
+  <section class="pillars" id="features" aria-labelledby="pillars-title">
     <div class="container">
-      <p class="eyebrow">Progressive overload, automated</p>
-      <h2>Every session, Volum updates your weights and reps for you. You never have to do the math.</h2>
-      <p class="features-tagline">No spreadsheets. No guessing your next weight. No app to fight with.</p>
-      <div class="features-grid">
-
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 11l3 3L22 4"/>
-              <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
-            </svg>
-          </div>
-          <h3>Always know your session</h3>
-          <p>Every workout is planned before you arrive. The exact weight, sets, and reps. No guessing, no deciding mid-set.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
-              <polyline points="17 6 23 6 23 12"/>
-            </svg>
-          </div>
-          <h3>Volume that compounds</h3>
-          <p>Each session builds on the last. Your planned numbers go up gradually, week after week, based on how you perform.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="18" y1="20" x2="18" y2="10"/>
-              <line x1="12" y1="20" x2="12" y2="4"/>
-              <line x1="6"  y1="20" x2="6"  y2="14"/>
-            </svg>
-          </div>
-          <h3>Track every lift</h3>
-          <p>Personal records, session history, and volume over time. All in one clean dashboard. See exactly how far you've come.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M6 9H4.5a2.5 2.5 0 010-5H6"/>
-              <path d="M18 9h1.5a2.5 2.5 0 000-5H18"/>
-              <path d="M4 22h16"/>
-              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
-              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
-              <path d="M18 2H6v7a6 6 0 0012 0V2z"/>
-            </svg>
-          </div>
-          <h3>Milestones &amp; achievements</h3>
-          <p>Streaks, PRs, badges. 100 achievements to unlock. Progress you can see and feel. Every milestone earned.</p>
-        </div>
-
+      <h2 id="pillars-title">What you get with Volum</h2>
+      <p class="pillars-sub">Log fast, see what's next, and keep your workout data on your phone.</p>
+      <div class="pillars-chips" role="tablist" aria-label="Pick a feature">
+        <button type="button" class="pillar-chip is-active" role="tab" id="pillar-tab-1" aria-controls="pillar-panel-1" aria-selected="true">AI Coach</button>
+        <button type="button" class="pillar-chip" role="tab" id="pillar-tab-2" aria-controls="pillar-panel-2" aria-selected="false" tabindex="-1">Programs</button>
+        <button type="button" class="pillar-chip" role="tab" id="pillar-tab-3" aria-controls="pillar-panel-3" aria-selected="false" tabindex="-1">Privacy</button>
+        <button type="button" class="pillar-chip" role="tab" id="pillar-tab-4" aria-controls="pillar-panel-4" aria-selected="false" tabindex="-1">Build yours</button>
+        <button type="button" class="pillar-chip" role="tab" id="pillar-tab-5" aria-controls="pillar-panel-5" aria-selected="false" tabindex="-1">Watch</button>
+        <button type="button" class="pillar-chip" role="tab" id="pillar-tab-6" aria-controls="pillar-panel-6" aria-selected="false" tabindex="-1">Clean design</button>
       </div>
-
-      <div class="features-ai-callout">
-        <span class="features-ai-badge">AI Coach</span>
-        <p>Analyzes your training history and tells you exactly what weight to add today. Works from your very first session.</p>
+      <div class="pillars-track">
+        <article class="pillar-panel" role="tabpanel" id="pillar-panel-1" aria-labelledby="pillar-tab-1" data-pillar="ai-coach">
+          <div class="pillar-copy">
+            <h3>Log today. See what's next.</h3>
+            <p>Progressive overload made simple: log your sets and the AI Coach on your phone suggests your next weight and reps.</p>
+          </div>
+          <figure class="pillar-shot">
+            <img src="/assets/pillars/ai-coach.webp" alt="Volum AI Coach screen with the suggested weight, reps and sets for the next session" width="540" height="900" loading="lazy" decoding="async">
+          </figure>
+        </article>
+        <article class="pillar-panel" role="tabpanel" id="pillar-panel-2" aria-labelledby="pillar-tab-2" data-pillar="programs">
+          <div class="pillar-copy">
+            <h3>Start with a plan, not guesswork.</h3>
+            <p>Ready-made programs for beginner and intermediate lifters. Beginner programs are free. Intermediate and Advanced are Premium, included in the 14-day trial.</p>
+          </div>
+          <figure class="pillar-shot">
+            <img src="/assets/pillars/programs.webp" alt="Volum program picker with Beginner, Intermediate and Advanced levels" width="540" height="900" loading="lazy" decoding="async">
+          </figure>
+        </article>
+        <article class="pillar-panel" role="tabpanel" id="pillar-panel-3" aria-labelledby="pillar-tab-3" data-pillar="privacy">
+          <div class="pillar-copy">
+            <h3>Your workouts stay on your phone.</h3>
+            <p>No account needed. Your workout data stays on your phone.</p>
+          </div>
+          <figure class="pillar-shot">
+            <img src="/assets/pillars/privacy.webp" alt="Volum analytics export screen noting data is processed on the device" width="540" height="900" loading="lazy" decoding="async">
+          </figure>
+        </article>
+        <article class="pillar-panel" role="tabpanel" id="pillar-panel-4" aria-labelledby="pillar-tab-4" data-pillar="build-your-own">
+          <div class="pillar-copy">
+            <h3>Build your own workout fast.</h3>
+            <p>Pick the muscles, then the exercises you like. Add your own exercises too.</p>
+          </div>
+          <figure class="pillar-shot">
+            <img src="/assets/pillars/build.webp" alt="Volum muscle picker with chest, biceps and quads selected" width="540" height="900" loading="lazy" decoding="async">
+          </figure>
+        </article>
+        <article class="pillar-panel" role="tabpanel" id="pillar-panel-5" aria-labelledby="pillar-tab-5" data-pillar="watch">
+          <div class="pillar-copy">
+            <h3>See how it's done, one tap.</h3>
+            <p>Tap Watch to see how an exercise is done. Videos play from YouTube.</p>
+          </div>
+          <figure class="pillar-shot">
+            <img src="/assets/pillars/watch.webp" alt="Volum program with a red Watch button next to each exercise" width="540" height="900" loading="lazy" decoding="async">
+          </figure>
+        </article>
+        <article class="pillar-panel" role="tabpanel" id="pillar-panel-6" aria-labelledby="pillar-tab-6" data-pillar="clean-design">
+          <div class="pillar-copy">
+            <h3>Built for the workout.</h3>
+            <p>A clean, workout-first design. Log a set in a few taps and get back to lifting.</p>
+          </div>
+          <figure class="pillar-shot">
+            <img src="/assets/pillars/clean.webp" alt="Volum set logging screen with large weight and reps controls" width="540" height="900" loading="lazy" decoding="async">
+          </figure>
+        </article>
+      </div>
+      <div class="pillars-controls">
+        <button type="button" class="pillars-pause" data-label-pause="Pause tour" data-label-play="Play tour" aria-pressed="false" hidden>Pause tour</button>
+      </div>
+      <div class="store-ctas pillars-cta">
+        <a class="play-cta" data-slot="pillars" href="https://play.google.com/store/apps/details?id=com.volum.app&amp;referrer=utm_source%3Dapp-volum.com%26utm_medium%3Dwebsite%26utm_campaign%3Dpillars" target="_blank" rel="noopener">
+          <img src="/assets/badges/play-en.png" alt="Get it on Google Play" width="646" height="250" loading="lazy">
+        </a>
+        <a class="play-cta appstore-cta" data-slot="pillars" href="https://apps.apple.com/app/id6759938940?ct=pillars" target="_blank" rel="noopener">
+          <img src="/assets/badges/appstore-en.png" alt="Download on the App Store" width="120" height="40" loading="lazy">
+        </a>
       </div>
     </div>
   </section>
@@ -337,7 +350,7 @@
           <span class="step-number" aria-hidden="true">02</span>
           <div class="step-dot" aria-hidden="true"></div>
           <h3>Walk in knowing your number</h3>
-          <p>Open the app. Volum shows exactly what to lift today. Weight, reps, sets already calculated.</p>
+          <p>Open the app. Volum suggests what to lift today. Weight, reps and sets already calculated.</p>
         </div>
 
         <div class="step">
@@ -517,11 +530,11 @@
       <div class="faq-list">
         <details class="faq-item">
           <summary>What is Volum?</summary>
-          <p class="faq-answer">Volum is a free gym tracker app for Android and iPhone that suggests your next weight, sets and reps using an on-device AI Coach. No account needed; your workout data stays on your phone. The AI Coach is rule-based and runs on your phone, with no cloud.</p>
+          <p class="faq-answer">Volum is a free gym tracker app for Android and iPhone that suggests your next weight, sets and reps using an on-device AI Coach. No account needed; your workout data stays on your phone. The AI Coach is rule-based and runs on your phone.</p>
         </details>
         <details class="faq-item">
           <summary>What app tells you exactly how much weight to lift?</summary>
-          <p class="faq-answer">Volum tells you the exact weight, sets, and reps for every exercise before you start. It analyzes your training history and uses an AI Coach to apply progressive overload automatically, so you never have to guess your next weight at the gym.</p>
+          <p class="faq-answer">Volum suggests the weight, sets and reps for your next session before you start. It analyzes your training history and uses an AI Coach to apply progressive overload, so you don't have to guess your next weight at the gym.</p>
         </details>
         <details class="faq-item">
           <summary>What is the best app for progressive overload?</summary>
@@ -529,7 +542,7 @@
         </details>
         <details class="faq-item">
           <summary>How do I know when to increase weight at the gym?</summary>
-          <p class="faq-answer">A simple rule: increase the weight once you can complete all your planned sets and reps with one or two reps left in reserve. Volum tracks this for you and tells you exactly when and how much to add each session.</p>
+          <p class="faq-answer">A simple rule: increase the weight once you can complete all your planned sets and reps with one or two reps left in reserve. Volum tracks this for you and suggests when and how much to add each session.</p>
         </details>
         <details class="faq-item">
           <summary>How is Volum different from other workout trackers?</summary>
@@ -549,7 +562,7 @@
         </details>
         <details class="faq-item">
           <summary>Do I need an account, and where is my data stored?</summary>
-          <p class="faq-answer">No account is needed. Your workouts, history and settings are stored on your phone only. Volum has no cloud sync, so export a backup before you switch phones.</p>
+          <p class="faq-answer">No account is needed. Your workouts, history and settings are stored on your phone only. Volum does not sync your data online, so export a backup before you switch phones.</p>
         </details>
         <details class="faq-item">
           <summary>Does Volum work offline?</summary>
@@ -557,7 +570,7 @@
         </details>
         <details class="faq-item">
           <summary>What does Premium unlock?</summary>
-          <p class="faq-answer">The free version covers planning, logging, history and the AI Coach, with ads. Premium (monthly, yearly or lifetime) removes the ads and unlocks the Intermediate and Advanced programs, the automatic rest timer, more than 2 intensity techniques of each type (supersets, drop sets and pyramids) and recovery of deleted workouts. New users get a 14-day Premium trial.</p>
+          <p class="faq-answer">The free version covers planning, logging, history and the AI Coach, with ads. Premium (monthly, yearly or lifetime) removes the ads and unlocks the Intermediate and Advanced programs, the automatic rest timer, more supersets, drop sets and pyramids and recovery of deleted workouts. New users get a 14-day Premium trial.</p>
         </details>
         <details class="faq-item">
           <summary>Is Volum good for beginners?</summary>
@@ -651,6 +664,6 @@
     <a class="sticky-cta-btn" data-slot="sticky" href="https://apps.apple.com/app/id6759938940?ct=sticky" target="_blank" rel="noopener">App Store</a>
   </div>
 
-  <script src="/script.js?v=2.8"></script>
+  <script src="/script.js?v=2.9"></script>
 </body>
 </html>
