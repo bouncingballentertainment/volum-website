@@ -511,7 +511,8 @@ function initStoreLinks() {
 
 // Per-feature headline + example chip (text only; layout unchanged). Fades out, swaps, fades in.
 function swapHeroText(btn, i) {
-  const h = document.querySelector('.hero-headline');
+  // Phones keep one fixed 2-line headline (.hh-phone); only desktop rotates it (.hh-desk).
+  const h = window.matchMedia('(max-width: 768px)').matches ? null : document.querySelector('.hero-headline .hh-desk');
   const chip = document.querySelector('.hero-chip');
   const fade = (el, fn) => {
     if (!el) return;
@@ -520,7 +521,7 @@ function swapHeroText(btn, i) {
     el.style.opacity = '0';
     setTimeout(() => { fn(); el.style.opacity = '1'; }, reduceMotion ? 0 : 160);
   };
-  if (btn.dataset.h1) {
+  if (btn.dataset.h1 && h) {
     fade(h, () => {
       h.textContent = '';
       h.appendChild(document.createTextNode(btn.dataset.h1));
@@ -1194,6 +1195,9 @@ function initStoreOrder() {
   const isIos = /iPhone|iPad|iPod/i.test(ua) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const isAndroid = /Android/i.test(ua);
+  // Google Play is not offered in the EEA/UK/CH: show both stores big there.
+  const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '');
+  if (/^Europe\//.test(tz) || /^Atlantic\/(Reykjavik|Canary|Madeira|Azores)$/.test(tz)) document.documentElement.classList.add('eu');
   if (isIos) document.documentElement.classList.add('os-ios');
   else if (isAndroid) document.documentElement.classList.add('os-android');
 }

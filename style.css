@@ -1818,7 +1818,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 @media (max-width: 768px) {
   .hero { padding-top: 72px; padding-bottom: 40px; }
   .hero-eyebrow { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-  .hero-headline { font-size: 30px; line-height: 1.1; letter-spacing: -0.5px; margin: 0 0 8px; text-wrap: balance; min-height: 3.3em; }
+  .hero-headline { font-size: 30px; line-height: 1.1; letter-spacing: -0.5px; margin: 0 0 8px; text-wrap: balance; }
   /* Phone: show the hero at once (no fade-in from invisible) */
   .hero-eyebrow, .hero-headline, .hero-sub, .hero-proof, .hero-launch { animation: none; }
   .hero-screen-front { animation: phone-float-neutral 6s ease-in-out 800ms infinite; }
@@ -1885,7 +1885,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   .hero.is-live .hero-screen-front .hero-shot { opacity: 0 !important; }
   .hero.is-live .hero-chip, .hero.is-live .hero-screen-back, .hero.is-live .hero-scroll-hint { opacity: 0 !important; animation: none !important; pointer-events: none; }
   .hero.is-live .ap-after { display: block; animation: apFade .5s ease .3s both; }
-  .pillars { display: none; } /* phone: this block is replaced by the live phone preview */
+  /* phone: Features shown as a compact list under the live phone (see PHONE HERO REWORK) */
 
   /* ── in-app screens (sizes in dp, drawn at 411 wide then scaled) ── */
 /* ---- in-app components, sizes in dp from the real StyleSheets ---- */
@@ -2207,4 +2207,46 @@ html { scroll-padding-top: 72px; -webkit-tap-highlight-color: rgba(167,255,65,0.
 /* Phone held sideways: keep the live preview within the short screen */
 @media (max-width: 900px) and (orientation: landscape) and (max-height: 500px) {
   .hero { --lw: 200px; --ls: .487; }
+}
+
+/* ═══ PHONE HERO REWORK (2026-12): fixed 2-line headline, big store button, trial pill, compact features ═══ */
+.hh-phone { display: none; }
+@media (max-width: 768px) {
+  .hh-desk { display: none; }
+  .hh-phone { display: block; white-space: nowrap; }
+  .hero { padding-top: 64px; }
+  .hero-headline { font-size: min(30px, 7.6vw); min-height: 0; margin: 0 0 10px; text-wrap: nowrap; }
+
+  /* Store buttons: own store big, other one smaller; unknown OS / Europe: both big */
+  .store-ctas { flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 6px; }
+  /* default (unknown OS / Europe): both big, side by side. Play PNG has padding, so it is sized by width */
+  .store-ctas .play-cta, .store-ctas .appstore-cta { flex: 0 0 auto; margin: 0; }
+  .store-ctas .play-cta img { width: calc(50vw - 29px); height: auto; max-width: 190px; }
+  .store-ctas .appstore-cta img { width: calc(50vw - 33px); height: auto; max-width: 170px; }
+  .os-android:not(.eu) .store-ctas .play-cta img { width: min(200px, 58vw); max-width: none; }
+  .os-android:not(.eu) .store-ctas .appstore-cta img,
+  .os-ios .store-ctas .play-cta img { width: min(120px, 34vw); opacity: .9; }
+  .os-ios .store-ctas .appstore-cta img { width: min(200px, 58vw); max-width: none; }
+
+  /* Trial line as an app-style pill */
+  .hero-trial {
+    display: inline-flex; align-items: center; gap: 7px; white-space: normal; max-width: 100%;
+    align-self: flex-start; margin: 12px 0 0; padding: 7px 12px; border-radius: 999px;
+    border: 1px solid rgba(167,255,65,0.35); background: rgba(167,255,65,0.08);
+    color: #fff; font-size: 12.5px; font-weight: 600; line-height: 1.3;
+  }
+  .hero-trial::before { content: "\2713"; color: var(--accent); font-weight: 800; }
+  .hero-pillars { margin-top: 12px; }
+  .hero-visual { margin-top: -40px; padding-top: 60px; }
+
+  /* Features: compact list under the phone (replaces the old hidden block) */
+  .pillars { display: block; padding-top: 24px; }
+  .pillars h2 { font-size: 24px; text-align: left; }
+  .pillars-sub { text-align: left; margin: 0 0 8px; font-size: 14px; }
+  .pillars-chips, .pillars-controls, .pillar-shot, .pillars-js .pillars-chips { display: none; }
+  .pillars-track { display: block; overflow: visible; scroll-snap-type: none; }
+  .pillar-panel { display: block; text-align: left; padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .pillar-copy h3 { font-size: 16px; margin-bottom: 4px; }
+  .pillar-copy p { font-size: 13.5px; line-height: 1.45; margin: 0; max-width: none;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 }
