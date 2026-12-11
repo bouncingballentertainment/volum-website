@@ -652,6 +652,26 @@ function initAppPreview() {
   liveEl.appendChild(scr); liveEl.appendChild(toastEl);
   let built = false, started = false, isLive = false, ticking = false, st, maxStep = 0, toastTimer, kf = false;
 
+  /* ---------- capsule loop: tap capsule -> phone centered -> last screen -> back to the capsules ---------- */
+  const NAV_H = 64;
+  let loopActive = false, loopTimer = null, progUntil = 0, wasLast = false;
+  const scrollToY = (y) => { progUntil = Date.now() + 1000; window.scrollTo({ top: Math.max(0, y), behavior: reduceMotion ? 'auto' : 'smooth' }); };
+  function centerPhone() {
+    const r = front.getBoundingClientRect();
+    // centered under the navbar, but never so low that the phone leaves the live zone (top < 170px)
+    const margin = Math.min(84, Math.max(0, (window.innerHeight - NAV_H - r.height) / 2));
+    scrollToY(r.top + window.scrollY - NAV_H - margin);
+  }
+  function returnToChips() {
+    const row = document.getElementById('apChips');
+    scrollToY(row.getBoundingClientRect().top + window.scrollY - NAV_H - 24);
+  }
+  function startLoop() { clearTimeout(loopTimer); loopTimer = null; loopActive = true; centerPhone(); }
+  window.addEventListener('scroll', () => {
+    // a manual scroll during the short pause cancels the automatic return
+    if (loopTimer && Date.now() > progUntil) { clearTimeout(loopTimer); loopTimer = null; loopActive = false; }
+  }, { passive: true });
+
   /* ---------- lucide icons (same set the app uses) ---------- */
   function ic(p, sz, col, sw, fill){ return '<svg width="'+sz+'" height="'+sz+'" viewBox="0 0 24 24" fill="'+(fill||'none')+'" stroke="'+(col||'currentColor')+'" stroke-width="'+(sw||2)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'; }
   var P = {
@@ -912,6 +932,12 @@ function initAppPreview() {
     $('apCtaText').textContent = on ? T.cta[p] : '';
     $('apNext').textContent = T.next + ' ' + labels[(p + 1) % 6] + ' →';
     if (f) { const h = scr.querySelector('[data-hot]') || scr.querySelector('button'); if (h && h.focus) h.focus({ preventScroll: true }); }
+    // Return to the capsules only when the user ARRIVES at the last screen (not for capsules that
+    // start on their last screen, and not on every tap while already there).
+    const nowLast = last();
+    if (!nowLast) { clearTimeout(loopTimer); loopTimer = null; }
+    else if (loopActive && !wasLast && !loopTimer) loopTimer = setTimeout(() => { loopTimer = null; if (loopActive) { loopActive = false; returnToChips(); } }, 1500);
+    wasLast = nowLast;
   }
   function go(s, f) { st.step = Math.max(0, Math.min(s, SCREENS[st.p].length - 1)); if (st.step > maxStep) maxStep = st.step; render(f); }
   function pick(p, f, via) {
@@ -961,12 +987,12 @@ function initAppPreview() {
     $('apDots').addEventListener('click', (e) => { const b = e.target.closest('[data-dot]'); if (b && !b.disabled) go(+b.getAttribute('data-dot'), false); });
     $('apReplay').textContent = T.replay;
     $('apSample').textContent = T.sample;
-    $('apReplay').addEventListener('click', () => pick(st.p, false));
-    $('apNext').addEventListener('click', () => { pick((st.p + 1) % 6, false, 'next'); $('apChips').scrollIntoView({ block: 'nearest' }); });
+    $('apReplay').addEventListener('click', () => { pick(st.p, false); startLoop(); });
+    $('apNext').addEventListener('click', () => { pick((st.p + 1) % 6, false, 'next'); startLoop(); });
     const ce = $('apChips');
     labels.forEach((n, i) => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'ap-chip'; b.setAttribute('role', 'tab'); b.id = 'ap-tab-' + NAMES[i]; b.textContent = n;
-      b.addEventListener('click', () => { pick(i, false, 'chip'); b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' }); });
+      b.addEventListener('click', () => { pick(i, false, 'chip'); startLoop(); });
       ce.appendChild(b);
     });
     ce.addEventListener('keydown', (e) => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; e.preventDefault(); pick((st.p + (e.key === 'ArrowRight' ? 1 : 5)) % 6, true, 'chip'); });
@@ -1092,24 +1118,29 @@ function initPillars() {
   }, { threshold: 0.4 }).observe(sec);
 }
 
-// Sticky download bar (mobile): appears after the hero scrolls away, hides over the
-// bottom download section and while the cookie banner is open.
+// Sticky download bar (mobile): appears only after the phone-preview block (which has its
+// own store badges) has scrolled away. Hidden again over the bottom download section, the
+// footer and while the cookie banner is open.
 function initStickyCta() {
   const bar = document.getElementById('sticky-cta');
-  // Watch the hero store badges (not the whole hero): the hero is very tall while the
-  // live phone preview is open, and the bar must stay available then.
-  const hero = document.getElementById('download') || document.querySelector('.hero');
+  const preview = document.getElementById('apAfter');
   const bottom = document.getElementById('get-app');
   const footer = document.querySelector('footer');
-  if (!bar || !hero || !('IntersectionObserver' in window)) return;
+  if (!bar || !preview || !('IntersectionObserver' in window)) return;
   bar.hidden = false;
-  let heroVisible = true, bottomVisible = false, footerVisible = false;
+  let passed = false, bottomVisible = false, footerVisible = false;
   const consent = document.getElementById('consent-banner');
   const update = () => {
     const consentOpen = consent && !consent.hidden;
-    bar.classList.toggle('show', !heroVisible && !bottomVisible && !footerVisible && !consentOpen);
+    bar.classList.toggle('show', passed && !bottomVisible && !footerVisible && !consentOpen);
   };
-  new IntersectionObserver(es => { heroVisible = es[0].isIntersecting; update(); }).observe(hero);
+  // "passed" = the preview block is on screen no more AND is above the viewport (not below it).
+  // While the preview is not live the block is display:none (zero size), which counts as not passed.
+  new IntersectionObserver(es => {
+    const e = es[es.length - 1], r = e.boundingClientRect;
+    passed = !e.isIntersecting && r.height > 0 && r.bottom < 0;
+    update();
+  }).observe(preview);
   if (bottom) new IntersectionObserver(es => { bottomVisible = es[0].isIntersecting; update(); }).observe(bottom);
   if (footer) new IntersectionObserver(es => { footerVisible = es[0].isIntersecting; update(); }).observe(footer);
   if (consent) new MutationObserver(update).observe(consent, { attributes: true, attributeFilter: ['hidden'] });
