@@ -655,6 +655,13 @@ function initAppPreview() {
   /* ---------- capsule loop: tap capsule -> phone centered -> last screen -> back to the capsules ---------- */
   const NAV_H = 64;
   let loopActive = false, loopTimer = null, progUntil = 0, wasLast = false;
+  // Hint: ring pulses until the first tap on a screen; a small "Tap" pill shows after ~2.5s idle.
+  let idleTimer = null, lastHintKey = '';
+  function armHint() {
+    clearTimeout(idleTimer);
+    liveEl.classList.remove('ap-tapped', 'ap-idle');
+    idleTimer = setTimeout(() => liveEl.classList.add('ap-idle'), 2500);
+  }
   const scrollToY = (y) => { progUntil = Date.now() + 1000; window.scrollTo({ top: Math.max(0, y), behavior: reduceMotion ? 'auto' : 'smooth' }); };
   function centerPhone() {
     const r = front.getBoundingClientRect();
@@ -913,6 +920,10 @@ function initAppPreview() {
   function render(f) {
     const p = st.p, total = SCREENS[p].length;
     scr.innerHTML = SCREENS[p][st.step]();
+    // One clear "next action" per screen: only the first hot element keeps the ring.
+    scr.querySelectorAll('[data-hot]').forEach((e, i) => { if (i) e.removeAttribute('data-hot'); else e.setAttribute('data-tip', T.tap || 'Tap'); });
+    const hintKey = p + ':' + st.step;
+    if (hintKey !== lastHintKey) { lastHintKey = hintKey; armHint(); }
     scr.classList.remove('ap-in'); void scr.offsetWidth; scr.classList.add('ap-in');
     document.querySelectorAll('#apChips .ap-chip').forEach((c, i) => { c.setAttribute('aria-selected', i === p); c.tabIndex = i === p ? 0 : -1; });
     const row = $('apChips'), actChip = row.querySelector('.ap-chip[aria-selected="true"]');
@@ -941,7 +952,7 @@ function initAppPreview() {
   }
   function go(s, f) { st.step = Math.max(0, Math.min(s, SCREENS[st.p].length - 1)); if (st.step > maxStep) maxStep = st.step; render(f); }
   function pick(p, f, via) {
-    fresh(p); render(false);
+    lastHintKey = ''; fresh(p); render(false);
     if (f) { const c = document.querySelector('#apChips .ap-chip[aria-selected="true"]'); if (c) c.focus({ preventScroll: true }); }
     pillarsSeen.add(NAMES[p]);
     if (via && via !== 'sync') plausibleEvent(via === 'view' ? 'Pillar_Viewed' : 'Pillar_Tapped', { pillar: NAMES[p], via: via === 'view' ? 'preview_live' : 'preview_' + via, placement: 'preview', language: lang });
@@ -979,6 +990,9 @@ function initAppPreview() {
   /* ---------- build the controls once ---------- */
   function build() {
     if (built) return; built = true;
+    scr.addEventListener('click', (e) => {
+      if (e.target.closest('[data-act]')) { clearTimeout(idleTimer); liveEl.classList.add('ap-tapped'); liveEl.classList.remove('ap-idle'); }
+    });
     scr.addEventListener('click', (e) => {
       const el = e.target.closest('[data-act]');
       if (!el || el.disabled) { nudge(); if (!el && !st.dead) { st.dead = true; toast(T.toast.dead); } return; }
