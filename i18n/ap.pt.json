@@ -178,6 +178,7 @@
   "history": "Histórico",
   "graphs": "Gráficos",
   "completed": "Concluída",
+  "planned": "Planejada",
   "session": "Sessão {number}",
   "recovery": "Recup.",
   "back_side": "Voltar",
@@ -192,6 +193,11 @@
   "export": "Exportar",
   "exp_title": "EXPORTAR DADOS DE TREINO",
   "exp_pdf": "EXPORTAR COMO PDF",
+  "share_t": "Compartilhar relatório",
+  "share_email": "E-mail",
+  "share_msgs": "Mensagens",
+  "share_files": "Salvar em Arquivos",
+  "share_copy": "Copiar",
   "local": "Dados processados no dispositivo.",
   "time": "TEMPO",
   "rest": "DESCANSO",
@@ -255,6 +261,10 @@
   "Hip Thrust": "Elevação pélvica",
   "Romanian Deadlift": "Levantamento terra romeno",
   "Lying Leg Curl": "Mesa flexora",
+  "Plank": "Prancha",
+  "Trap Bar Deadlift": "Levantamento terra com barra hexagonal",
+  "Dumbbell Shoulder Press": "Desenvolvimento com halteres",
+  "Bicycle Crunches": "Abdominal bicicleta",
   "Stiff-Leg Deadlift": "Stiff"
  }
 }

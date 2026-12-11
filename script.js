@@ -767,14 +767,16 @@ function initAppPreview() {
     triceps: [['Triceps Pushdown', 'Cable'], ['Skull Crusher', 'Barbell']], lower_back: [['Back Extension', 'Bodyweight'], ['Good Morning', 'Barbell']],
     glutes: [['Hip Thrust', 'Barbell'], ['Romanian Deadlift', 'Barbell']], hamstrings: [['Lying Leg Curl', 'Machine'], ['Stiff-Leg Deadlift', 'Barbell']]
   };
-  const FB_A = [['Barbell Squat', 'quads', 'Barbell'], ['Bench Press', 'chest', 'Barbell'], ['Barbell Row', 'upper_back', 'Barbell'], ['Overhead Press', 'shoulders', 'Barbell'], ['Romanian Deadlift', 'hamstrings', 'Barbell']];
+  // Full Body Foundation (same exercises as the app's beginner program): [name, muscle, equipment]
+  const FB_A = [['Barbell Squat', 'quads', 'Barbell'], ['Bench Press', 'chest', 'Barbell'], ['Barbell Row', 'upper_back', 'Barbell'], ['Overhead Press', 'shoulders', 'Barbell'], ['Romanian Deadlift', 'hamstrings', 'Barbell'], ['Plank', 'abs', 'Bodyweight']];
+  const FB_B = [['Trap Bar Deadlift', 'lower_back', 'Barbell'], ['Incline Dumbbell Press', 'chest', 'Dumbbell'], ['Pull-ups', 'lats', 'Bodyweight'], ['Dumbbell Shoulder Press', 'shoulders', 'Dumbbell'], ['Leg Press', 'quads', 'Machine'], ['Bicycle Crunches', 'abs', 'Bodyweight']];
   const xn = (n) => T.ex[n] || n;
   const eqn = (e) => T.eq[e] || e;
   const lc = (s) => String(s).toLowerCase();
 
   /* ---------- state ---------- */
   function fresh(p) {
-    st = { p: p, step: START[p], dead: false, d: { w: p === 0 ? T.le.t : T.lp.w, r: p === 0 ? T.le.r : T.lp.r, log: [], side: 'front', muscles: p === 3 ? ['chest', 'biceps', 'quads'] : [], ex: [], vid: 0, done: false } };
+    st = { p: p, step: START[p], dead: false, d: { w: p === 0 ? T.le.t : T.lp.w, r: p === 0 ? T.le.r : T.lp.r, log: [], side: 'front', muscles: p === 3 ? ['chest', 'biceps', 'quads'] : [], ex: [], vid: 0, done: false, share: false, days: [false, false] } };
     maxStep = st.step;
   }
   const hot = (on) => (on ? ' data-hot' : '');
@@ -800,7 +802,14 @@ function initAppPreview() {
       '<div class="ap-d-name"><h2>' + xn('Leg Extension') + '</h2><span class="ap-watch">' + I('play', 18, '#fff') + U.watch + '</span></div>' +
       '<div class="ap-stats"><div class="ap-st pr"><div class="l">PR</div><div class="v">' + fmt(T.le.pr) + '<small>' + T.unit + '</small></div></div><div class="ap-st"><div class="l">' + T.wk_l + '</div><div class="v">6</div></div><div class="ap-st"><div class="l">' + T.sets_l + '</div><div class="v">18</div></div><div class="ap-st"><div class="l">' + U.recovery + '</div><div class="v fresh">' + U.fresh + '</div></div><span class="ap-exp">' + I('down', 18, '#d4d4d8') + '</span></div>';
   }
-  const sessCard = (n, v, hint) => '<div class="ap-sess"><div class="ap-sess-h"><span class="ap-sess-n">' + n + '</span><span class="ap-sess-t">' + fill(U.session, { number: n }) + '</span><span class="ap-sess-c">' + I('checkc', 15, '#1FBF8F') + U.completed + '</span></div><div class="ap-sess-v">' + v + '</div><div class="ap-sess-g">' + hint + '</div></div>';
+  const sessCard = (n, v, hint, planned, up) => '<div class="ap-sess' + (planned ? ' pl' : '') + '"><div class="ap-sess-h"><span class="ap-sess-n">' + n + '</span><span class="ap-sess-t">' + fill(U.session, { number: n }) + '</span>' + (up ? '<span class="ap-up">▲ +' + fmt(up) + ' ' + T.unit + '</span>' : '') + '<span class="ap-sess-c' + (planned ? ' pl' : '') + '">' + (planned ? I('target', 15, '#359EFF') + U.planned : I('checkc', 15, '#1FBF8F') + U.completed) + '</span></div><div class="ap-sess-v">' + v + '</div><div class="ap-sess-g">' + hint + '</div></div>';
+  // AI Coach plan: reps go up first, then the weight (double progression). Sessions 2-3 are done, 4+ are planned.
+  const planCards = () => {
+    const t = T.le.t, k = T.step;
+    return [[2, T.le.s2, '8-10', U.hint1, 0, 0], [3, T.le.s3, 12, U.hint2, 0, 0], [4, t, '8-10', U.hint1, 1, t - T.le.s3], [5, t, 12, U.hint2, 1, 0],
+      [6, t + k, '8-10', U.hint1, 1, k], [7, t + k, 12, U.hint2, 1, 0], [8, t + 2 * k, '8-10', U.hint1, 1, k]]
+      .map((r) => sessCard(r[0], vals(r[1], r[2], 3), r[3], r[4], r[5])).join('');
+  };
   const histRow = (n, v) => '<div class="ap-hrow"><b style="font-size:15px;font-weight:500">' + fill(U.session, { number: n }) + '</b><span style="margin-left:auto;color:#d4d4d8">' + v.replace(/<s>×<\/s>/g, '×') + '</span></div>';
 
   /* workout session */
@@ -836,10 +845,24 @@ function initAppPreview() {
          '<div class="ap-dbtns"><span class="c" style="flex:1;padding:16px;border-radius:14px;text-align:center;font-weight:700">' + U.cancel + '</span><button type="button" class="o" data-act="cta"' + hot(true) + '>' + U.finish + '</button></div></div>';
   }
 
+  /* export: share sheet (generic icons, theme colors; names are plain text) */
+  function shareSheet() {
+    const O = [['email', U.share_email, '#359EFF', '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>'],
+      ['whatsapp', 'WhatsApp', '#25D366', '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>'],
+      ['messages', U.share_msgs, '#A7FF41', '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'],
+      ['drive', 'Drive', '#FF9500', '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>'],
+      ['files', U.share_files, '#d4d4d8', '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>'],
+      ['copy', U.share_copy, '#a1a1aa', '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>']];
+    return '<div class="ap-scrim" data-act="shareclose" style="z-index:4"></div><div class="ap-share" role="dialog" aria-label="' + U.share_t + '"><span class="ap-grab"></span><h4>' + U.share_t + '</h4>' +
+      '<div class="ap-sfile">' + I('file', 22, '#A7FF41') + '<span><b>Volum-report.pdf</b><small>PDF</small></span></div><div class="ap-sgrid">' +
+      O.map((o, i) => '<button type="button" class="ap-sopt" data-act="share:' + o[0] + '"' + hot(i === 0) + '><span class="ic" style="background:' + o[2] + '24">' + ic(o[3], 26, o[2], 2) + '</span><span>' + o[1] + '</span></button>').join('') + '</div></div>';
+  }
+
   /* ---------- screens: SCREENS[pillar][step]() ---------- */
   const PG = T.prog;
   const dayHeader = (open) => '<div class="ap-dayh"><span class="l">' + PG.day1 + '</span><span class="tx"><b>' + PG.fba + '</b><span>' + PG.ex6 + '</span></span>' + I(open ? 'up' : 'down', 18, open ? '#359EFF' : '#808080') + '</div>';
   const progScreen = (withItems) => {
+    const d = st.d;
     let h = hd(U.prog_hdr_detail, true) + '<div class="ap-scroll ap-body"><div class="ap-pov"><div><div class="tag">' + U.beg.toUpperCase() + '</div><h3>' + PG.n1 + '</h3>' + (withItems ? '' : '<p class="desc">' + PG.d1 + '</p>') + '</div>';
     if (!withItems) h += '<div class="ap-pstats"><div class="ap-pstat"><b>3</b><span>' + lc(T.wk_l) + '</span></div><div class="ap-pstat"><b>45</b><span>' + U.stat_min + '</span></div><div class="ap-pstat"><b class="sm">' + PG.goal + '</b><span>' + U.stat_goal + '</span></div></div>';
     h += '<div class="ap-sec">' + U.workouts_in + '</div>';
@@ -848,8 +871,14 @@ function initAppPreview() {
       FB_A.forEach((x, i) => { h += '<div class="ap-item"><span class="b"><b>' + xn(x[0]) + '</b>' + chips(MLABEL[x[1]], x[2]) + '</span>' + watchBtn(xn(x[0]), 'watch:' + i, i === 0) + '</div>'; });
       h += '</div></div></div></div>';
     } else {
-      h += '<div class="ap-day">' + dayHeader(false) + '</div><div class="ap-day"><div class="ap-dayh"><span class="l">' + PG.day2 + '</span><span class="tx"><b>' + PG.fbb + '</b><span>' + PG.ex6 + '</span></span>' + I('down', 18, '#808080') + '</div></div></div></div>' +
-        '<div class="ap-foot"><button type="button" class="ap-cta blue" data-act="cta"' + hot(true) + '>' + U.start_prog + '</button></div>';
+      const any = d.days[0] || d.days[1];
+      [[PG.day1, PG.fba, FB_A], [PG.day2, PG.fbb, FB_B]].forEach((dy, i) => {
+        const open = d.days[i];
+        h += '<div class="ap-day"><button type="button" class="ap-dayh" data-act="day:' + i + '" aria-expanded="' + open + '"' + hot(!any && i === 0) + '><span class="l">' + dy[0] + '</span><span class="tx"><b>' + dy[1] + '</b><span>' + PG.ex6 + '</span></span>' + I(open ? 'up' : 'down', 18, open ? '#359EFF' : '#808080') + '</button>';
+        if (open) { h += '<div class="ap-items">'; dy[2].forEach((x) => { h += '<div class="ap-item"><span class="b"><b>' + xn(x[0]) + '</b>' + chips(MLABEL[x[1]], x[2]) + '</span>' + watchBtn(xn(x[0]), 'toast:play', false) + '</div>'; }); h += '</div>'; }
+        h += '</div>';
+      });
+      h += '</div></div><div class="ap-foot"><button type="button" class="ap-cta blue" data-act="cta"' + hot(any) + '>' + U.start_prog + '</button></div>';
     }
     return h;
   };
@@ -860,8 +889,7 @@ function initAppPreview() {
     /* AI Coach */
     [() => detailTop() + '<div class="ap-tabsw"><span>' + U.history + '</span><span>' + U.graphs + '</span><button type="button" data-act="next"' + hot(true) + '>' + U.ai + '</button></div><div class="ap-plan">' +
         histRow(3, vals(T.le.s3, 12, 3)) + histRow(2, vals(T.le.s2, '8-10', 3)) + histRow(1, vals(T.le.s2 - T.step * 2, 10, 3)) + '</div>',
-     () => detailTop() + '<div class="ap-tabsw"><span>' + U.history + '</span><span>' + U.graphs + '</span><span class="on">' + U.ai + '</span></div><div class="ap-plan">' +
-        sessCard(2, vals(T.le.s2, '8-10', 3), U.hint1) + sessCard(3, vals(T.le.s3, 12, 3), U.hint2) + '</div>' +
+     () => detailTop() + '<div class="ap-tabsw"><span>' + U.history + '</span><span>' + U.graphs + '</span><span class="on">' + U.ai + '</span></div><div class="ap-plan sc">' + planCards() + '</div>' +
         '<div class="ap-startbar"><button type="button" class="ap-startbtn" data-act="next"' + hot(true) + '>' + I('playf', 20, '#0a0a0a', 2, '#0a0a0a') + U.start_btn + '</button></div>',
      () => {
        const tgt = { w: T.le.t, r: '8-10', s: 3 };
@@ -878,8 +906,8 @@ function initAppPreview() {
         '<div class="ap-card2"><div class="ap-lbl" style="color:#a1a1aa">' + T.vol_by + '</div>' + [['quads', 210], ['chest', 160], ['upper_back', 185], ['biceps', 95]].map((r) => '<div class="ap-vrow"><span>' + MLABEL[r[0]] + '</span><i style="width:' + r[1] + 'px"></i></div>').join('') + '</div>',
      () => hd(U.analytics, true) + '<div class="ap-seg3"><span>' + U.vol + '</span><span>PR</span><span class="on">' + U.export + '</span></div>' +
         '<div class="ap-exhero">' + ic('<line x1="6" x2="6" y1="14" y2="22"/><line x1="12" x2="12" y1="6" y2="22"/><line x1="18" x2="18" y1="10" y2="22"/>', 64, '#A7FF41', 3) + '<h3>' + U.exp_title + '</h3><p>' + T.exp_desc + '</p></div>' +
-        '<div class="ap-excard"><span class="tx"><b>' + U.exp_pdf + '</b><span>' + T.exp_card + '</span></span><button type="button" class="ap-exbtn" data-act="cta" aria-label="' + U.exp_pdf + '"' + hot(true) + '>' + I('file', 24, '#0a0a0a') + '</button></div>' +
-        '<div class="ap-priv">' + I('lock', 16, '#808080') + '<span>' + U.local + '</span></div>'],
+        '<div class="ap-excard"><span class="tx"><b>' + U.exp_pdf + '</b><span>' + T.exp_card + '</span></span><button type="button" class="ap-exbtn" data-act="share" aria-label="' + U.exp_pdf + '"' + hot(!st.d.share) + '>' + I('file', 24, '#0a0a0a') + '</button></div>' +
+        '<div class="ap-priv">' + I('lock', 16, '#808080') + '<span>' + U.local + '</span></div>' + (st.d.share ? shareSheet() : '')],
     /* Build yours */
     [() => {
       const d = st.d, n = d.muscles.length, side = d.side, areas = AREAS[side];
@@ -953,7 +981,7 @@ function initAppPreview() {
     if (f) { const h = scr.querySelector('[data-hot]') || scr.querySelector('button'); if (h && h.focus) h.focus({ preventScroll: true }); }
     // Return to the capsules only when the user ARRIVES at the last screen (not for capsules that
     // start on their last screen, and not on every tap while already there).
-    const nowLast = last() && !(st.p === 0 && !st.d.done); // AI Coach: the last screen is interactive; the loop ends after Add & Finish
+    const nowLast = last() && !((st.p <= 2) && !st.d.done); // AI Coach / Programs / Your data: the last screen is interactive; the loop ends after Add & Finish / Start / Share
     if (!nowLast) { clearTimeout(loopTimer); loopTimer = null; }
     else if (loopActive && !wasLast && !loopTimer) loopTimer = setTimeout(() => { loopTimer = null; if (loopActive) { loopActive = false; returnToChips(); } }, 1500);
     wasLast = nowLast;
@@ -974,12 +1002,28 @@ function initAppPreview() {
     else if (a === 'back') { if (st.step > 0) go(st.step - 1, f); else nudge(); }
     else if (a.indexOf('toast:') === 0) { const k = a.slice(6); toast(k === 'prem' ? T.toast.prem : k === 'play' ? T.toast.play : T.toast.dead); }
     else if (a === 'cta') {
+      if ((st.p === 1 || st.p === 2) && !d.done) { d.done = true; render(false); }
       toast(T.toast.cta); const c = $('apCta'); c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop');
-      if (c.getBoundingClientRect().bottom > window.innerHeight) c.scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
+      if (!loopActive && c.getBoundingClientRect().bottom > window.innerHeight) c.scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
     }
     else if (a === 'w+' || a === 'w-') { d.w = Math.max(T.step, d.w + (a === 'w+' ? T.step : -T.step)); render(false); keep(a); }
     else if (a === 'r+' || a === 'r-') { d.r = Math.max(1, d.r + (a === 'r+' ? 1 : -1)); render(false); keep(a); }
     else if (a === 'addset') { d.log.push({ w: d.w, r: d.r }); go(1, f); }
+    else if (a === 'share') { d.share = true; render(f); }
+    else if (a === 'shareclose') { d.share = false; render(false); }
+    else if (a.indexOf('share:') === 0) { d.share = false; render(false); act('cta', false); }
+    else if (a.indexOf('day:') === 0) {
+      const i = +a.slice(4); d.days[i] = !d.days[i];
+      const y = (scr.querySelector('.ap-scroll') || {}).scrollTop || 0;
+      render(false);
+      const sc = scr.querySelector('.ap-scroll');
+      if (sc) {
+        sc.scrollTop = y;
+        const hdr = scr.querySelectorAll('.ap-dayh')[i];
+        if (d.days[i] && hdr) { const k = sc.getBoundingClientRect().height / sc.clientHeight || 1; sc.scrollTop = y + (hdr.getBoundingClientRect().top - sc.getBoundingClientRect().top) / k - 8; }
+      }
+      keep(a);
+    }
     else if (a === 'addset3') { d.log.push({ w: d.w, r: d.r }); render(false); }
     else if (a === 'finish3') { d.log.push({ w: d.w, r: d.r }); d.done = true; render(false); }
     else if (a === 'addset2') { d.log.push({ w: d.w, r: d.r }); render(false); keep(a); }
@@ -1010,7 +1054,6 @@ function initAppPreview() {
     });
     $('apDots').addEventListener('click', (e) => { const b = e.target.closest('[data-dot]'); if (b && !b.disabled) go(+b.getAttribute('data-dot'), false); });
     $('apReplay').textContent = T.replay;
-    $('apSample').textContent = T.sample;
     $('apReplay').addEventListener('click', () => { pick(st.p, false); startLoop(); });
     $('apNext').addEventListener('click', () => { pick((st.p + 1) % 6, false, 'next'); startLoop(); });
     const ce = $('apChips');

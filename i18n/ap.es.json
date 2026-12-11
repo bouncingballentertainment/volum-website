@@ -178,6 +178,7 @@
   "history": "Historial",
   "graphs": "Gráficos",
   "completed": "Completada",
+  "planned": "Planeada",
   "session": "Sesión {number}",
   "recovery": "Recup.",
   "back_side": "Atrás",
@@ -192,6 +193,11 @@
   "export": "Exportar",
   "exp_title": "EXPORTAR DATOS",
   "exp_pdf": "EXPORTAR COMO PDF",
+  "share_t": "Compartir informe",
+  "share_email": "Correo",
+  "share_msgs": "Mensajes",
+  "share_files": "Guardar en Archivos",
+  "share_copy": "Copiar",
   "local": "Datos procesados localmente.",
   "time": "TIEMPO",
   "rest": "DESCANSO",
@@ -255,6 +261,10 @@
   "Hip Thrust": "Hip thrust",
   "Romanian Deadlift": "Peso muerto rumano",
   "Lying Leg Curl": "Curl femoral acostado",
+  "Plank": "Plancha",
+  "Trap Bar Deadlift": "Peso muerto con barra hexagonal",
+  "Dumbbell Shoulder Press": "Press de hombros con mancuernas",
+  "Bicycle Crunches": "Abdominales bicicleta",
   "Stiff-Leg Deadlift": "Peso muerto piernas rígidas"
  }
 }
