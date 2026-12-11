@@ -108,6 +108,11 @@ function main() {
   for (const locale of LOCALES) {
     const dataPath = path.join(ROOT, 'i18n', `${locale.code}.json`);
     const data = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+    // Interactive phone preview text (nested, so it lives in its own file). Embedded as JSON.
+    const apPath = path.join(ROOT, 'i18n', `ap.${locale.code}.json`);
+    if (fs.existsSync(apPath)) {
+      data.ap_strings_json = JSON.stringify(JSON.parse(fs.readFileSync(apPath, 'utf8'))).replace(/</g, '\\u003c');
+    }
     const html = renderTemplate(template, data, locale);
     fs.mkdirSync(path.dirname(locale.outFile), { recursive: true });
     fs.writeFileSync(locale.outFile, html, 'utf8');

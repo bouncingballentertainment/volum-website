@@ -133,7 +133,7 @@
 
   <meta name="theme-color" content="#0A121E">
   <link rel="icon" href="/assets/icon.png">
-  <link rel="stylesheet" href="/style.css?v=2.3">
+  <link rel="stylesheet" href="/style.css?v=2.4">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" onload="this.rel='stylesheet'">
@@ -222,7 +222,7 @@
         </div>
       </div>
 
-      <div class="hero-visual" aria-label="{{hero_visual_label}}">
+      <div class="hero-visual" id="apStage" aria-label="{{hero_visual_label}}">
         <div class="hero-stage">
           <div class="hero-screen hero-screen-back">
             <img src="/assets/app-workout.jpeg"
@@ -233,6 +233,7 @@
             <img src="/assets/pillars/ai-coach.webp?v=4"
                  alt="{{hero_img_home_alt}}"
                  loading="eager" fetchpriority="high" width="540" height="900">
+            <div class="ap-live" id="apLive"></div>
           </div>
 
           <div class="hero-datacard">
@@ -252,6 +253,33 @@
       </div>
 
     </div><!-- /hero-row -->
+
+    <!-- Phone only: the hero phone turns into a tappable app preview; this block appears under it (filled by initAppPreview) -->
+    <div class="container ap-after" id="apAfter">
+      <div class="ap-chips" id="apChips" role="tablist" aria-label="{{pillars_chips_label}}"></div>
+      <div class="ap-dots" id="apDots" role="group"></div>
+      <p class="ap-cap" id="apCap" aria-live="polite"></p>
+      <div class="ap-info">
+        <h3 id="apH3"></h3>
+        <p class="ap-lead" id="apLead"></p>
+        <div class="ap-know"><h4 id="apKnowH"></h4><ul id="apKnow"></ul></div>
+        <div class="ap-ctab" id="apCta">
+          <p id="apCtaText"></p>
+          <div class="ap-stores">
+            <a class="play-cta" data-slot="preview" href="https://play.google.com/store/apps/details?id=com.volum.app&amp;referrer=utm_source%3Dapp-volum.com%26utm_medium%3Dwebsite%26utm_campaign%3Dpreview" target="_blank" rel="noopener">
+              <img src="{{play_badge_src}}" alt="{{play_badge_alt}}" width="646" height="250" loading="lazy">
+            </a>
+            <a class="play-cta appstore-cta" data-slot="preview" href="https://apps.apple.com/app/id6759938940?ct=preview" target="_blank" rel="noopener">
+              <img src="{{appstore_badge_src}}" alt="{{appstore_badge_alt}}" width="120" height="40" loading="lazy">
+            </a>
+          </div>
+          <span class="ap-trial">{{hero_trial}}</span>
+          <div><button type="button" class="ap-next" id="apNext"></button></div>
+          <div><button type="button" class="ap-replay" id="apReplay"></button></div>
+        </div>
+        <p class="ap-sample" id="apSample"></p>
+      </div>
+    </div>
 
     <div class="container hero-proof-wrap">
       <p class="hero-proof hero-proof-below">{{hero_proof}}</p>
@@ -640,6 +668,7 @@
     <a class="sticky-cta-btn" data-slot="sticky" href="https://apps.apple.com/app/id6759938940?ct=sticky" target="_blank" rel="noopener">App Store</a>
   </div>
 
-  <script src="/script.js?v=3.2"></script>
+  <script type="application/json" id="apStrings">{{{ap_strings_json}}}</script>
+  <script src="/script.js?v=3.3"></script>
 </body>
 </html>
