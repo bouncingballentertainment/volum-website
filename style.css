@@ -2214,19 +2214,16 @@ html { scroll-padding-top: 72px; -webkit-tap-highlight-color: rgba(167,255,65,0.
 @media (max-width: 768px) {
   .hh-desk { display: none; }
   .hh-phone { display: block; white-space: nowrap; }
+  .hero-headline { min-height: 2.2em; }
   .hero { padding-top: 64px; }
-  .hero-headline { font-size: min(30px, 7.6vw); min-height: 0; margin: 0 0 10px; text-wrap: nowrap; }
+  .hero-headline { font-size: min(30px, 7vw); margin: 0 0 10px; text-wrap: nowrap; }
 
-  /* Store buttons: own store big, other one smaller; unknown OS / Europe: both big */
+  /* Store buttons: both the same visible size, side by side (own store first via order).
+     The Play PNG has built-in padding, so it is sized wider than the App Store SVG to look equal. */
   .store-ctas { flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 6px; }
-  /* default (unknown OS / Europe): both big, side by side. Play PNG has padding, so it is sized by width */
   .store-ctas .play-cta, .store-ctas .appstore-cta { flex: 0 0 auto; margin: 0; }
-  .store-ctas .play-cta img { width: calc(50vw - 29px); height: auto; max-width: 190px; }
-  .store-ctas .appstore-cta img { width: calc(50vw - 33px); height: auto; max-width: 170px; }
-  .os-android:not(.eu) .store-ctas .play-cta img { width: min(200px, 58vw); max-width: none; }
-  .os-android:not(.eu) .store-ctas .appstore-cta img,
-  .os-ios .store-ctas .play-cta img { width: min(120px, 34vw); opacity: .9; }
-  .os-ios .store-ctas .appstore-cta img { width: min(200px, 58vw); max-width: none; }
+  .store-ctas .play-cta img { width: min(182px, 45vw); height: auto; }
+  .store-ctas .appstore-cta img { width: min(144px, 35.5vw); height: auto; }
 
   /* Trial line as an app-style pill */
   .hero-trial {
@@ -2249,4 +2246,18 @@ html { scroll-padding-top: 72px; -webkit-tap-highlight-color: rgba(167,255,65,0.
   .pillar-copy h3 { font-size: 16px; margin-bottom: 4px; }
   .pillar-copy p { font-size: 13.5px; line-height: 1.45; margin: 0; max-width: none;
     display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+}
+
+/* ═══ PHONE: no layout change when the live preview switches on (fixes the jump) ═══
+   The hero phone is drawn at its final size from the start; going live only swaps what is inside it. */
+@media (max-width: 768px) {
+  .hero { --fw: 300px; --fs: .73; }
+  .hero-stage { height: calc(var(--lw) * 860 / 411 + 14px); transition: none; }
+  .hero-screen-front { width: var(--lw); height: calc(var(--lw) * 860 / 411); left: 0; transition: none; animation: none; } /* no float bob: it popped 8px when going live */
+  .hero-screen-front .hero-shot { width: var(--fw); height: calc(var(--fw) * 900 / 540); }
+  .hero.is-live .hero-screen-front { transition: none; }
+  .ap-screen { transition: none; }
+}
+@media (max-width: 900px) and (orientation: landscape) and (max-height: 500px) {
+  .hero { --fw: 200px; --fs: .487; }
 }

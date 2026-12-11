@@ -511,8 +511,8 @@ function initStoreLinks() {
 
 // Per-feature headline + example chip (text only; layout unchanged). Fades out, swaps, fades in.
 function swapHeroText(btn, i) {
-  // Phones keep one fixed 2-line headline (.hh-phone); only desktop rotates it (.hh-desk).
-  const h = window.matchMedia('(max-width: 768px)').matches ? null : document.querySelector('.hero-headline .hh-desk');
+  // Two copies of the headline: .hh-phone (always 2 fixed lines) on phones, .hh-desk on desktop.
+  const h = document.querySelector('.hero-headline ' + (window.matchMedia('(max-width: 768px)').matches ? '.hh-phone' : '.hh-desk'));
   const chip = document.querySelector('.hero-chip');
   const fade = (el, fn) => {
     if (!el) return;
