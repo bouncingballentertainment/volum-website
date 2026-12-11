@@ -774,7 +774,7 @@ function initAppPreview() {
 
   /* ---------- state ---------- */
   function fresh(p) {
-    st = { p: p, step: START[p], dead: false, d: { w: p === 0 ? T.le.t : T.lp.w, r: p === 0 ? T.le.r : T.lp.r, log: [], side: 'front', muscles: p === 3 ? ['chest', 'biceps', 'quads'] : [], ex: [], vid: 0 } };
+    st = { p: p, step: START[p], dead: false, d: { w: p === 0 ? T.le.t : T.lp.w, r: p === 0 ? T.le.r : T.lp.r, log: [], side: 'front', muscles: p === 3 ? ['chest', 'biceps', 'quads'] : [], ex: [], vid: 0, done: false } };
     maxStep = st.step;
   }
   const hot = (on) => (on ? ' data-hot' : '');
@@ -816,6 +816,8 @@ function initAppPreview() {
     const addLbl = fill(U.add_set, { number: n });
     if (mode === 'first') h += '<div class="ap-btnrow"><button type="button" class="ap-addset" data-act="addset"' + hot(true) + '>' + addLbl + '</button></div>';
     else if (mode === 'second') h += '<div class="ap-btnrow"><button type="button" class="ap-fin" data-act="finish"' + hot(true) + '>' + I('flag', 18, '#fff') + U.add_fin + '</button><button type="button" class="ap-addset" data-act="addset2">' + addLbl + '</button></div>';
+    else if (mode === 'first3') h += '<div class="ap-btnrow"><button type="button" class="ap-addset" data-act="addset3"' + hot(true) + '>' + addLbl + '</button></div>';
+    else if (mode === 'second3') h += '<div class="ap-btnrow"><button type="button" class="ap-fin" data-act="finish3"' + hot(true) + '>' + I('flag', 18, '#fff') + U.add_fin + '</button><button type="button" class="ap-addset" data-act="addset2">' + addLbl + '</button></div>';
     else if (mode === 'none') h += '<div class="ap-btnrow"></div>';
     else h += '<div class="ap-btnrow"><button type="button" class="ap-addset" data-act="cta"' + hot(true) + '>' + addLbl + '</button></div>';
     if (d.log.length) {
@@ -824,6 +826,14 @@ function initAppPreview() {
       h += '</div></div>';
     }
     return h;
+  }
+
+  /* final dialog shared by the AI Coach and Clean design flows */
+  function doneScreen(title, tgt) {
+       const L = st.d.log; let vol = 0; L.forEach((s) => { vol += s.w * s.r; });
+       const rows = L.map((s, i) => '<div class="r"><span>' + (i + 1) + '</span><span>' + fmt(s.w) + ' <small>' + T.unit + '</small></span><span>' + s.r + '</span></div>').join('');
+       return session(title, tgt, 'none') + '<div class="ap-scrim"></div><div class="ap-dlg"><span>' + I('checkc', 44, '#A7FF41', 2) + '</span><h4>' + U.fin_t + '</h4><p>' + L.length + ' ' + lc(T.sets_l) + ' · ' + fmt(vol) + ' ' + T.unit + ' ' + T.vol_total + '</p><hr><div class="ap-dtab"><div class="r h"><span>' + T.set_l + '</span><span>' + T.weight_l + '</span><span>' + T.reps_l + '</span></div>' + rows + '</div>' +
+         '<div class="ap-dbtns"><span class="c" style="flex:1;padding:16px;border-radius:14px;text-align:center;font-weight:700">' + U.cancel + '</span><button type="button" class="o" data-act="cta"' + hot(true) + '>' + U.finish + '</button></div></div>';
   }
 
   /* ---------- screens: SCREENS[pillar][step]() ---------- */
@@ -853,7 +863,10 @@ function initAppPreview() {
      () => detailTop() + '<div class="ap-tabsw"><span>' + U.history + '</span><span>' + U.graphs + '</span><span class="on">' + U.ai + '</span></div><div class="ap-plan">' +
         sessCard(2, vals(T.le.s2, '8-10', 3), U.hint1) + sessCard(3, vals(T.le.s3, 12, 3), U.hint2) + '</div>' +
         '<div class="ap-startbar"><button type="button" class="ap-startbtn" data-act="next"' + hot(true) + '>' + I('playf', 20, '#0a0a0a', 2, '#0a0a0a') + U.start_btn + '</button></div>',
-     () => session(xn('Leg Extension'), { w: T.le.t, r: '8-10', s: 3 }, 'last')],
+     () => {
+       const tgt = { w: T.le.t, r: '8-10', s: 3 };
+       return st.d.done ? doneScreen(xn('Leg Extension'), tgt) : session(xn('Leg Extension'), tgt, st.d.log.length ? 'second3' : 'first3');
+     }],
     /* Programs */
     [() => hd(U.prog_hdr_levels, true) + '<div class="ap-intro"><h3>' + U.level_h + '</h3><p>' + U.level_sub + '</p></div><div class="ap-lvls">' +
         lvl('first', U.beg, 'free', U.beg_exp, U.beg_d, 'next', true) + lvl('', U.int, 'prem', U.int_exp + ' · ' + U.trial_inc, U.int_d, 'toast:prem', false) + lvl('', U.adv, 'prem', U.adv_exp + ' · ' + U.trial_inc, U.adv_d, 'toast:prem', false) + '</div>',
@@ -907,12 +920,7 @@ function initAppPreview() {
     /* Clean design */
     [() => session(xn('Leg Press'), { w: T.lp.w, r: '9-11', s: 3 }, 'first'),
      () => session(xn('Leg Press'), { w: T.lp.w, r: '9-11', s: 3 }, 'second'),
-     () => {
-       const L = st.d.log; let vol = 0; L.forEach((s) => { vol += s.w * s.r; });
-       const rows = L.map((s, i) => '<div class="r"><span>' + (i + 1) + '</span><span>' + fmt(s.w) + ' <small>' + T.unit + '</small></span><span>' + s.r + '</span></div>').join('');
-       return session(xn('Leg Press'), { w: T.lp.w, r: '9-11', s: 3 }, 'none') + '<div class="ap-scrim"></div><div class="ap-dlg"><span>' + I('checkc', 44, '#A7FF41', 2) + '</span><h4>' + U.fin_t + '</h4><p>' + L.length + ' ' + lc(T.sets_l) + ' · ' + fmt(vol) + ' ' + T.unit + ' ' + T.vol_total + '</p><hr><div class="ap-dtab"><div class="r h"><span>' + T.set_l + '</span><span>' + T.weight_l + '</span><span>' + T.reps_l + '</span></div>' + rows + '</div>' +
-         '<div class="ap-dbtns"><span class="c" style="flex:1;padding:16px;border-radius:14px;text-align:center;font-weight:700">' + U.cancel + '</span><button type="button" class="o" data-act="cta"' + hot(true) + '>' + U.finish + '</button></div></div>';
-     }]
+     () => doneScreen(xn('Leg Press'), { w: T.lp.w, r: '9-11', s: 3 })]
   ];
 
   /* ---------- render / actions ---------- */
@@ -945,7 +953,7 @@ function initAppPreview() {
     if (f) { const h = scr.querySelector('[data-hot]') || scr.querySelector('button'); if (h && h.focus) h.focus({ preventScroll: true }); }
     // Return to the capsules only when the user ARRIVES at the last screen (not for capsules that
     // start on their last screen, and not on every tap while already there).
-    const nowLast = last();
+    const nowLast = last() && !(st.p === 0 && !st.d.done); // AI Coach: the last screen is interactive; the loop ends after Add & Finish
     if (!nowLast) { clearTimeout(loopTimer); loopTimer = null; }
     else if (loopActive && !wasLast && !loopTimer) loopTimer = setTimeout(() => { loopTimer = null; if (loopActive) { loopActive = false; returnToChips(); } }, 1500);
     wasLast = nowLast;
@@ -972,6 +980,8 @@ function initAppPreview() {
     else if (a === 'w+' || a === 'w-') { d.w = Math.max(T.step, d.w + (a === 'w+' ? T.step : -T.step)); render(false); keep(a); }
     else if (a === 'r+' || a === 'r-') { d.r = Math.max(1, d.r + (a === 'r+' ? 1 : -1)); render(false); keep(a); }
     else if (a === 'addset') { d.log.push({ w: d.w, r: d.r }); go(1, f); }
+    else if (a === 'addset3') { d.log.push({ w: d.w, r: d.r }); render(false); }
+    else if (a === 'finish3') { d.log.push({ w: d.w, r: d.r }); d.done = true; render(false); }
     else if (a === 'addset2') { d.log.push({ w: d.w, r: d.r }); render(false); keep(a); }
     else if (a === 'finish') { d.log.push({ w: d.w, r: d.r }); go(2, f); }
     else if (a.indexOf('side:') === 0) { d.side = a.slice(5); render(false); keep(a); }
