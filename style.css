@@ -1809,3 +1809,41 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   .hero-screen-front .hero-shot, .hero-pbtn, .hero-chip, .hero-datacard { transition: none; }
   .hero-pcap.is-swap { animation: none; }
 }
+
+
+/* ═══ HERO MOBILE v3 (option D, 2026-12): more of the app screen, calmer text ═══ */
+.hero-trial-more { display: inline; }
+@media (max-width: 768px) {
+  .hero { padding-top: 72px; padding-bottom: 40px; }
+  .hero-eyebrow { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .hero-headline { font-size: 30px; line-height: 1.1; letter-spacing: -0.5px; margin: 0 0 8px; text-wrap: balance; }
+  .hero-sub { font-size: 15px; line-height: 1.45; margin: 0; max-width: 340px; text-wrap: balance; }
+  .store-ctas { flex-wrap: nowrap; gap: 10px; margin-top: 14px; }
+  .store-ctas .play-cta, .store-ctas .appstore-cta { margin: 0; }
+  .store-ctas .play-cta img { width: 158px; }
+  .store-ctas .appstore-cta img { width: 122px; }
+  .hero-trial { font-size: 12.5px; line-height: 1.4; margin: 8px 0 0; }
+  .hero-trial-more { display: none; }
+  .hero-pillars { margin-top: 14px; }
+  .hero-pbtns { padding: 0 2px 2px; }
+  .hero-pbtn { min-height: 36px; padding: 0 14px; position: relative; }
+  .hero-pbtn::after { content: ""; position: absolute; inset: -4px 0; }
+  .hero-pcap { margin: 8px 0 0; min-height: 24px; padding-right: 44px; min-width: 0; max-width: 100%; overflow: hidden; }
+  .hero-pcap strong { font-size: 13px; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hero-ppause { width: 36px; height: 36px; bottom: -6px; }
+  /* Phone: bigger, cropped at the fold with a soft fade */
+  .hero-visual { margin-top: 10px; height: 360px; overflow: hidden; padding-top: 16px;
+    -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); }
+  .hero-stage { width: 300px; height: calc(240px * 1000 / 540 + 20px); }
+  .hero-screen-front { width: 240px; left: 30px; }
+  .hero-chip { top: -4px; right: 6px; font-size: 11.5px; padding: 6px 11px; }
+  .hero-datacard { display: none; } /* keep the app screen clear on mobile */
+}
+@media (max-width: 360px) {
+  .hero-headline { font-size: 28px; }
+  .store-ctas .play-cta img { width: 150px; }
+  .store-ctas .appstore-cta img { width: 116px; }
+  .hero-visual { height: 330px; }
+  .hero-stage { width: 280px; height: calc(226px * 1000 / 540 + 20px); }
+  .hero-screen-front { width: 226px; left: 27px; }
+}
