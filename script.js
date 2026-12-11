@@ -825,8 +825,6 @@ function initAppPreview() {
     const addLbl = fill(U.add_set, { number: n });
     if (mode === 'first') h += '<div class="ap-btnrow"><button type="button" class="ap-addset" data-act="addset"' + hot(true) + '>' + addLbl + '</button></div>';
     else if (mode === 'second') h += '<div class="ap-btnrow"><button type="button" class="ap-fin" data-act="finish"' + hot(true) + '>' + I('flag', 18, '#fff') + U.add_fin + '</button><button type="button" class="ap-addset" data-act="addset2">' + addLbl + '</button></div>';
-    else if (mode === 'first3') h += '<div class="ap-btnrow"><button type="button" class="ap-addset" data-act="addset3"' + hot(true) + '>' + addLbl + '</button></div>';
-    else if (mode === 'second3') h += '<div class="ap-btnrow"><button type="button" class="ap-fin" data-act="finish3"' + hot(true) + '>' + I('flag', 18, '#fff') + U.add_fin + '</button><button type="button" class="ap-addset" data-act="addset2">' + addLbl + '</button></div>';
     else if (mode === 'none') h += '<div class="ap-btnrow"></div>';
     else h += '<div class="ap-btnrow"><button type="button" class="ap-addset" data-act="cta"' + hot(true) + '>' + addLbl + '</button></div>';
     if (d.log.length) {
@@ -890,11 +888,7 @@ function initAppPreview() {
     [() => detailTop() + '<div class="ap-tabsw"><span>' + U.history + '</span><span>' + U.graphs + '</span><button type="button" data-act="next"' + hot(true) + '>' + U.ai + '</button></div><div class="ap-plan">' +
         histRow(3, vals(T.le.s3, 12, 3)) + histRow(2, vals(T.le.s2, '8-10', 3)) + histRow(1, vals(T.le.s2 - T.step * 2, 10, 3)) + '</div>',
      () => detailTop() + '<div class="ap-tabsw"><span>' + U.history + '</span><span>' + U.graphs + '</span><span class="on">' + U.ai + '</span></div><div class="ap-plan sc">' + planCards() + '</div>' +
-        '<div class="ap-startbar"><button type="button" class="ap-startbtn" data-act="next"' + hot(true) + '>' + I('playf', 20, '#0a0a0a', 2, '#0a0a0a') + U.start_btn + '</button></div>',
-     () => {
-       const tgt = { w: T.le.t, r: '8-10', s: 3 };
-       return st.d.done ? doneScreen(xn('Leg Extension'), tgt) : session(xn('Leg Extension'), tgt, st.d.log.length ? 'second3' : 'first3');
-     }],
+        '<div class="ap-startbar"><button type="button" class="ap-startbtn" data-act="cta"' + hot(true) + '>' + I('playf', 20, '#0a0a0a', 2, '#0a0a0a') + U.start_btn + '</button></div>'],
     /* Programs */
     [() => hd(U.prog_hdr_levels, true) + '<div class="ap-intro"><h3>' + U.level_h + '</h3><p>' + U.level_sub + '</p></div><div class="ap-lvls">' +
         lvl('first', U.beg, 'free', U.beg_exp, U.beg_d, 'next', true) + lvl('', U.int, 'prem', U.int_exp + ' · ' + U.trial_inc, U.int_d, 'toast:prem', false) + lvl('', U.adv, 'prem', U.adv_exp + ' · ' + U.trial_inc, U.adv_d, 'toast:prem', false) + '</div>',
@@ -981,7 +975,7 @@ function initAppPreview() {
     if (f) { const h = scr.querySelector('[data-hot]') || scr.querySelector('button'); if (h && h.focus) h.focus({ preventScroll: true }); }
     // Return to the capsules only when the user ARRIVES at the last screen (not for capsules that
     // start on their last screen, and not on every tap while already there).
-    const nowLast = last() && !((st.p <= 2) && !st.d.done); // AI Coach / Programs / Your data: the last screen is interactive; the loop ends after Add & Finish / Start / Share
+    const nowLast = last() && !((st.p <= 2) && !st.d.done); // AI Coach / Programs / Your data: the last screen is interactive; the loop ends after Start Workout / Start / Share
     if (!nowLast) { clearTimeout(loopTimer); loopTimer = null; }
     else if (loopActive && !wasLast && !loopTimer) loopTimer = setTimeout(() => { loopTimer = null; if (loopActive) { loopActive = false; returnToChips(); } }, 1500);
     wasLast = nowLast;
@@ -1002,7 +996,7 @@ function initAppPreview() {
     else if (a === 'back') { if (st.step > 0) go(st.step - 1, f); else nudge(); }
     else if (a.indexOf('toast:') === 0) { const k = a.slice(6); toast(k === 'prem' ? T.toast.prem : k === 'play' ? T.toast.play : T.toast.dead); }
     else if (a === 'cta') {
-      if ((st.p === 1 || st.p === 2) && !d.done) { d.done = true; render(false); }
+      if (st.p <= 2 && !d.done) { d.done = true; render(false); }
       toast(T.toast.cta); const c = $('apCta'); c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop');
       if (!loopActive && c.getBoundingClientRect().bottom > window.innerHeight) c.scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
     }
@@ -1024,8 +1018,6 @@ function initAppPreview() {
       }
       keep(a);
     }
-    else if (a === 'addset3') { d.log.push({ w: d.w, r: d.r }); render(false); }
-    else if (a === 'finish3') { d.log.push({ w: d.w, r: d.r }); d.done = true; render(false); }
     else if (a === 'addset2') { d.log.push({ w: d.w, r: d.r }); render(false); keep(a); }
     else if (a === 'finish') { d.log.push({ w: d.w, r: d.r }); go(2, f); }
     else if (a.indexOf('side:') === 0) { d.side = a.slice(5); render(false); keep(a); }

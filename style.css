@@ -1954,3 +1954,11 @@ html { scroll-padding-top: 72px; -webkit-tap-highlight-color: rgba(167,255,65,0.
 
 /* Phone: the "What you get with Volum" list is removed (the live preview already covers the features) */
 @media (max-width: 768px) { .pillars { display: none; } }
+
+/* Phone: no empty gap after the preview. The store-badge block takes no space until the last screen opens it. */
+@media (max-width: 768px) {
+  .ap-ctab { min-height: 0; max-height: 0; margin-top: 0; overflow: hidden; transition: opacity .35s, transform .35s, max-height .4s ease, margin-top .4s ease; }
+  .ap-ctab.on { max-height: 420px; margin-top: 18px; }
+  .hero { padding-bottom: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .ap-ctab { transition: none; } }
