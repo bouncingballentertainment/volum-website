@@ -193,9 +193,36 @@
     <div class="container hero-row">
 
       <div class="hero-content">
-        <p class="hero-eyebrow">Gym tracker with an AI Coach</p>
-        <h1 class="hero-headline">Log today.<br><span class="hl">See what's next.</span></h1>
-        <p class="hero-sub">Log your sets. The AI Coach on your phone suggests your next weight and reps.</p>
+        <div class="hero-top">
+          <p class="hero-eyebrow">Gym tracker with an AI Coach</p>
+          <button type="button" class="hero-ppause" data-label-pause="Pause tour" data-label-play="Play tour" aria-pressed="false" hidden>Pause tour</button>
+        </div>
+        <div class="hero-slides">
+          <div class="hero-slide is-on" data-i="0">
+            <h1 class="hero-headline">Log today.<br><span class="hl">See what's next.</span></h1>
+            <p class="hero-sub">Log your sets. The AI Coach on your phone suggests your next weight and reps.</p>
+          </div>
+          <div class="hero-slide" data-i="1" aria-hidden="true">
+            <div class="hero-headline">Start with a plan,<br><span class="hl">not guesswork.</span></div>
+            <p class="hero-sub">Beginner free. Intermediate and Advanced: Premium.</p>
+          </div>
+          <div class="hero-slide" data-i="2" aria-hidden="true">
+            <div class="hero-headline">Your workouts.<br><span class="hl">On your phone.</span></div>
+            <p class="hero-sub">Workout data stays on your phone. Export it as a PDF.</p>
+          </div>
+          <div class="hero-slide" data-i="3" aria-hidden="true">
+            <div class="hero-headline">Build your own<br><span class="hl">workout fast.</span></div>
+            <p class="hero-sub">Pick muscles, choose exercises or add your own.</p>
+          </div>
+          <div class="hero-slide" data-i="4" aria-hidden="true">
+            <div class="hero-headline">See how it's done,<br><span class="hl">one tap.</span></div>
+            <p class="hero-sub">Tap Watch. Videos play from YouTube.</p>
+          </div>
+          <div class="hero-slide" data-i="5" aria-hidden="true">
+            <div class="hero-headline">Built for<br><span class="hl">the workout.</span></div>
+            <p class="hero-sub">Big weight and reps buttons for use between sets.</p>
+          </div>
+        </div>
         <div class="store-ctas" id="download">
             <a class="play-cta" data-slot="hero" href="https://play.google.com/store/apps/details?id=com.volum.app&amp;referrer=utm_source%3Dapp-volum.com%26utm_medium%3Dwebsite%26utm_campaign%3Dhero_v2" target="_blank" rel="noopener">
           <img src="/assets/badges/play-en.png" alt="Get it on Google Play" width="646" height="250">
@@ -211,15 +238,14 @@
         <p class="region-note hero-trial">Free to start. 14-day Premium trial, no card. Then free with ads, or Premium.</p>
         <div class="hero-pillars" role="group" aria-label="Volum features">
           <div class="hero-pbtns">
-          <a class="hero-pbtn is-active" href="#pillar-panel-1" data-i="0" data-img="/assets/app-ai-coach.jpeg" data-alt="Volum AI Coach screen with the suggested weight, reps and sets for the next session" data-cap="Suggests your next weight and reps." data-note="Runs on your phone.">AI Coach</a>
-          <a class="hero-pbtn" href="#pillar-panel-2" data-i="1" data-img="/assets/pillars/programs.webp" data-alt="Volum program picker with Beginner, Intermediate and Advanced levels" data-cap="Start with a plan, not guesswork." data-note="Beginner free. Intermediate and Advanced: Premium.">Programs</a>
-          <a class="hero-pbtn" href="#pillar-panel-3" data-i="2" data-img="/assets/pillars/privacy.webp" data-alt="Volum analytics export screen noting data is processed on the device" data-cap="Your workout data stays on your phone." data-note="No account needed.">Your data</a>
-          <a class="hero-pbtn" href="#pillar-panel-4" data-i="3" data-img="/assets/pillars/build.webp" data-alt="Volum muscle picker with chest, biceps and quads selected" data-cap="Build your own workout fast." data-note="Add your own exercises too.">Build yours</a>
-          <a class="hero-pbtn" href="#pillar-panel-5" data-i="4" data-img="/assets/pillars/watch.webp" data-alt="Volum program with a red Watch button next to each exercise" data-cap="See how it's done, one tap." data-note="Videos play from YouTube.">Watch</a>
-          <a class="hero-pbtn" href="#pillar-panel-6" data-i="5" data-img="/assets/pillars/clean.webp" data-alt="Volum set logging screen with large weight and reps controls" data-cap="Built for the workout." data-note="Log a set in a few taps.">Clean design</a>
+          <a class="hero-pbtn is-active" href="#pillar-panel-1" data-i="0" data-img="/assets/app-ai-coach.jpeg" data-alt="Volum AI Coach screen with the suggested weight, reps and sets for the next session">AI Coach</a>
+          <a class="hero-pbtn" href="#pillar-panel-2" data-i="1" data-img="/assets/pillars/programs.webp" data-alt="Volum program picker with Beginner, Intermediate and Advanced levels">Programs</a>
+          <a class="hero-pbtn" href="#pillar-panel-3" data-i="2" data-img="/assets/pillars/privacy.webp" data-alt="Volum analytics export screen noting data is processed on the device">Your data</a>
+          <a class="hero-pbtn" href="#pillar-panel-4" data-i="3" data-img="/assets/pillars/build.webp" data-alt="Volum muscle picker with chest, biceps and quads selected">Build yours</a>
+          <a class="hero-pbtn" href="#pillar-panel-5" data-i="4" data-img="/assets/pillars/watch.webp" data-alt="Volum program with a red Watch button next to each exercise">Watch</a>
+          <a class="hero-pbtn" href="#pillar-panel-6" data-i="5" data-img="/assets/pillars/clean.webp" data-alt="Volum set logging screen with large weight and reps controls">Clean design</a>
           </div>
-          <p class="hero-pcap"><strong>Suggests your next weight and reps.</strong> <span>Runs on your phone.</span></p>
-          <button type="button" class="hero-ppause" data-label-pause="Pause tour" data-label-play="Play tour" aria-pressed="false" hidden>Pause tour</button>
+          <p class="hero-live" id="hero-live" aria-live="polite"></p>
         </div>
       </div>
 
@@ -246,8 +272,13 @@
             <span class="hero-datacard-trend">↑ Climbing every session</span>
           </div>
 
-          <div class="hero-chip">
-            <em>Example: hit 8 reps</em> <span class="hero-chip-up" aria-hidden="true">▲</span> +5 lbs
+          <div class="hero-chip" aria-hidden="true">
+            <span class="hero-chip-l is-on" data-i="0"><em>Example: hit 8 reps</em> <span class="hero-chip-up" aria-hidden="true">▲</span> +5 lbs</span>
+            <span class="hero-chip-l" data-i="1"><em>Beginner:</em> FREE</span>
+            <span class="hero-chip-l" data-i="2"><em>Export a PDF:</em> on your device</span>
+            <span class="hero-chip-l" data-i="3"><em>Example:</em> 3 muscles</span>
+            <span class="hero-chip-l" data-i="4"><em>Bench Press:</em> tap Watch</span>
+            <span class="hero-chip-l" data-i="5"><em>Example:</em> 300 lbs × 11</span>
           </div>
         </div>
       </div>
@@ -673,6 +704,6 @@
     <a class="sticky-cta-btn" data-slot="sticky" href="https://apps.apple.com/app/id6759938940?ct=sticky" target="_blank" rel="noopener">App Store</a>
   </div>
 
-  <script src="/script.js?v=3.0"></script>
+  <script src="/script.js?v=3.1"></script>
 </body>
 </html>
