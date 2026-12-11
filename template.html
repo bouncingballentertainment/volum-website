@@ -132,12 +132,9 @@
   </script>
 
   <meta name="theme-color" content="#0A121E">
-  <link rel="icon" href="/assets/icon.png">
-  <link rel="stylesheet" href="/style.css?v=2.6">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" onload="this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
+  <link rel="icon" href="/assets/icon-192.png">
+  <link rel="stylesheet" href="/style.css?v=2.7">
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
 
@@ -145,7 +142,7 @@
   <nav class="navbar" id="navbar">
     <div class="nav-inner">
       <a href="/" class="nav-logo" aria-label="Volum home">
-        <img src="/assets/icon.png" alt="" class="nav-logo-mark">
+        <img src="/assets/icon-96.png" alt="" class="nav-logo-mark" width="30" height="30">
         <span class="nav-logo-text">Volum</span>
       </a>
       <div class="nav-links">
@@ -155,20 +152,20 @@
 
       <div class="lang-picker" id="lang-picker">
         <button class="lang-btn" id="lang-btn"
-                aria-haspopup="listbox" aria-expanded="false" aria-label="Change language">
+                aria-expanded="false" aria-controls="lang-dropdown" aria-label="{{aria_lang_btn}}">
           <span id="lang-label">EN</span>
           <svg viewBox="0 0 10 6" fill="currentColor" aria-hidden="true"><path d="M0 0l5 6 5-6z"/></svg>
         </button>
-        <ul class="lang-dropdown" id="lang-dropdown" role="listbox" aria-label="Language">
-          <li role="option" data-lang="en" tabindex="0" aria-selected="true">English</li>
-          <li role="option" data-lang="es" tabindex="0" aria-selected="false">Español</li>
-          <li role="option" data-lang="pt" tabindex="0" aria-selected="false">Português</li>
+        <ul class="lang-dropdown" id="lang-dropdown" aria-label="{{aria_lang_list}}">
+          <li><a href="/" hreflang="en" lang="en" data-lang="en">English</a></li>
+          <li><a href="/es/" hreflang="es" lang="es" data-lang="es">Español</a></li>
+          <li><a href="/pt/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">Português</a></li>
         </ul>
       </div>
 
       <a href="#download" class="btn btn-accent btn-sm nav-cta" data-slot="nav">{{nav_download}}</a>
       <button class="hamburger" id="hamburger"
-              aria-label="Open menu" aria-expanded="false" aria-controls="nav-mobile">
+              aria-label="{{aria_menu_open}}" data-label-open="{{aria_menu_open}}" data-label-close="{{aria_menu_close}}" aria-expanded="false" aria-controls="nav-mobile">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -225,7 +222,7 @@
       <div class="hero-visual" id="apStage" aria-label="{{hero_visual_label}}">
         <div class="hero-stage">
           <div class="hero-screen hero-screen-back">
-            <img src="/assets/app-workout.jpeg"
+            <img src="/assets/app-workout.webp"
                  alt="{{hero_img_workout_alt}}"
                  loading="lazy" width="980" height="2048">
           </div>
@@ -375,7 +372,7 @@
       <h2 class="testimonials-heading">{{testimonials_h2}}</h2>
       <div class="testimonials-grid">
 
-        <div class="testimonial-card" data-href="https://www.instagram.com/antoniomskt/">
+        <div class="testimonial-card">
           <blockquote class="testimonial-quote">{{testimonial1_quote}}</blockquote>
           <div class="testimonial-attr">
             <span class="testimonial-name">Antonio Amorim</span>
@@ -383,7 +380,7 @@
           </div>
         </div>
 
-        <div class="testimonial-card" data-href="https://www.instagram.com/evaristope_junior/">
+        <div class="testimonial-card">
           <blockquote class="testimonial-quote">{{testimonial2_quote}}</blockquote>
           <div class="testimonial-attr">
             <span class="testimonial-name">Evaristo Junior</span>
@@ -391,7 +388,7 @@
           </div>
         </div>
 
-        <div class="testimonial-card" data-href="https://www.instagram.com/marcelolemos.personal/">
+        <div class="testimonial-card">
           <blockquote class="testimonial-quote">{{testimonial3_quote}}</blockquote>
           <div class="testimonial-attr">
             <span class="testimonial-name">Marcelo Lemos</span>
@@ -399,7 +396,7 @@
           </div>
         </div>
 
-        <div class="testimonial-card" data-href="https://www.instagram.com/danirojasf/">
+        <div class="testimonial-card">
           <blockquote class="testimonial-quote">{{testimonial4_quote}}</blockquote>
           <div class="testimonial-attr">
             <span class="testimonial-name">Daniela Rojas</span>
@@ -407,7 +404,7 @@
           </div>
         </div>
 
-        <div class="testimonial-card" data-href="https://www.instagram.com/dine.fidelis/">
+        <div class="testimonial-card">
           <blockquote class="testimonial-quote">{{testimonial5_quote}}</blockquote>
           <div class="testimonial-attr">
             <span class="testimonial-name">Geraldine Fidelis</span>
@@ -415,7 +412,7 @@
           </div>
         </div>
 
-        <div class="testimonial-card" data-href="https://www.instagram.com/karolainerochas/">
+        <div class="testimonial-card">
           <blockquote class="testimonial-quote">{{testimonial6_quote}}</blockquote>
           <div class="testimonial-attr">
             <span class="testimonial-name">Karolaine Rocha</span>
@@ -613,7 +610,7 @@
   <footer class="footer">
     <div class="container footer-inner">
       <a href="/" class="nav-logo footer-logo" aria-label="Volum home">
-        <img src="/assets/icon.png" alt="" class="nav-logo-mark">
+        <img src="/assets/icon-96.png" alt="" class="nav-logo-mark" width="30" height="30">
         <span class="nav-logo-text">Volum</span>
       </a>
       <nav class="footer-links" aria-label="Footer navigation">
@@ -669,6 +666,6 @@
   </div>
 
   <script type="application/json" id="apStrings">{{{ap_strings_json}}}</script>
-  <script src="/script.js?v=3.5"></script>
+  <script src="/script.js?v=3.6"></script>
 </body>
 </html>

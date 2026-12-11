@@ -204,9 +204,9 @@ function initLanguage() {
   const labelEl = document.getElementById('lang-label');
   if (labelEl) labelEl.textContent = t('lang_label');
 
-  document.querySelectorAll('#lang-dropdown [role="option"], .nav-mobile-lang button').forEach(el => {
+  document.querySelectorAll('#lang-dropdown [data-lang]').forEach(el => {
     const active = el.dataset.lang === currentLang;
-    el.setAttribute('aria-selected', active ? 'true' : 'false');
+    if (active) el.setAttribute('aria-current', 'true'); else el.removeAttribute('aria-current');
     el.classList.toggle('active', active);
   });
 }
@@ -227,31 +227,17 @@ function initLangPicker() {
     btn.setAttribute('aria-expanded', 'false');
   });
 
-  function selectLang(lang) {
-    plausibleEvent('Language_Changed', { language: lang });
-    try { localStorage.setItem('volum_lang', lang); } catch (e) {}
-    dropdown.classList.remove('open');
-    btn.setAttribute('aria-expanded', 'false');
-
-    // Each locale is its own static page now (real navigation, not a
-    // content swap) -- keeps the address bar, OG tags, and hreflang correct
-    // for both users and crawlers.
-    const paths = { en: '/', es: '/es/', pt: '/pt/' };
-    if (paths[lang] && lang !== currentLang) {
-      window.location.href = paths[lang];
-    }
-  }
-
-  document.querySelectorAll('[data-lang]').forEach(el => {
+  // The language options are real links to /, /es/, /pt/ (each locale is its own static page),
+  // so navigation, the address bar and crawlers work without JavaScript. Here we only track the choice.
+  document.querySelectorAll('#lang-dropdown [data-lang]').forEach(el => {
     el.addEventListener('click', e => {
       e.stopPropagation();
-      selectLang(el.dataset.lang);
-    });
-    el.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        selectLang(el.dataset.lang);
-      }
+      const lang = el.dataset.lang;
+      dropdown.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+      if (lang === currentLang) { e.preventDefault(); return; }
+      plausibleEvent('Language_Changed', { language: lang });
+      try { localStorage.setItem('volum_lang', lang); } catch (err) {}
     });
   });
 }
@@ -279,13 +265,13 @@ function initHamburger() {
   function open() {
     menu.classList.add('open');
     btn.setAttribute('aria-expanded', 'true');
-    btn.setAttribute('aria-label', 'Close menu');
+    btn.setAttribute('aria-label', btn.dataset.labelClose || 'Close menu');
     if (langDrop) { langDrop.setAttribute('aria-hidden', 'true'); langDrop.setAttribute('tabindex', '-1'); }
   }
   function close() {
     menu.classList.remove('open');
     btn.setAttribute('aria-expanded', 'false');
-    btn.setAttribute('aria-label', 'Open menu');
+    btn.setAttribute('aria-label', btn.dataset.labelOpen || 'Open menu');
     if (langDrop) { langDrop.removeAttribute('aria-hidden'); langDrop.removeAttribute('tabindex'); }
   }
   function toggle() { menu.classList.contains('open') ? close() : open(); }
@@ -305,8 +291,6 @@ function initScrollReveal() {
   if (reduceMotion) return;
 
   const staggerGroups = [
-    '.features-grid .feature-card',
-    '.steps-grid .step',
     '.stats-grid .stat-item',
     '.mockup-grid .phone-frame',
   ];
@@ -420,59 +404,6 @@ function initCountUp() {
 }
 
 /* ─── STEP LOOP CYCLE ────────────────────────────── */
-
-function initStepLoop() {
-  const steps = document.querySelectorAll('.steps-grid .step');
-  const grid  = document.getElementById('steps-grid');
-  if (!steps.length || reduceMotion) return;
-
-  const isMobile = window.innerWidth < 768;
-
-  let fill = null;
-  if (!isMobile) {
-    fill = document.createElement('div');
-    fill.className = 'step-connector-fill';
-    fill.setAttribute('aria-hidden', 'true');
-    grid.appendChild(fill);
-  }
-
-  const fillScale = [0, 0.5, 1];
-  let current = 0;
-  let paused  = false;
-
-  function activate(i) {
-    steps.forEach((s, idx) => s.classList.toggle('loop-active', idx === i));
-    if (!fill) return;
-    if (i === 0) {
-      fill.style.transition = 'none';
-      fill.style.transform  = 'scaleX(0)';
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        fill.style.transition = '';
-      }));
-    } else {
-      fill.style.transform = `scaleX(${fillScale[i]})`;
-    }
-  }
-
-  activate(0);
-
-  setInterval(() => {
-    if (!paused) {
-      current = (current + 1) % steps.length;
-      activate(current);
-    }
-  }, 2500);
-
-  grid.addEventListener('mouseenter',  () => { paused = true; });
-  grid.addEventListener('mouseleave',  () => { paused = false; });
-  grid.addEventListener('touchstart',  () => { paused = true; },  { passive: true });
-  grid.addEventListener('touchend',    () => { paused = false; }, { passive: true });
-
-  steps.forEach((step, i) => {
-    step.addEventListener('click', () => { current = i; activate(i); });
-  });
-}
-
 
 /* ─── PLAUSIBLE NAV EVENTS ───────────────────────── */
 
@@ -1022,10 +953,6 @@ function initAppPreview() {
   /* ---------- build the controls once ---------- */
   function build() {
     if (built) return; built = true;
-    if (!document.getElementById('apRoboto')) {
-      const l = document.createElement('link'); l.id = 'apRoboto'; l.rel = 'stylesheet';
-      l.href = 'https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap'; document.head.appendChild(l);
-    }
     scr.addEventListener('click', (e) => {
       const el = e.target.closest('[data-act]');
       if (!el || el.disabled) { nudge(); if (!el && !st.dead) { st.dead = true; toast(T.toast.dead); } return; }
@@ -1202,46 +1129,7 @@ function initStoreOrder() {
   else if (isAndroid) document.documentElement.classList.add('os-android');
 }
 
-/* ─── TESTIMONIAL CARDS ──────────────────────────── */
-
-function initTestimonialCards() {
-  document.querySelectorAll('.testimonial-card[data-href]').forEach(card => {
-    card.addEventListener('click', e => {
-      if (!e.target.closest('a')) {
-        window.open(card.dataset.href, '_blank', 'noopener');
-      }
-    });
-  });
-}
-
 /* ─── PODIUM CAROUSEL (mobile) ───────────────────── */
-
-function initPodiumCarousel() {
-  if (window.innerWidth >= 768) return;
-  const deck   = document.querySelector('.podium-deck');
-  const center = document.querySelector('.podium-center');
-  if (!deck || !center) return;
-
-  const cards = deck.querySelectorAll('.podium-card');
-
-  function updateActive() {
-    const deckMid = deck.getBoundingClientRect().left + deck.clientWidth / 2;
-    let closest = null, minDist = Infinity;
-    cards.forEach(card => {
-      const r = card.getBoundingClientRect();
-      const dist = Math.abs(r.left + r.width / 2 - deckMid);
-      if (dist < minDist) { minDist = dist; closest = card; }
-    });
-    cards.forEach(card => card.classList.toggle('active', card === closest));
-  }
-
-  requestAnimationFrame(() => {
-    deck.scrollLeft = center.offsetLeft - (deck.clientWidth - center.clientWidth) / 2;
-    updateActive();
-  });
-
-  deck.addEventListener('scroll', updateActive, { passive: true });
-}
 
 /* ─── HERO VOLUME COUNTER ───────────────────────── */
 
@@ -1304,13 +1192,10 @@ document.addEventListener('DOMContentLoaded', () => {
   initAppPreview();
   initPillars();
 
-  initPodiumCarousel();
   initScrollReveal();
   initFormulaReveal();
   initCountUp();
   initHeroCounter();
   initVolumeChart();
   initMidBars();
-  initStepLoop();
-  initTestimonialCards();
 });
