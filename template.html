@@ -193,36 +193,9 @@
     <div class="container hero-row">
 
       <div class="hero-content">
-        <div class="hero-top">
-          <p class="hero-eyebrow">{{hero_eyebrow}}</p>
-          <button type="button" class="hero-ppause" data-label-pause="{{pillars_pause}}" data-label-play="{{pillars_play}}" aria-pressed="false" hidden>{{pillars_pause}}</button>
-        </div>
-        <div class="hero-slides">
-          <div class="hero-slide is-on" data-i="0">
-            <h1 class="hero-headline">{{{hero_headline}}}</h1>
-            <p class="hero-sub">{{hero_sub}}</p>
-          </div>
-          <div class="hero-slide" data-i="1" aria-hidden="true">
-            <div class="hero-headline">{{hh2_1}}<br><span class="hl">{{hh2_2}}</span></div>
-            <p class="hero-sub">{{hs2}}</p>
-          </div>
-          <div class="hero-slide" data-i="2" aria-hidden="true">
-            <div class="hero-headline">{{hh3_1}}<br><span class="hl">{{hh3_2}}</span></div>
-            <p class="hero-sub">{{hs3}}</p>
-          </div>
-          <div class="hero-slide" data-i="3" aria-hidden="true">
-            <div class="hero-headline">{{hh4_1}}<br><span class="hl">{{hh4_2}}</span></div>
-            <p class="hero-sub">{{hs4}}</p>
-          </div>
-          <div class="hero-slide" data-i="4" aria-hidden="true">
-            <div class="hero-headline">{{hh5_1}}<br><span class="hl">{{hh5_2}}</span></div>
-            <p class="hero-sub">{{hs5}}</p>
-          </div>
-          <div class="hero-slide" data-i="5" aria-hidden="true">
-            <div class="hero-headline">{{hh6_1}}<br><span class="hl">{{hh6_2}}</span></div>
-            <p class="hero-sub">{{hs6}}</p>
-          </div>
-        </div>
+        <p class="hero-eyebrow">{{hero_eyebrow}}</p>
+        <h1 class="hero-headline">{{{hero_headline}}}</h1>
+        <p class="hero-sub">{{hero_sub}}</p>
         <div class="store-ctas" id="download">
             <a class="play-cta" data-slot="hero" href="https://play.google.com/store/apps/details?id=com.volum.app&amp;referrer=utm_source%3Dapp-volum.com%26utm_medium%3Dwebsite%26utm_campaign%3Dhero_v2" target="_blank" rel="noopener">
           <img src="{{play_badge_src}}" alt="{{play_badge_alt}}" width="646" height="250">
@@ -238,14 +211,15 @@
         <p class="region-note hero-trial">{{hero_trial}}</p>
         <div class="hero-pillars" role="group" aria-label="{{hero_pillars_label}}">
           <div class="hero-pbtns">
-          <a class="hero-pbtn is-active" href="#pillar-panel-1" data-i="0" data-img="/assets/app-ai-coach.jpeg" data-alt="{{p1_alt}}">{{hb1}}</a>
-          <a class="hero-pbtn" href="#pillar-panel-2" data-i="1" data-img="/assets/pillars/programs.webp" data-alt="{{p2_alt}}">{{hb2}}</a>
-          <a class="hero-pbtn" href="#pillar-panel-3" data-i="2" data-img="/assets/pillars/privacy.webp" data-alt="{{p3_alt}}">{{hb3}}</a>
-          <a class="hero-pbtn" href="#pillar-panel-4" data-i="3" data-img="/assets/pillars/build.webp" data-alt="{{p4_alt}}">{{hb4}}</a>
-          <a class="hero-pbtn" href="#pillar-panel-5" data-i="4" data-img="/assets/pillars/watch.webp" data-alt="{{p5_alt}}">{{hb5}}</a>
-          <a class="hero-pbtn" href="#pillar-panel-6" data-i="5" data-img="/assets/pillars/clean.webp" data-alt="{{p6_alt}}">{{hb6}}</a>
+          <a class="hero-pbtn is-active" href="#pillar-panel-1" data-i="0" data-img="/assets/app-ai-coach.jpeg" data-alt="{{p1_alt}}" data-cap="{{hc1}}" data-note="{{hn1}}">{{hb1}}</a>
+          <a class="hero-pbtn" href="#pillar-panel-2" data-i="1" data-img="/assets/pillars/programs.webp" data-alt="{{p2_alt}}" data-cap="{{hc2}}" data-note="{{hn2}}">{{hb2}}</a>
+          <a class="hero-pbtn" href="#pillar-panel-3" data-i="2" data-img="/assets/pillars/privacy.webp" data-alt="{{p3_alt}}" data-cap="{{hc3}}" data-note="{{hn3}}">{{hb3}}</a>
+          <a class="hero-pbtn" href="#pillar-panel-4" data-i="3" data-img="/assets/pillars/build.webp" data-alt="{{p4_alt}}" data-cap="{{hc4}}" data-note="{{hn4}}">{{hb4}}</a>
+          <a class="hero-pbtn" href="#pillar-panel-5" data-i="4" data-img="/assets/pillars/watch.webp" data-alt="{{p5_alt}}" data-cap="{{hc5}}" data-note="{{hn5}}">{{hb5}}</a>
+          <a class="hero-pbtn" href="#pillar-panel-6" data-i="5" data-img="/assets/pillars/clean.webp" data-alt="{{p6_alt}}" data-cap="{{hc6}}" data-note="{{hn6}}">{{hb6}}</a>
           </div>
-          <p class="hero-live" id="hero-live" aria-live="polite"></p>
+          <p class="hero-pcap"><strong>{{hc1}}</strong> <span>{{hn1}}</span></p>
+          <button type="button" class="hero-ppause" data-label-pause="{{pillars_pause}}" data-label-play="{{pillars_play}}" aria-pressed="false" hidden>{{pillars_pause}}</button>
         </div>
       </div>
 
@@ -272,13 +246,8 @@
             <span class="hero-datacard-trend">{{hero_card_trend}}</span>
           </div>
 
-          <div class="hero-chip" aria-hidden="true">
-            <span class="hero-chip-l is-on" data-i="0"><em>{{hero_chip}}</em> <span class="hero-chip-up" aria-hidden="true">▲</span> {{chip_increment}}</span>
-            <span class="hero-chip-l" data-i="1"><em>{{hchip2_a}}</em> {{hchip2_b}}</span>
-            <span class="hero-chip-l" data-i="2"><em>{{hchip3_a}}</em> {{hchip3_b}}</span>
-            <span class="hero-chip-l" data-i="3"><em>{{hchip4_a}}</em> {{hchip4_b}}</span>
-            <span class="hero-chip-l" data-i="4"><em>{{hchip5_a}}</em> {{hchip5_b}}</span>
-            <span class="hero-chip-l" data-i="5"><em>{{hchip6_a}}</em> {{hchip6_b}}</span>
+          <div class="hero-chip">
+            <em>{{hero_chip}}</em> <span class="hero-chip-up" aria-hidden="true">▲</span> {{chip_increment}}
           </div>
         </div>
       </div>
@@ -704,6 +673,6 @@
     <a class="sticky-cta-btn" data-slot="sticky" href="https://apps.apple.com/app/id6759938940?ct=sticky" target="_blank" rel="noopener">App Store</a>
   </div>
 
-  <script src="/script.js?v=3.1"></script>
+  <script src="/script.js?v=3.0"></script>
 </body>
 </html>

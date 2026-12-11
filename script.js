@@ -513,21 +513,20 @@ function initHeroPillars() {
   const frame = document.querySelector('.hero-screen-front');
   if (!wrap || !frame) return;
   const btns = Array.from(wrap.querySelectorAll('.hero-pbtn'));
-  const slides = Array.from(document.querySelectorAll('.hero-slide'));
-  const chips = Array.from(document.querySelectorAll('.hero-chip-l'));
-  const pauseBtn = document.querySelector('.hero-ppause');
-  const live = document.getElementById('hero-live');
-  if (btns.length !== 6 || slides.length !== 6) return;
+  const cap = wrap.querySelector('.hero-pcap');
+  const pauseBtn = wrap.querySelector('.hero-ppause');
+  if (btns.length !== 6 || !cap) return;
+  const capStrong = cap.querySelector('strong'), capNote = cap.querySelector('span');
   const names = ['ai-coach', 'programs', 'privacy', 'build-your-own', 'watch', 'clean-design'];
   const lang = document.documentElement.lang || 'en';
-  const INTERVAL = 4500;
   const shots = [];
   const base = frame.querySelector('img');
   if (!base) return;
   base.classList.add('hero-shot', 'is-on');
   shots[0] = base;
   let active = 0, userTouched = false, paused = reduceMotion, passDone = false, heroVisible = false;
-  let timer = null, loaded = false, viewTimer = null, hovering = false;
+  let timer = null, loaded = false, viewTimer = null;
+  const baseAlt = base.getAttribute('alt');
   btns.forEach((b, i) => {
     b.setAttribute('role', 'button');
     b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
@@ -568,13 +567,17 @@ function initHeroPillars() {
     });
     if (shots[prev]) shots[prev].classList.remove('is-on');
     if (shots[i]) shots[i].classList.add('is-on');
-    slides.forEach((el, k) => el.classList.toggle('is-on', k === i));
-    chips.forEach((el, k) => el.classList.toggle('is-on', k === i));
     const row = btns[i].parentElement;
     if (row && row.scrollWidth > row.clientWidth) {
       row.scrollTo({ left: btns[i].offsetLeft - (row.clientWidth - btns[i].offsetWidth) / 2, behavior: reduceMotion ? 'auto' : 'smooth' });
     }
-    if (via !== 'auto' && live) live.textContent = btns[i].textContent;
+    const stage = frame.parentElement;
+    if (stage) stage.classList.toggle('is-other', i !== 0);
+    cap.dataset.i = String(i);
+    capStrong.textContent = btns[i].dataset.cap;
+    capNote.textContent = btns[i].dataset.note;
+    cap.classList.remove('is-swap'); void cap.offsetWidth; cap.classList.add('is-swap');
+    if (via !== 'auto') { /* announce only after a real tap */ cap.setAttribute('aria-live', 'polite'); }
     markViewed(i, via);
   }
 
@@ -595,7 +598,7 @@ function initHeroPillars() {
 
   function step() {
     timer = null;
-    if (paused || userTouched || passDone || !heroVisible || hovering) return;
+    if (paused || userTouched || passDone || !heroVisible) return;
     const next = active + 1;
     if (next >= btns.length) {
       passDone = true;
@@ -608,8 +611,8 @@ function initHeroPillars() {
   }
 
   function arm() {
-    if (timer || paused || userTouched || passDone || !heroVisible || hovering || reduceMotion) return;
-    timer = setTimeout(step, INTERVAL);
+    if (timer || paused || userTouched || passDone || !heroVisible || reduceMotion) return;
+    timer = setTimeout(step, 2600);
   }
 
   btns.forEach((b, i) => {
@@ -621,11 +624,7 @@ function initHeroPillars() {
     });
   });
   ['pointerdown', 'touchstart', 'keydown', 'wheel'].forEach(ev => wrap.addEventListener(ev, stopAuto, { passive: true }));
-  wrap.addEventListener('focusin', stopAuto);
   frame.addEventListener('pointerdown', stopAuto, { passive: true });
-  const hero = document.querySelector('.hero');
-  hero.addEventListener('mouseenter', () => { hovering = true; clearTimeout(timer); timer = null; });
-  hero.addEventListener('mouseleave', () => { hovering = false; arm(); });
 
   if (pauseBtn) {
     pauseBtn.addEventListener('click', () => {
@@ -636,6 +635,7 @@ function initHeroPillars() {
     });
   }
 
+  const hero = document.querySelector('.hero');
   new IntersectionObserver((es) => {
     heroVisible = es[0].isIntersecting;
     if (heroVisible) { markViewed(active, 'view'); if (loaded) setTimeout(arm, 1500); }
