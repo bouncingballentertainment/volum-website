@@ -481,6 +481,8 @@ let heroApi = null; // set by initHeroPillars, used by initAppPreview
 
 function storeClick(store, slot) {
   plausibleEvent('Store_Click', { store: store, slot: slot, pillars_seen: pillarsSeen.size });
+  // The nav "Download" button only scrolls, so it is not a real store click: no Meta events.
+  if (store === 'nav') return;
   // Standard Lead event so Meta ads can optimize toward store clicks.
   pixelEvent('Lead', { content_name: 'store_click', store: store, slot: slot });
   // Per-platform + combined custom events for Meta custom conversions.
@@ -1166,18 +1168,22 @@ function initPillars() {
 // bottom download section and while the cookie banner is open.
 function initStickyCta() {
   const bar = document.getElementById('sticky-cta');
-  const hero = document.querySelector('.hero');
+  // Watch the hero store badges (not the whole hero): the hero is very tall while the
+  // live phone preview is open, and the bar must stay available then.
+  const hero = document.getElementById('download') || document.querySelector('.hero');
   const bottom = document.getElementById('get-app');
+  const footer = document.querySelector('footer');
   if (!bar || !hero || !('IntersectionObserver' in window)) return;
   bar.hidden = false;
-  let heroVisible = true, bottomVisible = false;
+  let heroVisible = true, bottomVisible = false, footerVisible = false;
   const consent = document.getElementById('consent-banner');
   const update = () => {
     const consentOpen = consent && !consent.hidden;
-    bar.classList.toggle('show', !heroVisible && !bottomVisible && !consentOpen);
+    bar.classList.toggle('show', !heroVisible && !bottomVisible && !footerVisible && !consentOpen);
   };
   new IntersectionObserver(es => { heroVisible = es[0].isIntersecting; update(); }).observe(hero);
   if (bottom) new IntersectionObserver(es => { bottomVisible = es[0].isIntersecting; update(); }).observe(bottom);
+  if (footer) new IntersectionObserver(es => { footerVisible = es[0].isIntersecting; update(); }).observe(footer);
   if (consent) new MutationObserver(update).observe(consent, { attributes: true, attributeFilter: ['hidden'] });
 }
 
