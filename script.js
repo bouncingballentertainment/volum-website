@@ -563,11 +563,17 @@ function initHeroPillars() {
     active = i;
     btns.forEach((b, k) => {
       b.classList.toggle('is-active', k === i);
-      b.classList.remove('is-timing');
       b.setAttribute('aria-pressed', k === i ? 'true' : 'false');
     });
     if (shots[prev]) shots[prev].classList.remove('is-on');
     if (shots[i]) shots[i].classList.add('is-on');
+    const row = btns[i].parentElement;
+    if (row && row.scrollWidth > row.clientWidth) {
+      row.scrollTo({ left: btns[i].offsetLeft - (row.clientWidth - btns[i].offsetWidth) / 2, behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+    const stage = frame.parentElement;
+    if (stage) stage.classList.toggle('is-other', i !== 0);
+    cap.dataset.i = String(i);
     capStrong.textContent = btns[i].dataset.cap;
     capNote.textContent = btns[i].dataset.note;
     cap.classList.remove('is-swap'); void cap.offsetWidth; cap.classList.add('is-swap');
@@ -588,7 +594,6 @@ function initHeroPillars() {
   function stopAuto() {
     userTouched = true;
     clearTimeout(timer); timer = null;
-    btns.forEach(b => b.classList.remove('is-timing'));
   }
 
   function step() {
@@ -607,7 +612,6 @@ function initHeroPillars() {
 
   function arm() {
     if (timer || paused || userTouched || passDone || !heroVisible || reduceMotion) return;
-    btns[active].classList.add('is-timing');
     timer = setTimeout(step, 2600);
   }
 
@@ -626,7 +630,7 @@ function initHeroPillars() {
     pauseBtn.addEventListener('click', () => {
       paused = !paused;
       setPauseUi();
-      if (paused) { clearTimeout(timer); timer = null; btns.forEach(b => b.classList.remove('is-timing')); }
+      if (paused) { clearTimeout(timer); timer = null; }
       else if (!userTouched) { arm(); }
     });
   }
