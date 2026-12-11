@@ -1831,18 +1831,17 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   .hero-pcap strong { font-size: 13px; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .hero-ppause { width: 36px; height: 36px; bottom: -6px; }
   /* Phone: bigger, cropped at the fold with a soft fade */
-  .hero-visual { margin-top: 10px; height: 360px; overflow: hidden; padding-top: 16px;
-    -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); }
-  .hero-stage { width: 300px; height: calc(240px * 1000 / 540 + 20px); }
-  .hero-screen-front { width: 240px; left: 30px; }
-  .hero-chip { top: -4px; right: 6px; font-size: 11.5px; padding: 6px 11px; }
+  .hero-visual { margin-top: 10px; padding-top: 14px; }
+  /* Whole phone, no crop: frame matches the 540x900 screenshots so the sides are not cut */
+  .hero-stage { width: 300px; height: calc(240px * 900 / 540 + 14px); }
+  .hero-screen-front { width: 240px; left: 30px; aspect-ratio: 540 / 900; }
+  .hero-chip { top: -14px; right: 6px; font-size: 11.5px; padding: 6px 11px; }
   .hero-datacard { display: none; } /* keep the app screen clear on mobile */
 }
 @media (max-width: 360px) {
   .hero-headline { font-size: 28px; }
   .store-ctas .play-cta img { width: 150px; }
   .store-ctas .appstore-cta img { width: 116px; }
-  .hero-visual { height: 330px; }
-  .hero-stage { width: 280px; height: calc(226px * 1000 / 540 + 20px); }
+  .hero-stage { width: 280px; height: calc(226px * 900 / 540 + 14px); }
   .hero-screen-front { width: 226px; left: 27px; }
 }
