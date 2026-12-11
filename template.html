@@ -196,13 +196,11 @@
         <p class="hero-eyebrow">{{hero_eyebrow}}</p>
         <h1 class="hero-headline">{{{hero_headline}}}</h1>
         <p class="hero-sub">{{hero_sub}}</p>
-        <p class="hero-differentiator">{{hero_differentiator}}</p>
-        <p class="hero-proof">{{hero_proof}}</p>
         <div class="store-ctas" id="download">
-            <a class="play-cta" data-slot="hero" href="https://play.google.com/store/apps/details?id=com.volum.app&amp;referrer=utm_source%3Dapp-volum.com%26utm_medium%3Dwebsite%26utm_campaign%3Dhero" target="_blank" rel="noopener">
+            <a class="play-cta" data-slot="hero" href="https://play.google.com/store/apps/details?id=com.volum.app&amp;referrer=utm_source%3Dapp-volum.com%26utm_medium%3Dwebsite%26utm_campaign%3Dhero_v2" target="_blank" rel="noopener">
           <img src="{{play_badge_src}}" alt="{{play_badge_alt}}" width="646" height="250">
           </a>
-          <a class="play-cta appstore-cta" data-slot="hero" href="https://apps.apple.com/app/id6759938940" target="_blank" rel="noopener">
+          <a class="play-cta appstore-cta" data-slot="hero" href="https://apps.apple.com/app/id6759938940?ct=hero_v2" target="_blank" rel="noopener">
             <img src="{{appstore_badge_src}}" alt="{{appstore_badge_alt}}" width="120" height="40">
           </a>
           <div class="qr-desktop">
@@ -210,8 +208,7 @@
             <span>{{qr_caption}}</span>
           </div>
         </div>
-        <p class="region-note">{{region_note}}</p>
-        <p class="hero-launch">{{hero_launch}}</p>
+        <p class="region-note hero-trial">{{hero_trial}}</p>
       </div>
 
       <div class="hero-visual" aria-label="{{hero_visual_label}}">
@@ -222,9 +219,9 @@
                  loading="lazy" width="980" height="2048">
           </div>
           <div class="hero-screen hero-screen-front">
-            <img src="/assets/app-home.jpeg"
+            <img src="/assets/app-ai-coach.jpeg"
                  alt="{{hero_img_home_alt}}"
-                 loading="eager" width="980" height="2048">
+                 loading="eager" fetchpriority="high" width="540" height="1128">
           </div>
 
           <div class="hero-datacard">
@@ -238,12 +235,16 @@
           </div>
 
           <div class="hero-chip">
-            <span class="hero-chip-up" aria-hidden="true">▲</span> {{chip_increment}} <em>{{hero_chip}}</em>
+            <em>{{hero_chip}}</em> <span class="hero-chip-up" aria-hidden="true">▲</span> {{chip_increment}}
           </div>
         </div>
       </div>
 
     </div><!-- /hero-row -->
+
+    <div class="container hero-proof-wrap">
+      <p class="hero-proof hero-proof-below">{{hero_proof}}</p>
+    </div>
 
     <div class="hero-scroll-hint" aria-hidden="true"><span></span></div>
   </section>
@@ -583,7 +584,7 @@
           <a class="play-cta" data-slot="bottom" href="https://play.google.com/store/apps/details?id=com.volum.app&amp;referrer=utm_source%3Dapp-volum.com%26utm_medium%3Dwebsite%26utm_campaign%3Dbottom" target="_blank" rel="noopener">
         <img src="{{play_badge_src}}" alt="{{play_badge_alt}}" width="646" height="250" loading="lazy">
         </a>
-        <a class="play-cta appstore-cta" data-slot="bottom" href="https://apps.apple.com/app/id6759938940" target="_blank" rel="noopener">
+        <a class="play-cta appstore-cta" data-slot="bottom" href="https://apps.apple.com/app/id6759938940?ct=bottom" target="_blank" rel="noopener">
           <img src="{{appstore_badge_src}}" alt="{{appstore_badge_alt}}" width="120" height="40" loading="lazy">
         </a>
       </div>
@@ -643,6 +644,13 @@
     </div>
   </div>
 
-  <script src="/script.js?v=2.7"></script>
+  <!-- ═══════════════════════════ STICKY DOWNLOAD BAR (mobile) ═══════════════════════════ -->
+  <div class="sticky-cta" id="sticky-cta" hidden>
+    <span class="sticky-cta-text">{{sticky_text}}</span>
+    <a class="sticky-cta-btn" data-slot="sticky" href="https://play.google.com/store/apps/details?id=com.volum.app&amp;referrer=utm_source%3Dapp-volum.com%26utm_medium%3Dwebsite%26utm_campaign%3Dsticky" target="_blank" rel="noopener">Google Play</a>
+    <a class="sticky-cta-btn" data-slot="sticky" href="https://apps.apple.com/app/id6759938940?ct=sticky" target="_blank" rel="noopener">App Store</a>
+  </div>
+
+  <script src="/script.js?v=2.8"></script>
 </body>
 </html>

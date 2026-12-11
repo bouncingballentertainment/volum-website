@@ -503,6 +503,26 @@ function initStoreLinks() {
   });
 }
 
+
+// Sticky download bar (mobile): appears after the hero scrolls away, hides over the
+// bottom download section and while the cookie banner is open.
+function initStickyCta() {
+  const bar = document.getElementById('sticky-cta');
+  const hero = document.querySelector('.hero');
+  const bottom = document.getElementById('get-app');
+  if (!bar || !hero || !('IntersectionObserver' in window)) return;
+  bar.hidden = false;
+  let heroVisible = true, bottomVisible = false;
+  const consent = document.getElementById('consent-banner');
+  const update = () => {
+    const consentOpen = consent && !consent.hidden;
+    bar.classList.toggle('show', !heroVisible && !bottomVisible && !consentOpen);
+  };
+  new IntersectionObserver(es => { heroVisible = es[0].isIntersecting; update(); }).observe(hero);
+  if (bottom) new IntersectionObserver(es => { bottomVisible = es[0].isIntersecting; update(); }).observe(bottom);
+  if (consent) new MutationObserver(update).observe(consent, { attributes: true, attributeFilter: ['hidden'] });
+}
+
 // Put the visitor's own store first. Both badges always stay visible, and
 // desktop keeps the default order, so a wrong guess costs nothing.
 function initStoreOrder() {
@@ -611,6 +631,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   initStoreOrder();
   initStoreLinks();
+  initStickyCta();
 
   initPodiumCarousel();
   initScrollReveal();

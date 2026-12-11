@@ -1654,8 +1654,8 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .badge-play.active { text-decoration: none; }
 @media (max-width: 767px) {
   .store-ctas .play-cta { margin-left: 0; }
-  .play-cta img { width: 190px; }
-  .store-ctas .appstore-cta img { width: 146px; }
+  .play-cta img { width: 170px; }
+  .store-ctas .appstore-cta img { width: 128px; }
 }
 
 /* ─── STORE ORDER + DESKTOP QR ───────────────────── */
@@ -1676,3 +1676,36 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   }
   .qr-desktop img { width: 84px; height: 84px; display: block; border-radius: 8px; background: #fff; }
 }
+
+
+/* ═══ HERO v2 (2026-12): shorter text, proof below, example chip, sticky bar ═══ */
+.hero-headline .hl { text-shadow: 0 0 28px rgba(167,255,65,0.28); }
+.hero-trial { font-size: 13px; color: var(--text-secondary); margin: 0 0 6px; max-width: 460px; line-height: 1.5; }
+.hero-proof-wrap { position: relative; z-index: 1; }
+.hero-proof-below { display: block; width: fit-content; max-width: 100%; margin: 28px auto 0; text-align: center; align-self: auto; }
+.hero-chip { white-space: nowrap; }
+/* Store badges: a light ring so the black App Store badge stays visible on the dark page. */
+.store-ctas .appstore-cta img { border-radius: 8px; box-shadow: 0 0 0 1px rgba(255,255,255,0.45); }
+.sticky-cta { display: none; }
+@media (max-width: 768px) {
+  .sticky-cta {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 900;
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(10,18,30,0.96);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(167,255,65,0.25);
+    transform: translateY(110%); transition: transform 250ms ease;
+  }
+  .sticky-cta[hidden] { display: none; }
+  .sticky-cta.show { transform: translateY(0); }
+  .sticky-cta-text { flex: 1 1 auto; font-size: 13px; font-weight: 700; color: var(--text-primary); line-height: 1.2; }
+  .sticky-cta-btn {
+    flex: 0 0 auto; padding: 10px 12px; border-radius: 10px;
+    background: var(--accent); color: var(--accent-text);
+    font-size: 13px; font-weight: 800; text-decoration: none; white-space: nowrap;
+  }
+  .sticky-cta-btn + .sticky-cta-btn { background: #fff; }
+  body { padding-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .sticky-cta { transition: none; } }

@@ -193,25 +193,22 @@
     <div class="container hero-row">
 
       <div class="hero-content">
-        <p class="hero-eyebrow">Gym Tracker · Now on Android &amp; iPhone</p>
-        <h1 class="hero-headline">You always know<br><span class="hl">what to lift.</span></h1>
-        <p class="hero-sub">Stop wasting 20 minutes deciding what to lift. Volum plans every session: the exact weight, sets, and reps.</p>
-        <p class="hero-differentiator">Most trackers log what you did. Volum tells you what to do next.</p>
-        <p class="hero-proof">One founder. 157 real sessions. 446,519 lbs tracked.</p>
+        <p class="hero-eyebrow">Gym tracker with an AI Coach</p>
+        <h1 class="hero-headline">Log today.<br><span class="hl">See what's next.</span></h1>
+        <p class="hero-sub">Log your sets. The AI Coach on your phone suggests your next weight and reps.</p>
         <div class="store-ctas" id="download">
-            <a class="play-cta" data-slot="hero" href="https://play.google.com/store/apps/details?id=com.volum.app&amp;referrer=utm_source%3Dapp-volum.com%26utm_medium%3Dwebsite%26utm_campaign%3Dhero" target="_blank" rel="noopener">
+            <a class="play-cta" data-slot="hero" href="https://play.google.com/store/apps/details?id=com.volum.app&amp;referrer=utm_source%3Dapp-volum.com%26utm_medium%3Dwebsite%26utm_campaign%3Dhero_v2" target="_blank" rel="noopener">
           <img src="/assets/badges/play-en.png" alt="Get it on Google Play" width="646" height="250">
           </a>
-          <a class="play-cta appstore-cta" data-slot="hero" href="https://apps.apple.com/app/id6759938940" target="_blank" rel="noopener">
-            <img src="/assets/badges/appstore-en.svg" alt="Download on the App Store" width="120" height="40">
+          <a class="play-cta appstore-cta" data-slot="hero" href="https://apps.apple.com/app/id6759938940?ct=hero_v2" target="_blank" rel="noopener">
+            <img src="/assets/badges/appstore-en.png" alt="Download on the App Store" width="120" height="40">
           </a>
           <div class="qr-desktop">
             <img src="/assets/qr-get.svg" alt="QR code to download Volum" width="84" height="84" loading="lazy">
             <span>Scan to download on your phone</span>
           </div>
         </div>
-        <p class="region-note">Free to download.</p>
-        <p class="hero-launch">Now on Google Play and the App Store.</p>
+        <p class="region-note hero-trial">Free to start. 14-day Premium trial, no card. Then free with ads, or Premium.</p>
       </div>
 
       <div class="hero-visual" aria-label="Volum app screens">
@@ -222,9 +219,9 @@
                  loading="lazy" width="980" height="2048">
           </div>
           <div class="hero-screen hero-screen-front">
-            <img src="/assets/app-home.jpeg"
-                 alt="Volum home screen showing a 9-day streak, 10,580 lbs weekly volume, and 37 personal records"
-                 loading="eager" width="980" height="2048">
+            <img src="/assets/app-ai-coach.jpeg"
+                 alt="Volum AI Coach screen showing the suggested weight, reps and sets for the next session"
+                 loading="eager" fetchpriority="high" width="540" height="1128">
           </div>
 
           <div class="hero-datacard">
@@ -238,12 +235,16 @@
           </div>
 
           <div class="hero-chip">
-            <span class="hero-chip-up" aria-hidden="true">▲</span> +5 lbs <em>next session</em>
+            <em>Example: hit 8 reps</em> <span class="hero-chip-up" aria-hidden="true">▲</span> +5 lbs
           </div>
         </div>
       </div>
 
     </div><!-- /hero-row -->
+
+    <div class="container hero-proof-wrap">
+      <p class="hero-proof hero-proof-below">One founder. 157 real sessions. 446,519 lbs tracked.</p>
+    </div>
 
     <div class="hero-scroll-hint" aria-hidden="true"><span></span></div>
   </section>
@@ -438,7 +439,7 @@
             <img src="/assets/badges/play-en.png" alt="Get it on Google Play" width="646" height="250" loading="lazy">
             </a>
             <a class="play-cta appstore-cta" data-slot="mid" href="https://apps.apple.com/app/id6759938940" target="_blank" rel="noopener">
-              <img src="/assets/badges/appstore-en.svg" alt="Download on the App Store" width="120" height="40" loading="lazy">
+              <img src="/assets/badges/appstore-en.png" alt="Download on the App Store" width="120" height="40" loading="lazy">
             </a>
           </div>
         </div>
@@ -583,8 +584,8 @@
           <a class="play-cta" data-slot="bottom" href="https://play.google.com/store/apps/details?id=com.volum.app&amp;referrer=utm_source%3Dapp-volum.com%26utm_medium%3Dwebsite%26utm_campaign%3Dbottom" target="_blank" rel="noopener">
         <img src="/assets/badges/play-en.png" alt="Get it on Google Play" width="646" height="250" loading="lazy">
         </a>
-        <a class="play-cta appstore-cta" data-slot="bottom" href="https://apps.apple.com/app/id6759938940" target="_blank" rel="noopener">
-          <img src="/assets/badges/appstore-en.svg" alt="Download on the App Store" width="120" height="40" loading="lazy">
+        <a class="play-cta appstore-cta" data-slot="bottom" href="https://apps.apple.com/app/id6759938940?ct=bottom" target="_blank" rel="noopener">
+          <img src="/assets/badges/appstore-en.png" alt="Download on the App Store" width="120" height="40" loading="lazy">
         </a>
       </div>
       <p class="region-note">Free to download.</p>
@@ -643,6 +644,13 @@
     </div>
   </div>
 
-  <script src="/script.js?v=2.7"></script>
+  <!-- ═══════════════════════════ STICKY DOWNLOAD BAR (mobile) ═══════════════════════════ -->
+  <div class="sticky-cta" id="sticky-cta" hidden>
+    <span class="sticky-cta-text">Get Volum free</span>
+    <a class="sticky-cta-btn" data-slot="sticky" href="https://play.google.com/store/apps/details?id=com.volum.app&amp;referrer=utm_source%3Dapp-volum.com%26utm_medium%3Dwebsite%26utm_campaign%3Dsticky" target="_blank" rel="noopener">Google Play</a>
+    <a class="sticky-cta-btn" data-slot="sticky" href="https://apps.apple.com/app/id6759938940?ct=sticky" target="_blank" rel="noopener">App Store</a>
+  </div>
+
+  <script src="/script.js?v=2.8"></script>
 </body>
 </html>
