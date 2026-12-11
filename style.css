@@ -1796,7 +1796,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .hero-screen-front .hero-shot { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 350ms ease; }
 .hero-screen-front .hero-shot.is-on { opacity: 1; }
 .hero-chip, .hero-datacard { transition: opacity 300ms ease; }
-.hero-stage.is-other .hero-chip, .hero-stage.is-other .hero-datacard { opacity: 0; pointer-events: none; animation: none; }
+.hero-stage.is-other .hero-datacard { opacity: 0; pointer-events: none; animation: none; }
 @media (min-width: 769px) { .hero-pbtns { flex-wrap: wrap; overflow: visible; -webkit-mask-image: none; mask-image: none; } }
 @media (max-width: 768px) {
   .hero-content { width: 100%; min-width: 0; }

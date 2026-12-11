@@ -506,6 +506,48 @@ function initStoreLinks() {
 }
 
 
+// Per-feature headline + example chip (text only; layout unchanged). Fades out, swaps, fades in.
+function swapHeroText(btn, i) {
+  const h = document.querySelector('.hero-headline');
+  const chip = document.querySelector('.hero-chip');
+  const fade = (el, fn) => {
+    if (!el) return;
+    el.style.animation = 'none';
+    el.style.transition = 'opacity 150ms ease';
+    el.style.opacity = '0';
+    setTimeout(() => { fn(); el.style.opacity = '1'; }, reduceMotion ? 0 : 160);
+  };
+  if (btn.dataset.h1) {
+    fade(h, () => {
+      h.textContent = '';
+      h.appendChild(document.createTextNode(btn.dataset.h1));
+      h.appendChild(document.createElement('br'));
+      const hl = document.createElement('span');
+      hl.className = 'hl';
+      hl.textContent = btn.dataset.h2;
+      h.appendChild(hl);
+    });
+  }
+  if (btn.dataset.ca) {
+    fade(chip, () => {
+      chip.textContent = '';
+      const em = document.createElement('em');
+      em.textContent = btn.dataset.ca;
+      chip.appendChild(em);
+      chip.appendChild(document.createTextNode(' '));
+      if (i === 0) {
+        const up = document.createElement('span');
+        up.className = 'hero-chip-up';
+        up.setAttribute('aria-hidden', 'true');
+        up.textContent = '\u25B2';
+        chip.appendChild(up);
+        chip.appendChild(document.createTextNode(' '));
+      }
+      chip.appendChild(document.createTextNode(btn.dataset.cb));
+    });
+  }
+}
+
 // Hero pillars: 6 buttons under the CTAs drive the hero phone + caption.
 // One slow auto pass (only while visible, never after any touch), then it waits for the visitor.
 function initHeroPillars() {
@@ -574,6 +616,7 @@ function initHeroPillars() {
     const stage = frame.parentElement;
     if (stage) stage.classList.toggle('is-other', i !== 0);
     cap.dataset.i = String(i);
+    swapHeroText(btns[i], i);
     capStrong.textContent = btns[i].dataset.cap;
     capNote.textContent = btns[i].dataset.note;
     cap.classList.remove('is-swap'); void cap.offsetWidth; cap.classList.add('is-swap');
