@@ -133,7 +133,8 @@
 
   <meta name="theme-color" content="#0A121E">
   <link rel="icon" href="/assets/icon-192.png">
-  <link rel="stylesheet" href="/style.css?v=3.5">
+  <link rel="stylesheet" href="/style.css?v=4.4">
+  <link rel="preload" href="/assets/pillars/ai-coach.webp?v=4" as="image" type="image/webp" fetchpriority="high">
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
@@ -163,7 +164,15 @@
         </ul>
       </div>
 
-      <a href="#download" class="btn btn-accent btn-sm nav-cta" data-slot="nav">{{nav_download}}</a>
+      <span class="nav-cta-wrap">
+        <a href="#download" class="btn btn-accent btn-sm nav-cta" data-slot="nav">{{nav_download}}</a>
+        <div class="nav-pop" id="navPop" hidden role="dialog" aria-label="{{nav_download}}">
+          <img class="ap-end-qr" src="/assets/qr-get.svg" alt="{{qr_alt}}" width="120" height="120" loading="lazy">
+          <span class="ap-end-cap">{{qr_caption}}</span>
+          <div class="ap-end-stores"><a class="play-cta" data-slot="navpop" href="https://play.google.com/store/apps/details?id=com.volum.app&amp;referrer=utm_source%3Dapp-volum.com%26utm_medium%3Dwebsite%26utm_campaign%3Dnavpop" target="_blank" rel="noopener"><img src="{{play_badge_src}}" alt="{{play_badge_alt}}" width="646" height="250" loading="lazy"></a><a class="play-cta appstore-cta" data-slot="navpop" href="https://apps.apple.com/app/id6759938940?ct=navpop" target="_blank" rel="noopener"><img src="{{appstore_badge_src}}" alt="{{appstore_badge_alt}}" width="120" height="40" loading="lazy"></a></div>
+          <span class="ap-end-trial">{{hero_trial}}</span>
+        </div>
+      </span>
       <button class="hamburger" id="hamburger"
               aria-label="{{aria_menu_open}}" data-label-open="{{aria_menu_open}}" data-label-close="{{aria_menu_close}}" aria-expanded="false" aria-controls="nav-mobile">
         <span></span><span></span><span></span>
@@ -245,6 +254,15 @@
 
           <div class="hero-chip">
             <em>{{hero_chip}}</em> <span class="hero-chip-up" aria-hidden="true">▲</span> {{chip_increment}}
+          </div>
+
+          <div class="ap-endcard" id="apEnd" aria-hidden="true" inert>
+            <p class="ap-end-t" id="apEndT"></p>
+            <img class="ap-end-qr" src="/assets/qr-get.svg" alt="{{qr_alt}}" width="104" height="104" loading="lazy">
+            <span class="ap-end-cap">{{qr_caption}}</span>
+            <div class="ap-end-stores"><a class="play-cta" data-slot="endcard" href="https://play.google.com/store/apps/details?id=com.volum.app&amp;referrer=utm_source%3Dapp-volum.com%26utm_medium%3Dwebsite%26utm_campaign%3Dendcard" target="_blank" rel="noopener"><img src="{{play_badge_src}}" alt="{{play_badge_alt}}" width="646" height="250" loading="lazy"></a><a class="play-cta appstore-cta" data-slot="endcard" href="https://apps.apple.com/app/id6759938940?ct=endcard" target="_blank" rel="noopener"><img src="{{appstore_badge_src}}" alt="{{appstore_badge_alt}}" width="120" height="40" loading="lazy"></a></div>
+            <span class="ap-end-trial">{{hero_trial}}</span>
+            <button type="button" class="ap-end-next" id="apEndNext"></button>
           </div>
         </div>
       </div>
@@ -665,6 +683,6 @@
   </div>
 
   <script type="application/json" id="apStrings">{{{ap_strings_json}}}</script>
-  <script src="/script.js?v=4.5"></script>
+  <script src="/script.js?v=5.2"></script>
 </body>
 </html>

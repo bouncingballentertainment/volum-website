@@ -502,6 +502,8 @@ function initHeroPillars() {
   base.classList.add('hero-shot', 'is-on');
   shots[0] = base;
   let active = 0, userTouched = false, paused = reduceMotion, passDone = false, heroVisible = false;
+  // Desktop without the live phone: capsules are hidden, so the hero stays on one static phone (no auto pass).
+  if (window.matchMedia('(min-width: 769px)').matches && !document.querySelector('.hero').classList.contains('hero-desk-live')) userTouched = true;
   let timer = null, loaded = false, viewTimer = null;
   const baseAlt = base.getAttribute('alt');
   btns.forEach((b, i) => {
@@ -518,7 +520,7 @@ function initHeroPillars() {
   if (pauseBtn && !reduceMotion) { pauseBtn.hidden = false; setPauseUi(); }
 
   function loadShots() {
-    if (loaded) return;
+    if (loaded || (heroApi && heroApi.desk)) return;
     loaded = true;
     btns.forEach((b, i) => {
       if (i === 0) return;
@@ -598,10 +600,16 @@ function initHeroPillars() {
       e.preventDefault();
       stopAuto();
       show(i, 'chip');
+      if (heroApi && heroApi.onChip) heroApi.onChip(i);
       plausibleEvent('Pillar_Tapped', { pillar: names[i], via: 'hero_chip', placement: 'hero', language: lang });
     });
   });
   ['pointerdown', 'touchstart', 'keydown', 'wheel'].forEach(ev => wrap.addEventListener(ev, stopAuto, { passive: true }));
+  wrap.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const k = btns.indexOf(document.activeElement); if (k < 0) return;
+    e.preventDefault(); const n = (k + (e.key === 'ArrowRight' ? 1 : 5)) % 6; btns[n].focus(); btns[n].click();
+  });
   frame.addEventListener('pointerdown', stopAuto, { passive: true });
 
   if (pauseBtn) {
@@ -638,6 +646,8 @@ function initAppPreview() {
   let T;
   try { T = JSON.parse(dataEl.textContent); } catch (e) { return; }
   const mq = window.matchMedia('(max-width: 768px)');
+  const dq = window.matchMedia('(min-width: 769px)');
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
   const lang = document.documentElement.lang || 'en';
   const NAMES = ['ai-coach', 'programs', 'privacy', 'build-your-own', 'watch', 'clean-design'];
   const START = [1, 0, 1, 0, 0, 0];
@@ -647,10 +657,10 @@ function initAppPreview() {
   const fill = (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
   const labels = heroApi.btns.map((b) => b.textContent.trim());
   const panels = Array.from(document.querySelectorAll('.pillar-panel .pillar-copy'));
-  const scr = document.createElement('div'); scr.className = 'ap-screen'; scr.setAttribute('role', 'region'); scr.setAttribute('aria-label', 'Volum');
+  const scr = document.createElement('div'); scr.className = 'ap-screen'; scr.setAttribute('role', 'region'); scr.setAttribute('aria-label', (document.getElementById('apStage') || {}).getAttribute ? document.getElementById('apStage').getAttribute('aria-label') || 'Volum' : 'Volum');
   const toastEl = document.createElement('div'); toastEl.className = 'ap-toast'; toastEl.setAttribute('role', 'status');
   liveEl.appendChild(scr); liveEl.appendChild(toastEl);
-  let built = false, started = false, isLive = false, ticking = false, st, maxStep = 0, toastTimer, kf = false;
+  let deskOn = false, endWasOn = false, built = false, started = false, isLive = false, ticking = false, st, maxStep = 0, toastTimer, kf = false;
 
   /* ---------- capsule loop: tap capsule -> phone centered -> last screen -> back to the capsules ---------- */
   const NAV_H = 64;
@@ -951,7 +961,7 @@ function initAppPreview() {
     const p = st.p, total = SCREENS[p].length;
     scr.innerHTML = SCREENS[p][st.step]();
     // One clear "next action" per screen: only the first hot element keeps the ring.
-    scr.querySelectorAll('[data-hot]').forEach((e, i) => { if (i) e.removeAttribute('data-hot'); else e.setAttribute('data-tip', T.tap || 'Tap'); });
+    scr.querySelectorAll('[data-hot]').forEach((e, i) => { if (i) e.removeAttribute('data-hot'); else e.setAttribute('data-tip', (fine.matches && T.click) ? T.click : (T.tap || 'Tap')); });
     const hintKey = p + ':' + st.step;
     if (hintKey !== lastHintKey) { lastHintKey = hintKey; armHint(); }
     scr.classList.remove('ap-in'); void scr.offsetWidth; scr.classList.add('ap-in');
@@ -979,10 +989,20 @@ function initAppPreview() {
     if (!nowLast) { clearTimeout(loopTimer); loopTimer = null; }
     else if (loopActive && !wasLast && !loopTimer) loopTimer = setTimeout(() => { loopTimer = null; if (loopActive) { loopActive = false; returnToChips(); } }, 1500);
     wasLast = nowLast;
+    // Desktop: when a flow ends, the card beside the phone shows the QR code and "Next: ...". No auto-scroll.
+    const endEl = $('apEnd');
+    if (endEl) {
+      const eon = deskOn && nowLast;
+      endEl.classList.toggle('on', eon); endEl.setAttribute('aria-hidden', !eon); endEl.inert = !eon;
+      if (eon) { $('apEndT').textContent = T.end_t || ''; $('apEndNext').textContent = T.next + ' ' + labels[(p + 1) % 6] + ' →'; }
+      if (eon && !endWasOn) { plausibleEvent('Endcard_Viewed', { pillar: NAMES[p], language: lang }); plausibleEvent('QR_Shown', { slot: 'endcard', language: lang }); }
+      endWasOn = eon;
+    }
   }
   function go(s, f) { st.step = Math.max(0, Math.min(s, SCREENS[st.p].length - 1)); if (st.step > maxStep) maxStep = st.step; render(f); }
   function pick(p, f, via) {
     lastHintKey = ''; fresh(p); render(false);
+    if (deskOn && heroApi && p !== heroApi.active()) heroApi.show(p);
     if (f) { const c = document.querySelector('#apChips .ap-chip[aria-selected="true"]'); if (c) c.focus({ preventScroll: true }); }
     pillarsSeen.add(NAMES[p]);
     if (via && via !== 'sync') plausibleEvent(via === 'view' ? 'Pillar_Viewed' : 'Pillar_Tapped', { pillar: NAMES[p], via: via === 'view' ? 'preview_live' : 'preview_' + via, placement: 'preview', language: lang });
@@ -998,7 +1018,7 @@ function initAppPreview() {
     else if (a === 'cta') {
       if (st.p <= 2 && !d.done) { d.done = true; render(false); }
       toast(T.toast.cta); const c = $('apCta'); c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop');
-      if (!loopActive && c.getBoundingClientRect().bottom > window.innerHeight) c.scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
+      if (mq.matches && !loopActive && c.getBoundingClientRect().bottom > window.innerHeight) c.scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
     }
     else if (a === 'w+' || a === 'w-') { d.w = Math.max(T.step, d.w + (a === 'w+' ? T.step : -T.step)); render(false); keep(a); }
     else if (a === 'r+' || a === 'r-') { d.r = Math.max(1, d.r + (a === 'r+' ? 1 : -1)); render(false); keep(a); }
@@ -1045,6 +1065,8 @@ function initAppPreview() {
       kf = e.detail === 0; act(el.getAttribute('data-act'), kf);
     });
     $('apDots').addEventListener('click', (e) => { const b = e.target.closest('[data-dot]'); if (b && !b.disabled) go(+b.getAttribute('data-dot'), false); });
+    $('apEndNext').addEventListener('click', () => { pick((st.p + 1) % 6, false, 'next'); const b = heroApi && heroApi.btns[st.p]; if (b) b.focus({ preventScroll: true }); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && deskOn && st && st.d.share) { st.d.share = false; render(false); } });
     $('apReplay').textContent = T.replay;
     $('apReplay').addEventListener('click', () => { pick(st.p, false); startLoop(); });
     $('apNext').addEventListener('click', () => { pick((st.p + 1) % 6, false, 'next'); startLoop(); });
@@ -1081,11 +1103,42 @@ function initAppPreview() {
   function disable() { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); setLive(false); }
   if (mq.matches) enable();
   mq.addEventListener('change', (e) => (e.matches ? enable() : disable()));
+  // Desktop: the hero phone is live from the start (no scroll trigger). The hero capsules drive it.
+  function enableDesk() {
+    build(); deskOn = true; heroApi.desk = true; heroApi.stop(); hero.classList.add('is-desk');
+    heroApi.onChip = (i) => { if (st && i !== st.p) pick(i, false, 'chip'); };
+    setLive(true);
+  }
+  function disableDesk() { deskOn = false; endWasOn = false; const ee = $('apEnd'); if (ee) { ee.classList.remove('on'); ee.inert = true; } heroApi.desk = false; heroApi.onChip = null; hero.classList.remove('is-desk'); setLive(false); }
+  if (hero.classList.contains('hero-desk-live')) {
+    if (dq.matches) enableDesk();
+    dq.addEventListener('change', (e) => (e.matches ? enableDesk() : disableDesk()));
+  }
   // Mobile menu "features" link: the old section is hidden on phones, so scroll to the phone instead.
   const retarget = () => document.querySelectorAll('a[href="#features"], a[href="#apStage"]').forEach((a) => a.setAttribute('href', mq.matches ? '#apStage' : '#features'));
   retarget(); mq.addEventListener('change', retarget);
 }
 
+
+// Desktop header "Download": once the hero badges are off screen, the button opens a small QR + store popover.
+function initNavPop() {
+  const btn = document.querySelector('.nav-cta'), pop = document.getElementById('navPop'), dl = document.getElementById('download');
+  if (!btn || !pop || !dl) return;
+  const dq = window.matchMedia('(min-width: 769px)'), lang = document.documentElement.lang || 'en';
+  const close = () => { pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
+  btn.setAttribute('aria-haspopup', 'dialog'); btn.setAttribute('aria-expanded', 'false');
+  btn.addEventListener('click', (e) => {
+    if (!dq.matches) return;
+    const r = dl.getBoundingClientRect();
+    if (r.bottom > 80 && r.top < window.innerHeight) return; // hero badges are on screen: keep the normal jump
+    e.preventDefault();
+    if (pop.hidden) { pop.hidden = false; btn.setAttribute('aria-expanded', 'true'); plausibleEvent('QR_Shown', { slot: 'nav_popover', language: lang }); }
+    else close();
+  });
+  document.addEventListener('click', (e) => { if (!pop.hidden && !pop.contains(e.target) && !btn.contains(e.target)) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) { close(); btn.focus(); } });
+  window.addEventListener('scroll', () => { if (!pop.hidden && dl.getBoundingClientRect().bottom > 80) close(); }, { passive: true });
+}
 
 // Pillars (core features): chips + swipe track (manual; the auto pass lives in the hero).
 // Events: Section_Viewed, Pillar_Viewed (on screen >= 1 s), Pillar_Tapped (real tap/swipe only).
@@ -1280,6 +1333,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initStickyCta();
   initHeroPillars();
   initAppPreview();
+  initNavPop();
   initPillars();
 
   initScrollReveal();
