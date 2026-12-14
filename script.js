@@ -659,7 +659,9 @@ function initAppPreview() {
   const panels = Array.from(document.querySelectorAll('.pillar-panel .pillar-copy'));
   const scr = document.createElement('div'); scr.className = 'ap-screen'; scr.setAttribute('role', 'region'); scr.setAttribute('aria-label', (document.getElementById('apStage') || {}).getAttribute ? document.getElementById('apStage').getAttribute('aria-label') || 'Volum' : 'Volum');
   const toastEl = document.createElement('div'); toastEl.className = 'ap-toast'; toastEl.setAttribute('role', 'status');
-  liveEl.appendChild(scr); liveEl.appendChild(toastEl);
+  const badgeEl = document.createElement('div'); badgeEl.className = 'ap-demo-badge'; badgeEl.textContent = T.demo_badge || '';
+  liveEl.appendChild(scr); liveEl.appendChild(toastEl); if (T.demo_badge) liveEl.appendChild(badgeEl);
+  const tried = new Set();
   let deskOn = false, endWasOn = false, built = false, started = false, isLive = false, ticking = false, st, maxStep = 0, toastTimer, kf = false;
 
   /* ---------- capsule loop: tap capsule -> phone centered -> last screen -> back to the capsules ---------- */
@@ -670,7 +672,7 @@ function initAppPreview() {
   function armHint() {
     clearTimeout(idleTimer);
     liveEl.classList.remove('ap-tapped', 'ap-idle');
-    idleTimer = setTimeout(() => liveEl.classList.add('ap-idle'), 2500);
+    idleTimer = setTimeout(() => liveEl.classList.add('ap-idle'), mq.matches ? 1000 : 2500);
   }
   const scrollToY = (y) => { progUntil = Date.now() + 1000; window.scrollTo({ top: Math.max(0, y), behavior: reduceMotion ? 'auto' : 'smooth' }); };
   function centerPhone() {
@@ -682,6 +684,10 @@ function initAppPreview() {
   function returnToChips() {
     const row = document.getElementById('apChips');
     scrollToY(row.getBoundingClientRect().top + window.scrollY - NAV_H - 24);
+    // Say why we came back, and nudge the next capsule.
+    if (T.loop_done) { $('apCap').textContent = T.loop_done; }
+    const nxt = row.querySelectorAll('.ap-chip')[(st.p + 1) % 6];
+    if (nxt) { nxt.classList.remove('ap-chip-nudge'); void nxt.offsetWidth; nxt.classList.add('ap-chip-nudge'); }
   }
   function startLoop() { clearTimeout(loopTimer); loopTimer = null; loopActive = true; centerPhone(); }
   window.addEventListener('scroll', () => {
@@ -965,7 +971,9 @@ function initAppPreview() {
     const hintKey = p + ':' + st.step;
     if (hintKey !== lastHintKey) { lastHintKey = hintKey; armHint(); }
     scr.classList.remove('ap-in'); void scr.offsetWidth; scr.classList.add('ap-in');
-    document.querySelectorAll('#apChips .ap-chip').forEach((c, i) => { c.setAttribute('aria-selected', i === p); c.tabIndex = i === p ? 0 : -1; });
+    tried.add(p);
+    document.querySelectorAll('#apChips .ap-chip').forEach((c, i) => { c.setAttribute('aria-selected', i === p); c.tabIndex = i === p ? 0 : -1; c.classList.toggle('ap-chip-done', tried.has(i)); });
+    if ($('apChipsH') && T.chips_h) $('apChipsH').textContent = T.chips_h.replace('{n}', tried.size);
     const row = $('apChips'), actChip = row.querySelector('.ap-chip[aria-selected="true"]');
     if (actChip && row.scrollWidth > row.clientWidth) row.scrollLeft = actChip.offsetLeft - (row.clientWidth - actChip.offsetWidth) / 2;
     let dots = '';
