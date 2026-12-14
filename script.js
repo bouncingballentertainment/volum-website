@@ -409,6 +409,10 @@ function initCountUp() {
 
 const pillarsSeen = new Set();
 let heroApi = null; // set by initHeroPillars, used by initAppPreview
+// Capsule ids (0 AI Coach, 1 Programs, 2 Your data, 3 Build yours, 4 Watch, 5 Clean design) in the order shown:
+// build a workout -> use it -> extras. Everything else stays keyed by id.
+const CAP_ORDER = [3, 1, 5, 4, 0, 2];
+const capNext = (id, d) => CAP_ORDER[(CAP_ORDER.indexOf(id) + (d || 1) + 6) % 6];
 
 function storeClick(store, slot) {
   plausibleEvent('Store_Click', { store: store, slot: slot, pillars_seen: pillarsSeen.size });
@@ -489,7 +493,7 @@ function initHeroPillars() {
   const wrap = document.querySelector('.hero-pillars');
   const frame = document.querySelector('.hero-screen-front');
   if (!wrap || !frame) return;
-  const btns = Array.from(wrap.querySelectorAll('.hero-pbtn'));
+  const btns = Array.from(wrap.querySelectorAll('.hero-pbtn')).sort((a, b) => a.dataset.i - b.dataset.i); // indexed by capsule id; the page shows them in CAP_ORDER
   const cap = wrap.querySelector('.hero-pcap');
   const pauseBtn = wrap.querySelector('.hero-ppause');
   if (btns.length !== 6 || !cap) return;
@@ -500,15 +504,15 @@ function initHeroPillars() {
   const base = frame.querySelector('img');
   if (!base) return;
   base.classList.add('hero-shot', 'is-on');
-  shots[0] = base;
-  let active = 0, userTouched = false, paused = reduceMotion, passDone = false, heroVisible = false;
+  shots[CAP_ORDER[0]] = base;
+  let active = CAP_ORDER[0], userTouched = false, paused = reduceMotion, passDone = false, heroVisible = false;
   // Desktop without the live phone: capsules are hidden, so the hero stays on one static phone (no auto pass).
   if (window.matchMedia('(min-width: 769px)').matches && !document.querySelector('.hero').classList.contains('hero-desk-live')) userTouched = true;
   let timer = null, loaded = false, viewTimer = null;
   const baseAlt = base.getAttribute('alt');
   btns.forEach((b, i) => {
     b.setAttribute('role', 'button');
-    b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+    b.setAttribute('aria-pressed', i === CAP_ORDER[0] ? 'true' : 'false');
   });
   const setPauseUi = () => {
     if (!pauseBtn) return;
@@ -523,7 +527,7 @@ function initHeroPillars() {
     if (loaded || (heroApi && heroApi.desk)) return;
     loaded = true;
     btns.forEach((b, i) => {
-      if (i === 0) return;
+      if (i === CAP_ORDER[0]) return;
       const img = new Image();
       img.className = 'hero-shot';
       img.decoding = 'async';
@@ -579,14 +583,14 @@ function initHeroPillars() {
   function step() {
     timer = null;
     if (paused || userTouched || passDone || !heroVisible) return;
-    const next = active + 1;
-    if (next >= btns.length) {
+    const pos = CAP_ORDER.indexOf(active) + 1;
+    if (pos >= btns.length) {
       passDone = true;
-      show(0, 'auto');
+      show(CAP_ORDER[0], 'auto');
       plausibleEvent('Hero_Pass_Done', { language: lang });
       return;
     }
-    show(next, 'auto');
+    show(CAP_ORDER[pos], 'auto');
     arm();
   }
 
@@ -608,7 +612,7 @@ function initHeroPillars() {
   wrap.addEventListener('keydown', (e) => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
     const k = btns.indexOf(document.activeElement); if (k < 0) return;
-    e.preventDefault(); const n = (k + (e.key === 'ArrowRight' ? 1 : 5)) % 6; btns[n].focus(); btns[n].click();
+    e.preventDefault(); const n = capNext(k, e.key === 'ArrowRight' ? 1 : 5); btns[n].focus(); btns[n].click();
   });
   frame.addEventListener('pointerdown', stopAuto, { passive: true });
 
@@ -656,7 +660,7 @@ function initAppPreview() {
   const fmt = (n) => Number(n).toLocaleString(T.loc, { maximumFractionDigits: 1 });
   const fill = (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
   const labels = heroApi.btns.map((b) => b.textContent.trim());
-  const panels = Array.from(document.querySelectorAll('.pillar-panel .pillar-copy'));
+  const panels = [1, 2, 3, 4, 5, 6].map((n) => document.querySelector('#pillar-panel-' + n + ' .pillar-copy'));
   const scr = document.createElement('div'); scr.className = 'ap-screen'; scr.setAttribute('role', 'region'); scr.setAttribute('aria-label', (document.getElementById('apStage') || {}).getAttribute ? document.getElementById('apStage').getAttribute('aria-label') || 'Volum' : 'Volum');
   const toastEl = document.createElement('div'); toastEl.className = 'ap-toast'; toastEl.setAttribute('role', 'status');
   const badgeEl = document.createElement('div'); badgeEl.className = 'ap-demo-badge'; badgeEl.textContent = T.demo_badge || '';
@@ -718,7 +722,7 @@ function initAppPreview() {
     scrollToY(row.getBoundingClientRect().top + window.scrollY - NAV_H - 24);
     // Say why we came back, and nudge the next capsule.
     if (T.loop_done) { $('apCap').textContent = T.loop_done; }
-    const nxt = row.querySelectorAll('.ap-chip')[(st.p + 1) % 6];
+    const nxt = $('ap-tab-' + NAMES[capNext(st.p)]);
     if (nxt) { nxt.classList.remove('ap-chip-nudge'); void nxt.offsetWidth; nxt.classList.add('ap-chip-nudge'); }
   }
   function startLoop() { clearTimeout(loopTimer); loopTimer = null; loopActive = true; centerPhone(); }
@@ -1004,7 +1008,7 @@ function initAppPreview() {
     if (hintKey !== lastHintKey) { lastHintKey = hintKey; armHint(); armNudge(); }
     scr.classList.remove('ap-in'); void scr.offsetWidth; scr.classList.add('ap-in');
     tried.add(p);
-    document.querySelectorAll('#apChips .ap-chip').forEach((c, i) => { c.setAttribute('aria-selected', i === p); c.tabIndex = i === p ? 0 : -1; c.classList.toggle('ap-chip-done', tried.has(i)); });
+    document.querySelectorAll('#apChips .ap-chip').forEach((c) => { const i = NAMES.indexOf(c.id.slice(7)); c.setAttribute('aria-selected', i === p); c.tabIndex = i === p ? 0 : -1; c.classList.toggle('ap-chip-done', tried.has(i)); });
     if ($('apChipsH') && T.chips_h) $('apChipsH').textContent = T.chips_h.replace('{n}', tried.size);
     const row = $('apChips'), actChip = row.querySelector('.ap-chip[aria-selected="true"]');
     if (actChip && row.scrollWidth > row.clientWidth) row.scrollLeft = actChip.offsetLeft - (row.clientWidth - actChip.offsetWidth) / 2;
@@ -1021,7 +1025,7 @@ function initAppPreview() {
     cta.classList.toggle('on', on); cta.setAttribute('aria-hidden', !on);
     cta.querySelectorAll('a,button').forEach((a) => { a.tabIndex = on ? 0 : -1; });
     $('apCtaText').textContent = on ? T.cta[p] : '';
-    $('apNext').textContent = T.next + ' ' + labels[(p + 1) % 6] + ' →';
+    $('apNext').textContent = T.next + ' ' + labels[capNext(p)] + ' →';
     if (f) { const h = scr.querySelector('[data-hot]') || scr.querySelector('button'); if (h && h.focus) h.focus({ preventScroll: true }); }
     // Return to the capsules only when the user ARRIVES at the last screen (not for capsules that
     // start on their last screen, and not on every tap while already there).
@@ -1031,7 +1035,7 @@ function initAppPreview() {
     wasLast = nowLast;
     // On the last screen of a demo, keep the NEXT capsule (and the "Next:" link) pulsing until the visitor taps one.
     const onLast = last();
-    document.querySelectorAll('#apChips .ap-chip').forEach((c, i) => c.classList.toggle('ap-chip-nudge', chipUsed ? (onLast && i === (p + 1) % 6) : i !== p));
+    document.querySelectorAll('#apChips .ap-chip').forEach((c) => { const i = NAMES.indexOf(c.id.slice(7)); c.classList.toggle('ap-chip-nudge', chipUsed ? (onLast && i === capNext(p)) : i !== p); });
     $('apNext').classList.toggle('ap-next-pulse', onLast);
     if (nowLast && T.loop_done) $('apCap').textContent = T.loop_done;
     // Desktop: when a flow ends, the card beside the phone shows the QR code and "Next: ...". No auto-scroll.
@@ -1039,7 +1043,7 @@ function initAppPreview() {
     if (endEl) {
       const eon = deskOn && nowLast;
       endEl.classList.toggle('on', eon); endEl.setAttribute('aria-hidden', !eon); endEl.inert = !eon;
-      if (eon) { $('apEndT').textContent = T.end_t || ''; $('apEndNext').textContent = T.next + ' ' + labels[(p + 1) % 6] + ' →'; }
+      if (eon) { $('apEndT').textContent = T.end_t || ''; $('apEndNext').textContent = T.next + ' ' + labels[capNext(p)] + ' →'; }
       if (eon && !endWasOn) { plausibleEvent('Endcard_Viewed', { pillar: NAMES[p], language: lang }); plausibleEvent('QR_Shown', { slot: 'endcard', language: lang }); }
       endWasOn = eon;
     }
@@ -1110,18 +1114,18 @@ function initAppPreview() {
       kf = e.detail === 0; act(el.getAttribute('data-act'), kf);
     });
     $('apDots').addEventListener('click', (e) => { const b = e.target.closest('[data-dot]'); if (b && !b.disabled) go(+b.getAttribute('data-dot'), false); });
-    $('apEndNext').addEventListener('click', () => { pick((st.p + 1) % 6, false, 'next'); const b = heroApi && heroApi.btns[st.p]; if (b) b.focus({ preventScroll: true }); });
+    $('apEndNext').addEventListener('click', () => { pick(capNext(st.p), false, 'next'); const b = heroApi && heroApi.btns[st.p]; if (b) b.focus({ preventScroll: true }); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && deskOn && st && st.d.share) { st.d.share = false; render(false); } });
     $('apReplay').textContent = T.replay;
     $('apReplay').addEventListener('click', () => { pick(st.p, false); startLoop(); });
-    $('apNext').addEventListener('click', () => { pick((st.p + 1) % 6, false, 'next'); startLoop(); });
+    $('apNext').addEventListener('click', () => { pick(capNext(st.p), false, 'next'); startLoop(); });
     const ce = $('apChips');
-    labels.forEach((n, i) => {
+    CAP_ORDER.map((i) => [labels[i], i]).forEach(([n, i]) => { // shown in journey order, keyed by capsule id
       const b = document.createElement('button'); b.type = 'button'; b.className = 'ap-chip'; b.setAttribute('role', 'tab'); b.id = 'ap-tab-' + NAMES[i]; b.textContent = n;
       b.addEventListener('click', () => { chipUsed = true; pick(i, false, 'chip'); startLoop(); });
       ce.appendChild(b);
     });
-    ce.addEventListener('keydown', (e) => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; e.preventDefault(); pick((st.p + (e.key === 'ArrowRight' ? 1 : 5)) % 6, true, 'chip'); });
+    ce.addEventListener('keydown', (e) => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; e.preventDefault(); pick(capNext(st.p, e.key === 'ArrowRight' ? 1 : 5), true, 'chip'); });
     fresh(heroApi.active()); render(false);
   }
 
