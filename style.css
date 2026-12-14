@@ -1776,8 +1776,11 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .ap-hit[data-hot]::after{border-radius:14px}
 @media(prefers-reduced-motion:reduce){[data-hot]::after{animation:none;opacity:.9}[data-hot]::before{transition:none}.ap-screen{animation:none}.ap-live.ap-nudge [data-hot]{animation:none}}
 .ap-demo-badge{display:none;position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:9;white-space:nowrap;background:rgba(10,14,20,.88);color:var(--accent,#a3e635);border:1px solid var(--accent,#a3e635);font:700 11px/1 Roboto,sans-serif;letter-spacing:.02em;padding:6px 12px;border-radius:999px;pointer-events:none}
-@keyframes apChipNudge{0%,100%{transform:scale(1)}50%{transform:scale(1.1);box-shadow:0 0 0 4px rgba(163,230,53,.35)}}
-.ap-chip-nudge{animation:apChipNudge .7s ease-in-out 2}
+@keyframes apChipNudge{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(163,230,53,.6)}50%{transform:scale(1.08);box-shadow:0 0 0 8px rgba(163,230,53,0)}}
+.ap-chip-nudge:not([aria-selected="true"]){animation:apChipNudge 1.2s ease-in-out infinite;border-color:var(--accent,#a3e635)}
+@keyframes apNextPulse{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+.ap-next-pulse{animation:apNextPulse 1s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.ap-chip-nudge,.ap-next-pulse{animation:none!important}}
 .ap-chips-h{margin:0 0 6px;text-align:center;font-size:13px;font-weight:700;color:var(--text-muted)}
 .ap-chip-done::after{content:"\2713";margin-left:6px;font-weight:800}
 .ap-toast{position:absolute;left:14px;right:14px;bottom:16px;z-index:8;background:#fff;color:#0a0a0a;font-weight:600;font-size:11.5px;line-height:1.35;padding:9px 12px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.5);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .2s,transform .2s;font-family:Roboto,sans-serif}
@@ -1790,6 +1793,10 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 @media (max-width: 768px) {
   /* ── block under the phone ── */
   .ap-demo-badge { display: block; }
+  .ap-scroll-hint { position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 60; display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: var(--accent); color: var(--accent-text); font-size: 13px; font-weight: 800; pointer-events: none; opacity: 0; transition: opacity .25s; box-shadow: 0 6px 18px rgba(0,0,0,.45); }
+  .ap-scroll-hint.on { opacity: 1; animation: apScrollBob 1.4s ease-in-out infinite; }
+  .ap-scroll-hint i { width: 8px; height: 8px; border-right: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor; transform: rotate(45deg) translateY(-2px); }
+  @keyframes apScrollBob { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(6px); } }
   .ap-after { margin-top: 10px; }
   .ap-chips { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; padding: 4px 2px 8px; scrollbar-width: none; }
   .ap-chips::-webkit-scrollbar { display: none; }

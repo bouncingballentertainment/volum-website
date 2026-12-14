@@ -662,6 +662,18 @@ function initAppPreview() {
   const badgeEl = document.createElement('div'); badgeEl.className = 'ap-demo-badge'; badgeEl.textContent = T.demo_badge || '';
   liveEl.appendChild(scr); liveEl.appendChild(toastEl); if (T.demo_badge) liveEl.appendChild(badgeEl);
   const tried = new Set();
+  // Mobile: a bouncing "Scroll" pill until the visitor has seen the capsule row once.
+  const scrollEl = document.createElement('div'); scrollEl.className = 'ap-scroll-hint'; scrollEl.setAttribute('aria-hidden', 'true');
+  scrollEl.innerHTML = '<span>' + (T.scroll_hint || 'Scroll') + '</span><i></i>';
+  let scrollSeen = false;
+  function updScroll() {
+    if (scrollSeen || !T.scroll_hint) return;
+    const row = document.getElementById('apChips');
+    const live = mq.matches && hero.classList.contains('is-live') && row && row.offsetParent !== null;
+    if (live && row.getBoundingClientRect().top < window.innerHeight - 40) { scrollSeen = true; scrollEl.classList.remove('on'); return; }
+    scrollEl.classList.toggle('on', !!live);
+  }
+  if (T.scroll_hint) { document.body.appendChild(scrollEl); window.addEventListener('scroll', updScroll, { passive: true }); window.addEventListener('resize', updScroll); setInterval(updScroll, 800); }
   let deskOn = false, endWasOn = false, built = false, started = false, isLive = false, ticking = false, st, maxStep = 0, toastTimer, kf = false;
 
   /* ---------- capsule loop: tap capsule -> phone centered -> last screen -> back to the capsules ---------- */
@@ -997,6 +1009,11 @@ function initAppPreview() {
     if (!nowLast) { clearTimeout(loopTimer); loopTimer = null; }
     else if (loopActive && !wasLast && !loopTimer) loopTimer = setTimeout(() => { loopTimer = null; if (loopActive) { loopActive = false; returnToChips(); } }, 1500);
     wasLast = nowLast;
+    // On the last screen of a demo, keep the NEXT capsule (and the "Next:" link) pulsing until the visitor taps one.
+    const onLast = last();
+    document.querySelectorAll('#apChips .ap-chip').forEach((c, i) => c.classList.toggle('ap-chip-nudge', onLast && i === (p + 1) % 6));
+    $('apNext').classList.toggle('ap-next-pulse', onLast);
+    if (nowLast && T.loop_done) $('apCap').textContent = T.loop_done;
     // Desktop: when a flow ends, the card beside the phone shows the QR code and "Next: ...". No auto-scroll.
     const endEl = $('apEnd');
     if (endEl) {
