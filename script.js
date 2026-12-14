@@ -662,9 +662,10 @@ function initAppPreview() {
   const badgeEl = document.createElement('div'); badgeEl.className = 'ap-demo-badge'; badgeEl.textContent = T.demo_badge || '';
   liveEl.appendChild(scr); liveEl.appendChild(toastEl); if (T.demo_badge) liveEl.appendChild(badgeEl);
   const tried = new Set();
+  let chipUsed = false; // every capsule pulses until the visitor taps one for the first time
   // Mobile: a bouncing "Scroll" pill until the visitor has seen the capsule row once.
   const scrollEl = document.createElement('div'); scrollEl.className = 'ap-scroll-hint'; scrollEl.setAttribute('aria-hidden', 'true');
-  scrollEl.innerHTML = '<span>' + (T.scroll_hint || 'Scroll') + '</span><i></i>';
+  scrollEl.innerHTML = '<i></i>';
   let scrollSeen = false;
   function updScroll() {
     if (scrollSeen || !T.scroll_hint) return;
@@ -1011,7 +1012,7 @@ function initAppPreview() {
     wasLast = nowLast;
     // On the last screen of a demo, keep the NEXT capsule (and the "Next:" link) pulsing until the visitor taps one.
     const onLast = last();
-    document.querySelectorAll('#apChips .ap-chip').forEach((c, i) => c.classList.toggle('ap-chip-nudge', onLast && i === (p + 1) % 6));
+    document.querySelectorAll('#apChips .ap-chip').forEach((c, i) => c.classList.toggle('ap-chip-nudge', chipUsed ? (onLast && i === (p + 1) % 6) : i !== p));
     $('apNext').classList.toggle('ap-next-pulse', onLast);
     if (nowLast && T.loop_done) $('apCap').textContent = T.loop_done;
     // Desktop: when a flow ends, the card beside the phone shows the QR code and "Next: ...". No auto-scroll.
@@ -1098,7 +1099,7 @@ function initAppPreview() {
     const ce = $('apChips');
     labels.forEach((n, i) => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'ap-chip'; b.setAttribute('role', 'tab'); b.id = 'ap-tab-' + NAMES[i]; b.textContent = n;
-      b.addEventListener('click', () => { pick(i, false, 'chip'); startLoop(); });
+      b.addEventListener('click', () => { chipUsed = true; pick(i, false, 'chip'); startLoop(); });
       ce.appendChild(b);
     });
     ce.addEventListener('keydown', (e) => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; e.preventDefault(); pick((st.p + (e.key === 'ArrowRight' ? 1 : 5)) % 6, true, 'chip'); });

@@ -1793,10 +1793,10 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 @media (max-width: 768px) {
   /* ── block under the phone ── */
   .ap-demo-badge { display: block; }
-  .ap-scroll-hint { position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 60; display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: var(--accent); color: var(--accent-text); font-size: 13px; font-weight: 800; pointer-events: none; opacity: 0; transition: opacity .25s; box-shadow: 0 6px 18px rgba(0,0,0,.45); }
-  .ap-scroll-hint.on { opacity: 1; animation: apScrollBob 1.4s ease-in-out infinite; }
-  .ap-scroll-hint i { width: 8px; height: 8px; border-right: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-  @keyframes apScrollBob { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(6px); } }
+  .ap-scroll-hint { position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 60; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: var(--accent-text); pointer-events: none; opacity: 0; transition: opacity .25s; box-shadow: 0 6px 18px rgba(0,0,0,.45); }
+  .ap-scroll-hint.on { opacity: 1; animation: apScrollBob 1.1s ease-in-out infinite; }
+  .ap-scroll-hint i { width: 12px; height: 12px; border-right: 3px solid currentColor; border-bottom: 3px solid currentColor; transform: rotate(45deg) translate(-2px, -2px); }
+  @keyframes apScrollBob { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
   .ap-after { margin-top: 10px; }
   .ap-chips { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; padding: 4px 2px 8px; scrollbar-width: none; }
   .ap-chips::-webkit-scrollbar { display: none; }
