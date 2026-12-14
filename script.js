@@ -687,6 +687,25 @@ function initAppPreview() {
     liveEl.classList.remove('ap-tapped', 'ap-idle');
     idleTimer = setTimeout(() => liveEl.classList.add('ap-idle'), mq.matches ? 1000 : 2500);
   }
+  // Phones: gently scroll the content inside the phone down and back once per screen, so people see it scrolls.
+  let nudgeTimer = null, nudgeRaf = 0, nudgeEl = null;
+  function stopNudge() { clearTimeout(nudgeTimer); cancelAnimationFrame(nudgeRaf); if (nudgeEl) { nudgeEl.removeEventListener('touchstart', stopNudge); nudgeEl.removeEventListener('wheel', stopNudge); } nudgeEl = null; }
+  function armNudge() {
+    stopNudge();
+    if (!mq.matches || reduceMotion) return;
+    nudgeTimer = setTimeout(() => {
+      const el = Array.from(scr.querySelectorAll('.ap-scroll, .ap-list, .ap-plan.sc')).find((e) => e.scrollHeight > e.clientHeight + 20);
+      if (!el || el.scrollTop > 0) return;
+      nudgeEl = el; el.addEventListener('touchstart', stopNudge, { passive: true }); el.addEventListener('wheel', stopNudge, { passive: true });
+      const amp = Math.min(46, el.scrollHeight - el.clientHeight), t0 = performance.now(), dur = 1500;
+      const step = (now) => {
+        const k = Math.min(1, (now - t0) / dur);
+        el.scrollTop = amp * Math.sin(Math.PI * k) * (k < 1 ? 1 : 0);
+        if (k < 1) nudgeRaf = requestAnimationFrame(step); else { el.scrollTop = 0; stopNudge(); }
+      };
+      nudgeRaf = requestAnimationFrame(step);
+    }, 1300);
+  }
   const scrollToY = (y) => { progUntil = Date.now() + 1000; window.scrollTo({ top: Math.max(0, y), behavior: reduceMotion ? 'auto' : 'smooth' }); };
   function centerPhone() {
     const r = front.getBoundingClientRect();
@@ -982,7 +1001,7 @@ function initAppPreview() {
     // One clear "next action" per screen: only the first hot element keeps the ring.
     scr.querySelectorAll('[data-hot]').forEach((e, i) => { if (i) e.removeAttribute('data-hot'); else e.setAttribute('data-tip', (fine.matches && T.click) ? T.click : (T.tap || 'Tap')); });
     const hintKey = p + ':' + st.step;
-    if (hintKey !== lastHintKey) { lastHintKey = hintKey; armHint(); }
+    if (hintKey !== lastHintKey) { lastHintKey = hintKey; armHint(); armNudge(); }
     scr.classList.remove('ap-in'); void scr.offsetWidth; scr.classList.add('ap-in');
     tried.add(p);
     document.querySelectorAll('#apChips .ap-chip').forEach((c, i) => { c.setAttribute('aria-selected', i === p); c.tabIndex = i === p ? 0 : -1; c.classList.toggle('ap-chip-done', tried.has(i)); });
