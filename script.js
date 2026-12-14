@@ -671,7 +671,7 @@ function initAppPreview() {
     if (scrollSeen || !T.scroll_hint) return;
     const row = document.getElementById('apChips');
     const live = mq.matches && hero.classList.contains('is-live') && row && row.offsetParent !== null;
-    if (live && row.getBoundingClientRect().top < window.innerHeight - 40) { scrollSeen = true; scrollEl.classList.remove('on'); return; }
+    if (live && row.getBoundingClientRect().top < window.innerHeight * 0.75) { scrollSeen = true; scrollEl.classList.remove('on'); return; }
     scrollEl.classList.toggle('on', !!live);
   }
   if (T.scroll_hint) { document.body.appendChild(scrollEl); window.addEventListener('scroll', updScroll, { passive: true }); window.addEventListener('resize', updScroll); setInterval(updScroll, 800); }
