@@ -411,7 +411,7 @@ const pillarsSeen = new Set();
 let heroApi = null; // set by initHeroPillars, used by initAppPreview
 // Capsule ids (0 AI Coach, 1 Programs, 2 Your data, 3 Build yours, 4 Watch, 5 Clean design) in the order shown:
 // build a workout -> use it -> extras. Everything else stays keyed by id.
-const CAP_ORDER = [3, 1, 5, 4, 0, 2];
+const CAP_ORDER = [3, 1, 4, 5, 0, 2];
 const capNext = (id, d) => CAP_ORDER[(CAP_ORDER.indexOf(id) + (d || 1) + 6) % 6];
 
 function storeClick(store, slot) {
