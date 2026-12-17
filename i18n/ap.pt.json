@@ -1,8 +1,8 @@
 {
  "scroll_hint": "Role para ver mais demos",
- "demo_badge": "Demo ao vivo · toque em tudo",
+ "demo_badge": "Prévia · não é o app real",
  "chips_h": "Experimente as 6 demos ({n}/6)",
- "loop_done": "Essa foi a demo. Experimente a próxima ou baixe o app.",
+ "loop_done": "Essa foi uma prévia. Experimente a próxima ou baixe o app real.",
  "know": [
   [
    "Aprende com as séries que você registra e roda no seu celular.",
@@ -75,7 +75,7 @@
  ],
  "toast": {
   "prem": "Premium, incluído no seu teste de 14 dias.",
-  "cta": "Baixe o app para fazer de verdade.",
+  "cta": "Só uma prévia. Toque aqui para baixar o app real.",
   "play": "No app, o vídeo toca aqui.",
   "dead": "Só uma prévia: toque no ponto brilhante."
  },
@@ -84,7 +84,7 @@
  "replay": "Repetir este fluxo",
  "tap": "Toque",
  "click": "Clique",
- "end_t": "Gostou? Leve o Volum no seu celular.",
+ "end_t": "Essa foi uma prévia. O app real está no seu celular.",
  "sample": "Dados de exemplo",
  "know_h": "Bom saber",
  "my_workout": "Meu treino",

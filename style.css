@@ -1822,6 +1822,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   .ap-ctab.on { opacity: 1; transform: none; pointer-events: auto; }
   .ap-ctab p { font-weight: 700; margin-bottom: 10px; font-size: 15px; }
   .ap-stores { display: flex; gap: 10px; justify-content: center; align-items: center; }
+  .ap-stores-top { margin: 0 0 10px; }
   .ap-stores .play-cta { margin: 0; }
   .ap-stores .play-cta img { width: 158px; }
   .ap-stores .appstore-cta img { width: 122px; }
@@ -2042,3 +2043,6 @@ html { scroll-padding-top: 72px; -webkit-tap-highlight-color: rgba(167,255,65,0.
 @media (min-width: 769px) { .hero:not(.hero-desk-live) .hero-pillars { display: none; } }
 /* Desktop one-phone hero: frame matches the 540x900 screenshot so nothing is cropped */
 @media (min-width: 769px) { .hero:not(.hero-desk-live) .hero-screen-front { width: 300px; aspect-ratio: 540 / 900; } }
+
+/* Preview toast with "get the app" prompt is tappable */
+.ap-toast.cta{pointer-events:auto;cursor:pointer;background:#FFB020;color:#1A1200}

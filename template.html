@@ -204,7 +204,7 @@
   </nav>
 
   <!-- ════════════════════════════════ HERO ════════════════════════════════ -->
-  <section class="hero">
+  <section class="hero" data-gym-eyebrow="{{gym_eyebrow}}" data-gym-h1="{{gym_h1}}" data-gym-h2="{{gym_h2}}" data-gym-sub="{{gym_sub}}">
     <div class="hero-bg" aria-hidden="true">
       <div class="hero-grid"></div>
       <div class="hero-glow hero-glow-blue"></div>
@@ -287,6 +287,10 @@
 
     <!-- Phone only: the hero phone turns into a tappable app preview; this block appears under it (filled by initAppPreview) -->
     <div class="container ap-after" id="apAfter">
+      <div class="ap-stores ap-stores-top">
+        <a class="play-cta" data-slot="previewtop" href="https://play.google.com/store/apps/details?id=com.volum.app&amp;referrer=utm_source%3Dapp-volum.com%26utm_medium%3Dwebsite%26utm_campaign%3Dpreviewtop" target="_blank" rel="noopener"><img src="{{play_badge_src}}" alt="{{play_badge_alt}}" width="646" height="250" loading="lazy"></a>
+        <a class="play-cta appstore-cta" data-slot="previewtop" href="https://apps.apple.com/app/id6759938940?ct=previewtop" target="_blank" rel="noopener"><img src="{{appstore_badge_src}}" alt="{{appstore_badge_alt}}" width="120" height="40" loading="lazy"></a>
+      </div>
       <p class="ap-chips-h" id="apChipsH"></p>
       <div class="ap-chips" id="apChips" role="tablist" aria-label="{{pillars_chips_label}}"></div>
       <div class="ap-dots" id="apDots" role="group"></div>

@@ -444,6 +444,43 @@ function initStoreLinks() {
 }
 
 
+// Gym-sign visitors (QR on the building gym sign, ?utm_campaign=building_gym): lead with the
+// "lost / new to the gym" message and tag every store link so installs trace back to the sign.
+function isGymVisitor() {
+  try { return new URLSearchParams(location.search).get('utm_campaign') === 'building_gym'; } catch (e) { return false; }
+}
+function initGymVisitor() {
+  if (!isGymVisitor()) return;
+  document.documentElement.classList.add('from-gym');
+  const hero = document.querySelector('.hero');
+  if (hero) {
+    const d = hero.dataset;
+    const eyebrow = hero.querySelector('.hero-eyebrow');
+    if (eyebrow && d.gymEyebrow) eyebrow.textContent = d.gymEyebrow;
+    const sub = hero.querySelector('.hero-sub');
+    if (sub && d.gymSub) sub.textContent = d.gymSub;
+    if (d.gymH1 && d.gymH2) {
+      hero.querySelectorAll('.hero-headline .hh-desk, .hero-headline .hh-phone').forEach(h => {
+        h.textContent = '';
+        h.appendChild(document.createTextNode(d.gymH1));
+        h.appendChild(document.createElement('br'));
+        const hl = document.createElement('span');
+        hl.className = 'hl';
+        hl.textContent = d.gymH2;
+        h.appendChild(hl);
+      });
+    }
+  }
+  document.querySelectorAll('a[href*="play.google.com"]').forEach(a => {
+    a.href = a.href.replace(/utm_campaign%3D[A-Za-z0-9_]+/, 'utm_campaign%3Dbuilding_gym');
+  });
+  document.querySelectorAll('a[href*="apps.apple.com"]').forEach(a => {
+    const u = new URL(a.href);
+    u.searchParams.set('ct', 'building_gym');
+    a.href = u.toString();
+  });
+}
+
 // Per-feature headline + example chip (text only; layout unchanged). Fades out, swaps, fades in.
 function swapHeroText(btn, i) {
   // Two copies of the headline: .hh-phone (always 2 fixed lines) on phones, .hh-desk on desktop.
@@ -456,7 +493,7 @@ function swapHeroText(btn, i) {
     el.style.opacity = '0';
     setTimeout(() => { fn(); el.style.opacity = '1'; }, reduceMotion ? 0 : 160);
   };
-  if (btn.dataset.h1 && h) {
+  if (btn.dataset.h1 && h && !document.documentElement.classList.contains('from-gym')) {
     fade(h, () => {
       h.textContent = '';
       h.appendChild(document.createTextNode(btn.dataset.h1));
@@ -508,6 +545,7 @@ function initHeroPillars() {
   let active = CAP_ORDER[0], userTouched = false, paused = reduceMotion, passDone = false, heroVisible = false;
   // Desktop without the live phone: capsules are hidden, so the hero stays on one static phone (no auto pass).
   if (window.matchMedia('(min-width: 769px)').matches && !document.querySelector('.hero').classList.contains('hero-desk-live')) userTouched = true;
+  if (document.documentElement.classList.contains('from-gym')) userTouched = true; // keep the gym headline: no auto pass
   let timer = null, loaded = false, viewTimer = null;
   const baseAlt = base.getAttribute('alt');
   btns.forEach((b, i) => {
@@ -666,6 +704,8 @@ function initAppPreview() {
   const badgeEl = document.createElement('div'); badgeEl.className = 'ap-demo-badge'; badgeEl.textContent = T.demo_badge || '';
   liveEl.appendChild(scr); liveEl.appendChild(toastEl); if (T.demo_badge) liveEl.appendChild(badgeEl);
   const tried = new Set();
+  let tapCount = 0; // after 3 taps the toast offers the real app
+  toastEl.addEventListener('click', () => { if (toastEl.classList.contains('cta')) { const c = document.getElementById('apCta'); if (c) c.scrollIntoView({ block: 'center', behavior: 'smooth' }); } });
   let chipUsed = false; // every capsule pulses until the visitor taps one for the first time
   // Mobile: a bouncing "Scroll" pill until the visitor has seen the capsule row once.
   const scrollEl = document.createElement('div'); scrollEl.className = 'ap-scroll-hint'; scrollEl.setAttribute('aria-hidden', 'true');
@@ -1056,7 +1096,7 @@ function initAppPreview() {
     pillarsSeen.add(NAMES[p]);
     if (via && via !== 'sync') plausibleEvent(via === 'view' ? 'Pillar_Viewed' : 'Pillar_Tapped', { pillar: NAMES[p], via: via === 'view' ? 'preview_live' : 'preview_' + via, placement: 'preview', language: lang });
   }
-  function toast(m) { toastEl.textContent = m; toastEl.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2300); }
+  function toast(m, isCta) { toastEl.textContent = m; toastEl.classList.toggle('cta', !!isCta); toastEl.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2300); }
   function nudge() { liveEl.classList.remove('ap-nudge'); void liveEl.offsetWidth; liveEl.classList.add('ap-nudge'); }
   function keep(a) { if (!kf) return; const e = scr.querySelector('[data-act="' + a + '"]'); if (e && e.focus) e.focus({ preventScroll: true }); }
   function act(a, f) {
@@ -1066,7 +1106,7 @@ function initAppPreview() {
     else if (a.indexOf('toast:') === 0) { const k = a.slice(6); toast(k === 'prem' ? T.toast.prem : k === 'play' ? T.toast.play : T.toast.dead); }
     else if (a === 'cta') {
       if (st.p <= 2 && !d.done) { d.done = true; render(false); }
-      toast(T.toast.cta); const c = $('apCta'); c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop');
+      toast(T.toast.cta, true); const c = $('apCta'); c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop');
       if (mq.matches && !loopActive && c.getBoundingClientRect().bottom > window.innerHeight) c.scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
     }
     else if (a === 'w+' || a === 'w-') { d.w = Math.max(T.step, d.w + (a === 'w+' ? T.step : -T.step)); render(false); keep(a); }
@@ -1112,6 +1152,7 @@ function initAppPreview() {
       const el = e.target.closest('[data-act]');
       if (!el || el.disabled) { nudge(); if (!el && !st.dead) { st.dead = true; toast(T.toast.dead); } return; }
       kf = e.detail === 0; act(el.getAttribute('data-act'), kf);
+      if (++tapCount === 3) toast(T.toast.cta, true);
     });
     $('apDots').addEventListener('click', (e) => { const b = e.target.closest('[data-dot]'); if (b && !b.disabled) go(+b.getAttribute('data-dot'), false); });
     $('apEndNext').addEventListener('click', () => { pick(capNext(st.p), false, 'next'); const b = heroApi && heroApi.btns[st.p]; if (b) b.focus({ preventScroll: true }); });
@@ -1289,11 +1330,12 @@ function initStickyCta() {
   const footer = document.querySelector('footer');
   if (!bar || !preview || !('IntersectionObserver' in window)) return;
   bar.hidden = false;
-  let passed = false, bottomVisible = false, footerVisible = false;
+  let passed = false, stageVisible = false, bottomVisible = false, footerVisible = false;
+  const stage = document.getElementById('apStage');
   const consent = document.getElementById('consent-banner');
   const update = () => {
     const consentOpen = consent && !consent.hidden;
-    bar.classList.toggle('show', passed && !bottomVisible && !footerVisible && !consentOpen);
+    bar.classList.toggle('show', (passed || stageVisible) && !bottomVisible && !footerVisible && !consentOpen);
   };
   // "passed" = the preview block is on screen no more AND is above the viewport (not below it).
   // While the preview is not live the block is display:none (zero size), which counts as not passed.
@@ -1302,6 +1344,8 @@ function initStickyCta() {
     passed = !e.isIntersecting && r.height > 0 && r.bottom < 0;
     update();
   }).observe(preview);
+  // While the preview phone is on screen the bar tells people it is only a preview (and only when the preview is live).
+  if (stage) new IntersectionObserver(es => { stageVisible = es[0].isIntersecting && !!document.querySelector('.hero.is-live'); update(); }).observe(stage);
   if (bottom) new IntersectionObserver(es => { bottomVisible = es[0].isIntersecting; update(); }).observe(bottom);
   if (footer) new IntersectionObserver(es => { footerVisible = es[0].isIntersecting; update(); }).observe(footer);
   if (consent) new MutationObserver(update).observe(consent, { attributes: true, attributeFilter: ['hidden'] });
@@ -1377,6 +1421,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initEngagement();
   initConsentBanner();
 
+  initGymVisitor();
   initStoreOrder();
   initStoreLinks();
   initStickyCta();
