@@ -702,7 +702,9 @@ function initAppPreview() {
   const scr = document.createElement('div'); scr.className = 'ap-screen'; scr.setAttribute('role', 'region'); scr.setAttribute('aria-label', (document.getElementById('apStage') || {}).getAttribute ? document.getElementById('apStage').getAttribute('aria-label') || 'Volum' : 'Volum');
   const toastEl = document.createElement('div'); toastEl.className = 'ap-toast'; toastEl.setAttribute('role', 'status');
   const badgeEl = document.createElement('div'); badgeEl.className = 'ap-demo-badge'; badgeEl.textContent = T.demo_badge || '';
-  liveEl.appendChild(scr); liveEl.appendChild(toastEl); if (T.demo_badge) liveEl.appendChild(badgeEl);
+  liveEl.appendChild(scr); liveEl.appendChild(toastEl);
+  // The "not the real app" label straddles the phone's top edge, so it never covers a screen.
+  if (T.demo_badge) hero.querySelector('.hero-stage').appendChild(badgeEl);
   const tried = new Set();
   let tapCount = 0; // after 3 taps the toast offers the real app
   toastEl.addEventListener('click', () => { if (toastEl.classList.contains('cta')) { const c = document.getElementById('apCta'); if (c) c.scrollIntoView({ block: 'center', behavior: 'smooth' }); } });
@@ -754,7 +756,7 @@ function initAppPreview() {
   function centerPhone() {
     const r = front.getBoundingClientRect();
     // centered under the navbar, but never so low that the phone leaves the live zone (top < 170px)
-    const margin = Math.min(84, Math.max(0, (window.innerHeight - NAV_H - r.height) / 2));
+    const margin = Math.min(84, Math.max(12, (window.innerHeight - NAV_H - r.height) / 2));
     scrollToY(r.top + window.scrollY - NAV_H - margin);
   }
   function returnToChips() {
@@ -991,8 +993,8 @@ function initAppPreview() {
     [() => hd(U.analytics, true) + '<div class="ap-seg3"><span class="on">' + U.vol + '</span><span>PR</span><button type="button" data-act="next"' + hot(true) + '>' + U.export + '</button></div>' +
         '<div class="ap-card2"><div class="ap-lbl" style="color:#a1a1aa">' + T.vol_by + '</div>' + [['quads', 210], ['chest', 160], ['upper_back', 185], ['biceps', 95]].map((r) => '<div class="ap-vrow"><span>' + MLABEL[r[0]] + '</span><i style="width:' + r[1] + 'px"></i></div>').join('') + '</div>',
      () => hd(U.analytics, true) + '<div class="ap-seg3"><span>' + U.vol + '</span><span>PR</span><span class="on">' + U.export + '</span></div>' +
-        '<div class="ap-exhero">' + ic('<line x1="6" x2="6" y1="14" y2="22"/><line x1="12" x2="12" y1="6" y2="22"/><line x1="18" x2="18" y1="10" y2="22"/>', 64, '#A7FF41', 3) + '<h3>' + U.exp_title + '</h3><p>' + T.exp_desc + '</p></div>' +
-        '<div class="ap-excard"><span class="tx"><b>' + U.exp_pdf + '</b><span>' + T.exp_card + '</span></span><button type="button" class="ap-exbtn" data-act="share" aria-label="' + U.exp_pdf + '"' + hot(!st.d.share) + '>' + I('file', 24, '#0a0a0a') + '</button></div>' +
+        '<div class="ap-exhero">' + ic('<line x1="6" x2="6" y1="14" y2="22"/><line x1="12" x2="12" y1="6" y2="22"/><line x1="18" x2="18" y1="10" y2="22"/>', 64, '#A7FF41', 3) + '<div class="ap-exname">' + U.exp_title + '</div><p>' + T.exp_desc + '</p></div>' +
+        '<div class="ap-excard"><span class="tx"><b>' + U.exp_pdf + '</b><span>' + T.exp_card + '</span></span><button type="button" class="ap-exbtn" data-act="share" aria-label="' + U.exp_pdf + '"' + hot(!st.d.share && !st.d.done) + '>' + I('file', 24, '#0a0a0a') + '</button></div>' +
         '<div class="ap-priv">' + I('lock', 16, '#808080') + '<span>' + U.local + '</span></div>' + (st.d.share ? shareSheet() : '')],
     /* Build yours */
     [() => {
@@ -1185,12 +1187,15 @@ function initAppPreview() {
   }
   function check() {
     ticking = false;
+    if (isLive && Date.now() < progUntil) return; // our own scroll to the phone is still running
     const top = front.getBoundingClientRect().top;
     setLive(isLive ? top < 170 : top <= 120);
   }
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(check); } }
   function enable() { build(); window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', onScroll, { passive: true }); check(); }
   function disable() { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); setLive(false); }
+  // Phones: a tap on the still phone starts the demo instead of doing nothing.
+  front.addEventListener('click', () => { if (!mq.matches || isLive) return; setLive(true); centerPhone(); });
   if (mq.matches) enable();
   mq.addEventListener('change', (e) => (e.matches ? enable() : disable()));
   // Desktop: the hero phone is live from the start (no scroll trigger). The hero capsules drive it.
@@ -1330,12 +1335,11 @@ function initStickyCta() {
   const footer = document.querySelector('footer');
   if (!bar || !preview || !('IntersectionObserver' in window)) return;
   bar.hidden = false;
-  let passed = false, stageVisible = false, bottomVisible = false, footerVisible = false;
-  const stage = document.getElementById('apStage');
+  let passed = false, bottomVisible = false, footerVisible = false;
   const consent = document.getElementById('consent-banner');
   const update = () => {
     const consentOpen = consent && !consent.hidden;
-    bar.classList.toggle('show', (passed || stageVisible) && !bottomVisible && !footerVisible && !consentOpen);
+    bar.classList.toggle('show', passed && !bottomVisible && !footerVisible && !consentOpen);
   };
   // "passed" = the preview block is on screen no more AND is above the viewport (not below it).
   // While the preview is not live the block is display:none (zero size), which counts as not passed.
@@ -1344,8 +1348,6 @@ function initStickyCta() {
     passed = !e.isIntersecting && r.height > 0 && r.bottom < 0;
     update();
   }).observe(preview);
-  // While the preview phone is on screen the bar tells people it is only a preview (and only when the preview is live).
-  if (stage) new IntersectionObserver(es => { stageVisible = es[0].isIntersecting && !!document.querySelector('.hero.is-live'); update(); }).observe(stage);
   if (bottom) new IntersectionObserver(es => { bottomVisible = es[0].isIntersecting; update(); }).observe(bottom);
   if (footer) new IntersectionObserver(es => { footerVisible = es[0].isIntersecting; update(); }).observe(footer);
   if (consent) new MutationObserver(update).observe(consent, { attributes: true, attributeFilter: ['hidden'] });

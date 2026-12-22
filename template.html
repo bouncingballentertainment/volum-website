@@ -149,11 +149,13 @@
 
   <meta name="theme-color" content="#0A121E">
   <link rel="icon" href="/assets/icon-192.png">
-  <link rel="stylesheet" href="/style.css?v=4.5">
+  <link rel="stylesheet" href="/style.css?v=4.6">
   <link rel="preload" href="/assets/pillars/build.webp?v=4" as="image" type="image/webp" fetchpriority="high">
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
+
+  <a class="skip-link" href="#main">{{skip_link}}</a>
 
   <!-- ═══════════════════════════════ NAVBAR ═══════════════════════════════ -->
   <nav class="navbar" id="navbar">
@@ -203,8 +205,10 @@
     </div>
   </nav>
 
+  <main id="main" tabindex="-1">
+
   <!-- ════════════════════════════════ HERO ════════════════════════════════ -->
-  <section class="hero" data-gym-eyebrow="{{gym_eyebrow}}" data-gym-h1="{{gym_h1}}" data-gym-h2="{{gym_h2}}" data-gym-sub="{{gym_sub}}">
+  <section class="hero hero-desk-live" data-gym-eyebrow="{{gym_eyebrow}}" data-gym-h1="{{gym_h1}}" data-gym-h2="{{gym_h2}}" data-gym-sub="{{gym_sub}}">
     <div class="hero-bg" aria-hidden="true">
       <div class="hero-grid"></div>
       <div class="hero-glow hero-glow-blue"></div>
@@ -215,7 +219,7 @@
 
       <div class="hero-content">
         <p class="hero-eyebrow">{{hero_eyebrow}}</p>
-        <h1 class="hero-headline"><span class="hh-desk">{{{hero_headline}}}</span><span class="hh-phone">{{hh4_1}}<br><span class="hl">{{hh4_2}}</span></span></h1>
+        <h1 class="hero-headline"><span class="hh-desk">{{hh4_1}}<br><span class="hl">{{hh4_2}}</span></span><span class="hh-phone">{{hh4_1}}<br><span class="hl">{{hh4_2}}</span></span></h1>
         <p class="hero-sub">{{hero_sub}}</p>
         <div class="store-ctas" id="download">
             <a class="play-cta" data-slot="hero" href="https://play.google.com/store/apps/details?id=com.volum.app&amp;referrer=utm_source%3Dapp-volum.com%26utm_medium%3Dwebsite%26utm_campaign%3Dhero_v2" target="_blank" rel="noopener">
@@ -296,9 +300,9 @@
       <div class="ap-dots" id="apDots" role="group"></div>
       <p class="ap-cap" id="apCap" aria-live="polite"></p>
       <div class="ap-info">
-        <h3 id="apH3"></h3>
+        <h2 id="apH3"></h2>
         <p class="ap-lead" id="apLead"></p>
-        <div class="ap-know"><h4 id="apKnowH"></h4><ul id="apKnow"></ul></div>
+        <div class="ap-know"><h3 id="apKnowH"></h3><ul id="apKnow"></ul></div>
         <div class="ap-ctab" id="apCta">
           <p id="apCtaText"></p>
           <div class="ap-stores">
@@ -336,8 +340,8 @@
         <button type="button" class="pillar-chip" role="tab" id="pillar-tab-1" aria-controls="pillar-panel-1" aria-selected="false" tabindex="-1">{{p1_chip}}</button>
         <button type="button" class="pillar-chip" role="tab" id="pillar-tab-3" aria-controls="pillar-panel-3" aria-selected="false" tabindex="-1">{{p3_chip}}</button>
       </div>
-      <div class="pillars-track">
-        <article class="pillar-panel" role="tabpanel" id="pillar-panel-4" aria-labelledby="pillar-tab-4" data-pillar="build-your-own">
+      <div class="pillars-track" tabindex="0" role="group" aria-label="{{pillars_chips_label}}">
+        <div class="pillar-panel" role="tabpanel" id="pillar-panel-4" aria-labelledby="pillar-tab-4" data-pillar="build-your-own">
           <div class="pillar-copy">
             <h3>{{p4_h3}}</h3>
             <p>{{p4_p}}</p>
@@ -345,8 +349,8 @@
           <figure class="pillar-shot">
             <img src="/assets/pillars/build.webp?v=4" alt="{{p4_alt}}" width="540" height="900" loading="lazy" decoding="async">
           </figure>
-        </article>
-        <article class="pillar-panel" role="tabpanel" id="pillar-panel-2" aria-labelledby="pillar-tab-2" data-pillar="programs">
+        </div>
+        <div class="pillar-panel" role="tabpanel" id="pillar-panel-2" aria-labelledby="pillar-tab-2" data-pillar="programs">
           <div class="pillar-copy">
             <h3>{{p2_h3}}</h3>
             <p>{{p2_p}}</p>
@@ -354,8 +358,8 @@
           <figure class="pillar-shot">
             <img src="/assets/pillars/programs.webp?v=4" alt="{{p2_alt}}" width="540" height="900" loading="lazy" decoding="async">
           </figure>
-        </article>
-        <article class="pillar-panel" role="tabpanel" id="pillar-panel-5" aria-labelledby="pillar-tab-5" data-pillar="watch">
+        </div>
+        <div class="pillar-panel" role="tabpanel" id="pillar-panel-5" aria-labelledby="pillar-tab-5" data-pillar="watch">
           <div class="pillar-copy">
             <h3>{{p5_h3}}</h3>
             <p>{{p5_p}}</p>
@@ -363,8 +367,8 @@
           <figure class="pillar-shot">
             <img src="/assets/pillars/watch.webp?v=4" alt="{{p5_alt}}" width="540" height="900" loading="lazy" decoding="async">
           </figure>
-        </article>
-        <article class="pillar-panel" role="tabpanel" id="pillar-panel-6" aria-labelledby="pillar-tab-6" data-pillar="clean-design">
+        </div>
+        <div class="pillar-panel" role="tabpanel" id="pillar-panel-6" aria-labelledby="pillar-tab-6" data-pillar="clean-design">
           <div class="pillar-copy">
             <h3>{{p6_h3}}</h3>
             <p>{{p6_p}}</p>
@@ -372,8 +376,8 @@
           <figure class="pillar-shot">
             <img src="/assets/pillars/clean.webp?v=4" alt="{{p6_alt}}" width="540" height="900" loading="lazy" decoding="async">
           </figure>
-        </article>
-        <article class="pillar-panel" role="tabpanel" id="pillar-panel-1" aria-labelledby="pillar-tab-1" data-pillar="ai-coach">
+        </div>
+        <div class="pillar-panel" role="tabpanel" id="pillar-panel-1" aria-labelledby="pillar-tab-1" data-pillar="ai-coach">
           <div class="pillar-copy">
             <h3>{{p1_h3}}</h3>
             <p>{{p1_p}}</p>
@@ -381,8 +385,8 @@
           <figure class="pillar-shot">
             <img src="/assets/pillars/ai-coach.webp?v=4" alt="{{p1_alt}}" width="540" height="900" loading="lazy" decoding="async">
           </figure>
-        </article>
-        <article class="pillar-panel" role="tabpanel" id="pillar-panel-3" aria-labelledby="pillar-tab-3" data-pillar="privacy">
+        </div>
+        <div class="pillar-panel" role="tabpanel" id="pillar-panel-3" aria-labelledby="pillar-tab-3" data-pillar="privacy">
           <div class="pillar-copy">
             <h3>{{p3_h3}}</h3>
             <p>{{p3_p}}</p>
@@ -390,7 +394,7 @@
           <figure class="pillar-shot">
             <img src="/assets/pillars/privacy.webp?v=4" alt="{{p3_alt}}" width="540" height="900" loading="lazy" decoding="async">
           </figure>
-        </article>
+        </div>
       </div>
       <div class="store-ctas pillars-cta">
         <a class="play-cta" data-slot="pillars" href="https://play.google.com/store/apps/details?id=com.volum.app&amp;referrer=utm_source%3Dapp-volum.com%26utm_medium%3Dwebsite%26utm_campaign%3Dpillars" target="_blank" rel="noopener">
@@ -490,7 +494,7 @@
               <a class="play-cta" data-slot="mid" href="https://play.google.com/store/apps/details?id=com.volum.app&amp;referrer=utm_source%3Dapp-volum.com%26utm_medium%3Dwebsite%26utm_campaign%3Dmid" target="_blank" rel="noopener">
             <img src="{{play_badge_src}}" alt="{{play_badge_alt}}" width="646" height="250" loading="lazy">
             </a>
-            <a class="play-cta appstore-cta" data-slot="mid" href="https://apps.apple.com/app/id6759938940" target="_blank" rel="noopener">
+            <a class="play-cta appstore-cta" data-slot="mid" href="https://apps.apple.com/app/id6759938940?ct=mid" target="_blank" rel="noopener">
               <img src="{{appstore_badge_src}}" alt="{{appstore_badge_alt}}" width="120" height="40" loading="lazy">
             </a>
           </div>
@@ -644,6 +648,8 @@
     </div>
   </section>
 
+  </main>
+
   <!-- ════════════════════════════════ FOOTER ══════════════════════════════ -->
   <footer class="footer">
     <div class="container footer-inner">
@@ -675,7 +681,7 @@
           <svg class="badge-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20.5v-17c0-.83.92-1.3 1.6-.86l14 8.5a1 1 0 010 1.72l-14 8.5C3.92 21.8 3 21.33 3 20.5z"/></svg>
           <span>{{footer_play}}</span>
         </a>
-        <a class="badge badge-play active" id="appstore-badge" data-slot="footer" href="https://apps.apple.com/app/id6759938940" target="_blank" rel="noopener" aria-label="{{appstore_badge_alt}}">
+        <a class="badge badge-play active" id="appstore-badge" data-slot="footer" href="https://apps.apple.com/app/id6759938940?ct=footer" target="_blank" rel="noopener" aria-label="{{appstore_badge_alt}}">
           <svg class="badge-icon" width="14" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
           <span>{{footer_ios}}</span>
         </a>
@@ -698,13 +704,13 @@
   </div>
 
   <!-- ═══════════════════════════ STICKY DOWNLOAD BAR (mobile) ═══════════════════════════ -->
-  <div class="sticky-cta" id="sticky-cta" hidden>
+  <div class="sticky-cta" id="sticky-cta" role="region" aria-label="{{sticky_text}}" hidden>
     <span class="sticky-cta-text">{{sticky_text}}</span>
     <a class="sticky-cta-btn" data-slot="sticky" href="https://play.google.com/store/apps/details?id=com.volum.app&amp;referrer=utm_source%3Dapp-volum.com%26utm_medium%3Dwebsite%26utm_campaign%3Dsticky" target="_blank" rel="noopener">Google Play</a>
     <a class="sticky-cta-btn" data-slot="sticky" href="https://apps.apple.com/app/id6759938940?ct=sticky" target="_blank" rel="noopener">App Store</a>
   </div>
 
   <script type="application/json" id="apStrings">{{{ap_strings_json}}}</script>
-  <script src="/script.js?v=5.4"></script>
+  <script src="/script.js?v=5.5"></script>
 </body>
 </html>

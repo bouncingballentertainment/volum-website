@@ -149,11 +149,13 @@
 
   <meta name="theme-color" content="#0A121E">
   <link rel="icon" href="/assets/icon-192.png">
-  <link rel="stylesheet" href="/style.css?v=4.5">
+  <link rel="stylesheet" href="/style.css?v=4.6">
   <link rel="preload" href="/assets/pillars/build.webp?v=4" as="image" type="image/webp" fetchpriority="high">
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ═══════════════════════════════ NAVBAR ═══════════════════════════════ -->
   <nav class="navbar" id="navbar">
@@ -203,8 +205,10 @@
     </div>
   </nav>
 
+  <main id="main" tabindex="-1">
+
   <!-- ════════════════════════════════ HERO ════════════════════════════════ -->
-  <section class="hero" data-gym-eyebrow="New to the gym? Not sure what to do?" data-gym-h1="Lost at the gym?" data-gym-h2="Start here." data-gym-sub="Get a plan, see how each move is done, and get weight suggestions as you train.">
+  <section class="hero hero-desk-live" data-gym-eyebrow="New to the gym? Not sure what to do?" data-gym-h1="Lost at the gym?" data-gym-h2="Start here." data-gym-sub="Get a plan, see how each move is done, and get weight suggestions as you train.">
     <div class="hero-bg" aria-hidden="true">
       <div class="hero-grid"></div>
       <div class="hero-glow hero-glow-blue"></div>
@@ -215,7 +219,7 @@
 
       <div class="hero-content">
         <p class="hero-eyebrow">Gym tracker with an AI Coach</p>
-        <h1 class="hero-headline"><span class="hh-desk">Log today.<br><span class="hl">See what's next.</span></span><span class="hh-phone">Build your own<br><span class="hl">workout fast.</span></span></h1>
+        <h1 class="hero-headline"><span class="hh-desk">Build your own<br><span class="hl">workout fast.</span></span><span class="hh-phone">Build your own<br><span class="hl">workout fast.</span></span></h1>
         <p class="hero-sub">The AI Coach suggests your next weight and reps.</p>
         <div class="store-ctas" id="download">
             <a class="play-cta" data-slot="hero" href="https://play.google.com/store/apps/details?id=com.volum.app&amp;referrer=utm_source%3Dapp-volum.com%26utm_medium%3Dwebsite%26utm_campaign%3Dhero_v2" target="_blank" rel="noopener">
@@ -296,9 +300,9 @@
       <div class="ap-dots" id="apDots" role="group"></div>
       <p class="ap-cap" id="apCap" aria-live="polite"></p>
       <div class="ap-info">
-        <h3 id="apH3"></h3>
+        <h2 id="apH3"></h2>
         <p class="ap-lead" id="apLead"></p>
-        <div class="ap-know"><h4 id="apKnowH"></h4><ul id="apKnow"></ul></div>
+        <div class="ap-know"><h3 id="apKnowH"></h3><ul id="apKnow"></ul></div>
         <div class="ap-ctab" id="apCta">
           <p id="apCtaText"></p>
           <div class="ap-stores">
@@ -336,8 +340,8 @@
         <button type="button" class="pillar-chip" role="tab" id="pillar-tab-1" aria-controls="pillar-panel-1" aria-selected="false" tabindex="-1">AI Coach</button>
         <button type="button" class="pillar-chip" role="tab" id="pillar-tab-3" aria-controls="pillar-panel-3" aria-selected="false" tabindex="-1">Privacy</button>
       </div>
-      <div class="pillars-track">
-        <article class="pillar-panel" role="tabpanel" id="pillar-panel-4" aria-labelledby="pillar-tab-4" data-pillar="build-your-own">
+      <div class="pillars-track" tabindex="0" role="group" aria-label="Pick a feature">
+        <div class="pillar-panel" role="tabpanel" id="pillar-panel-4" aria-labelledby="pillar-tab-4" data-pillar="build-your-own">
           <div class="pillar-copy">
             <h3>Build your own workout fast.</h3>
             <p>Pick the muscles, then the exercises you like. Add your own exercises too.</p>
@@ -345,8 +349,8 @@
           <figure class="pillar-shot">
             <img src="/assets/pillars/build.webp?v=4" alt="Volum muscle picker with chest, biceps and quads selected" width="540" height="900" loading="lazy" decoding="async">
           </figure>
-        </article>
-        <article class="pillar-panel" role="tabpanel" id="pillar-panel-2" aria-labelledby="pillar-tab-2" data-pillar="programs">
+        </div>
+        <div class="pillar-panel" role="tabpanel" id="pillar-panel-2" aria-labelledby="pillar-tab-2" data-pillar="programs">
           <div class="pillar-copy">
             <h3>Start with a plan, not guesswork.</h3>
             <p>Ready-made programs for beginner and intermediate lifters. Beginner programs are free. Intermediate and Advanced are Premium, included in the 14-day trial.</p>
@@ -354,8 +358,8 @@
           <figure class="pillar-shot">
             <img src="/assets/pillars/programs.webp?v=4" alt="Volum program picker with Beginner, Intermediate and Advanced levels" width="540" height="900" loading="lazy" decoding="async">
           </figure>
-        </article>
-        <article class="pillar-panel" role="tabpanel" id="pillar-panel-5" aria-labelledby="pillar-tab-5" data-pillar="watch">
+        </div>
+        <div class="pillar-panel" role="tabpanel" id="pillar-panel-5" aria-labelledby="pillar-tab-5" data-pillar="watch">
           <div class="pillar-copy">
             <h3>See how it's done, one tap.</h3>
             <p>Tap Watch to see how an exercise is done. Videos play from YouTube.</p>
@@ -363,8 +367,8 @@
           <figure class="pillar-shot">
             <img src="/assets/pillars/watch.webp?v=4" alt="Volum program with a red Watch button next to each exercise" width="540" height="900" loading="lazy" decoding="async">
           </figure>
-        </article>
-        <article class="pillar-panel" role="tabpanel" id="pillar-panel-6" aria-labelledby="pillar-tab-6" data-pillar="clean-design">
+        </div>
+        <div class="pillar-panel" role="tabpanel" id="pillar-panel-6" aria-labelledby="pillar-tab-6" data-pillar="clean-design">
           <div class="pillar-copy">
             <h3>Built for the workout.</h3>
             <p>A clean, workout-first design. Log a set in a few taps and get back to lifting.</p>
@@ -372,8 +376,8 @@
           <figure class="pillar-shot">
             <img src="/assets/pillars/clean.webp?v=4" alt="Volum set logging screen with large weight and reps controls" width="540" height="900" loading="lazy" decoding="async">
           </figure>
-        </article>
-        <article class="pillar-panel" role="tabpanel" id="pillar-panel-1" aria-labelledby="pillar-tab-1" data-pillar="ai-coach">
+        </div>
+        <div class="pillar-panel" role="tabpanel" id="pillar-panel-1" aria-labelledby="pillar-tab-1" data-pillar="ai-coach">
           <div class="pillar-copy">
             <h3>Log today. See what's next.</h3>
             <p>Progressive overload made simple: log your sets and the AI Coach on your phone suggests your next weight and reps.</p>
@@ -381,8 +385,8 @@
           <figure class="pillar-shot">
             <img src="/assets/pillars/ai-coach.webp?v=4" alt="Volum AI Coach screen with the suggested weight, reps and sets for the next session" width="540" height="900" loading="lazy" decoding="async">
           </figure>
-        </article>
-        <article class="pillar-panel" role="tabpanel" id="pillar-panel-3" aria-labelledby="pillar-tab-3" data-pillar="privacy">
+        </div>
+        <div class="pillar-panel" role="tabpanel" id="pillar-panel-3" aria-labelledby="pillar-tab-3" data-pillar="privacy">
           <div class="pillar-copy">
             <h3>Your workouts stay on your phone.</h3>
             <p>No account needed. Your workout data stays on your phone.</p>
@@ -390,7 +394,7 @@
           <figure class="pillar-shot">
             <img src="/assets/pillars/privacy.webp?v=4" alt="Volum analytics export screen noting data is processed on the device" width="540" height="900" loading="lazy" decoding="async">
           </figure>
-        </article>
+        </div>
       </div>
       <div class="store-ctas pillars-cta">
         <a class="play-cta" data-slot="pillars" href="https://play.google.com/store/apps/details?id=com.volum.app&amp;referrer=utm_source%3Dapp-volum.com%26utm_medium%3Dwebsite%26utm_campaign%3Dpillars" target="_blank" rel="noopener">
@@ -490,7 +494,7 @@
               <a class="play-cta" data-slot="mid" href="https://play.google.com/store/apps/details?id=com.volum.app&amp;referrer=utm_source%3Dapp-volum.com%26utm_medium%3Dwebsite%26utm_campaign%3Dmid" target="_blank" rel="noopener">
             <img src="/assets/badges/play-en.png" alt="Get it on Google Play" width="646" height="250" loading="lazy">
             </a>
-            <a class="play-cta appstore-cta" data-slot="mid" href="https://apps.apple.com/app/id6759938940" target="_blank" rel="noopener">
+            <a class="play-cta appstore-cta" data-slot="mid" href="https://apps.apple.com/app/id6759938940?ct=mid" target="_blank" rel="noopener">
               <img src="/assets/badges/appstore-en.png" alt="Download on the App Store" width="120" height="40" loading="lazy">
             </a>
           </div>
@@ -644,6 +648,8 @@
     </div>
   </section>
 
+  </main>
+
   <!-- ════════════════════════════════ FOOTER ══════════════════════════════ -->
   <footer class="footer">
     <div class="container footer-inner">
@@ -675,7 +681,7 @@
           <svg class="badge-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20.5v-17c0-.83.92-1.3 1.6-.86l14 8.5a1 1 0 010 1.72l-14 8.5C3.92 21.8 3 21.33 3 20.5z"/></svg>
           <span>Get it on Google Play</span>
         </a>
-        <a class="badge badge-play active" id="appstore-badge" data-slot="footer" href="https://apps.apple.com/app/id6759938940" target="_blank" rel="noopener" aria-label="Download on the App Store">
+        <a class="badge badge-play active" id="appstore-badge" data-slot="footer" href="https://apps.apple.com/app/id6759938940?ct=footer" target="_blank" rel="noopener" aria-label="Download on the App Store">
           <svg class="badge-icon" width="14" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
           <span>Download on the App Store</span>
         </a>
@@ -698,13 +704,13 @@
   </div>
 
   <!-- ═══════════════════════════ STICKY DOWNLOAD BAR (mobile) ═══════════════════════════ -->
-  <div class="sticky-cta" id="sticky-cta" hidden>
+  <div class="sticky-cta" id="sticky-cta" role="region" aria-label="Preview only. Get the real app" hidden>
     <span class="sticky-cta-text">Preview only. Get the real app</span>
     <a class="sticky-cta-btn" data-slot="sticky" href="https://play.google.com/store/apps/details?id=com.volum.app&amp;referrer=utm_source%3Dapp-volum.com%26utm_medium%3Dwebsite%26utm_campaign%3Dsticky" target="_blank" rel="noopener">Google Play</a>
     <a class="sticky-cta-btn" data-slot="sticky" href="https://apps.apple.com/app/id6759938940?ct=sticky" target="_blank" rel="noopener">App Store</a>
   </div>
 
   <script type="application/json" id="apStrings">{"scroll_hint":"Scroll for more demos","demo_badge":"Preview · not the real app","chips_h":"Try all 6 demos ({n}/6)","loop_done":"That was a preview. Try the next one, or get the real app.","know":[["It learns from the sets you log, and runs on your phone.","It suggests your next weight, reps and sets.","Try Premium free for 14 days, no card."],["Beginner programs are free.","Intermediate and Advanced are Premium, included in the 14-day trial.","Every exercise has a Watch button, so you see how it's done."],["No account, no sign-up screen.","Your workout data stays on your phone.","Export a PDF of your training whenever you want."],["Pick the muscles first, then the exercises.","Add your own exercises when the list doesn't have yours.","Your split, your way."],["Tap Watch next to any exercise.","Videos play from YouTube.","New to the gym? Tap, watch, lift."],["Big weight and reps controls, easy to hit between sets.","Log a set in a few taps, then back to lifting.","Just the workout. No extras."]],"cap":[["Tap AI Coach","Tap Start Workout","Your next target, ready to lift"],["Pick your level","Pick a program","Ready to start"],["Tap Export","Your data stays on your phone"],["Pick your muscles, then tap Next","Tick the exercises you like","Saved. Ready to train"],["Tap Watch","See how it's done"],["Set your weight and reps, then Add Set","Add another set, or Add & Finish","Finish your workout"]],"cta":["Your next target, ready after every session.","A plan for every level.","Your data, your phone.","Your split, your way.","Learn every exercise, one tap.","Just the workout."],"toast":{"prem":"Premium, included in your 14-day trial.","cta":"Preview only. Tap here to get the real app.","play":"In the app, the video plays here.","dead":"Preview only: tap the glowing spot."},"vol_total":"total volume","next":"Next:","replay":"Replay this flow","tap":"Tap","click":"Click","end_t":"That was a preview. The real app is on your phone.","sample":"Sample data","know_h":"Good to know","my_workout":"My workout","vol_by":"Volume by muscle","exp_desc":"Export a PDF report with overview, chart, PRs, and stats — generated on your device.","exp_card":"Overview, volume chart, PRs, and stats. The full set-by-set table is omitted for speed.","video_n":"Video 1 of 3","video_src":"Videos play from YouTube.","watch_more":"Watch more exercises","weight_l":"Weight","reps_l":"Reps","set_l":"Set","wk_l":"Workouts","sets_l":"Sets","pr_l":"PR","prog":{"n1":"Full Body Foundation","n2":"Upper/Lower Starter","n3":"Push/Pull/Legs Intro","m1":"3 days/week · 45 min","m2":"4 days/week · 45 min","m3":"3 days/week · 45 min","goal":"Muscle","d1":"Perfect for beginners. Train your entire body 3x per week with compound movements to build a solid strength base.","d2":"Split your training into upper and lower body days. Train 4x per week for balanced development.","d3":"Learn the popular PPL split. Train pushing muscles, pulling muscles, and legs separately.","day1":"Day 1","day2":"Day 2","fba":"Full Body A","fbb":"Full Body B","ex6":"6 exercises","cnt":"4 programs · Free"},"unit":"lbs","step":5,"loc":"en-US","le":{"pr":105,"s2":105,"s3":105,"t":110,"r":8},"lp":{"w":300,"r":10},"ui":{"level_h":"Select Your Level","level_sub":"Tap a level to continue","beg":"Beginner","int":"Intermediate","adv":"Advanced","beg_exp":"0–1 years of training","int_exp":"1–3 years of training","adv_exp":"3+ years of training","beg_d":"Build your foundation with proven fundamentals.","int_d":"Break plateaus and unlock new strength.","adv_d":"Push your limits with high-intensity programming.","free":"FREE","premium":"PREMIUM","trial_inc":"Included in your free trial","prog_hdr_levels":"READY-MADE PROGRAMS","prog_hdr_list":"PROGRAMS","prog_hdr_detail":"PROGRAM","workouts_in":"WORKOUTS IN THIS PROGRAM","start_prog":"START THIS PROGRAM","count_free":"{count} programs · Free","goal_filter":"Goal","dur_filter":"Duration","days_week":"days/week","stat_min":"min each","stat_goal":"goal","pick_muscles":"PICK MUSCLES","front":"Front","hint_body":"Tap the body or a name","pick_one_m":"Select at least one muscle","clear":"Clear","sel_n":"{count} selected","next_n":"Next · {count} muscles","next_1":"Next · 1 muscle","pick_ex":"PICK EXERCISES","wname":"Workout name","all_m":"All muscles","all_e":"All equipment","tick":"Tick the exercises you want","save_w":"SAVE WORKOUT","pick_one_e":"Select at least one exercise","picked_n":"{count} picked","add_own":"Add your own exercise","saved_t":"{name} saved","saved_s":"Exercises: {count} · ready for your next session","start_w":"START WORKOUT","another":"Create another day","home":"GO TO HOME","ai":"AI Coach","history":"History","graphs":"Graphs","completed":"Completed","planned":"Planned","session":"Session {number}","recovery":"Recovery","back_side":"Back","vol":"Volume","picked_1":"1 picked","hint1":"Add ~1 rep per set if possible.","hint2":"Keep progressing reps while staying in control.","fresh":"Fresh","watch":"Watch","start_btn":"Start Workout","analytics":"Analytics","export":"Export","exp_title":"EXPORT WORKOUT DATA","exp_pdf":"EXPORT AS PDF","share_t":"Share report","share_email":"Email","share_msgs":"Messages","share_files":"Save to Files","share_copy":"Copy","local":"Your data is processed locally on your device for privacy.","time":"TIME","rest":"REST","target":"TARGET","add_set":"Add Set {number}","add_fin":"Add & Finish","done_sets":"Completed Sets","fin_t":"Finish Workout?","finish":"Finish","cancel":"Cancel"},"mu":{"shoulders":"Shoulders","chest":"Chest","biceps":"Biceps","forearms":"Forearms","abs":"Abs","quads":"Quads","calves":"Calves","traps":"Traps","upper_back":"Upper back","lats":"Lats","triceps":"Triceps","lower_back":"Lower back","glutes":"Glutes","hamstrings":"Hamstrings"},"eq":{"Barbell":"Barbell","Dumbbell":"Dumbbell","Cable":"Cable","Machine":"Machine","Bodyweight":"Bodyweight"},"ex":{"Leg Extension":"Leg Extension","Leg Press":"Leg Press","Bench Press":"Bench Press","Incline Dumbbell Press":"Incline Dumbbell Press","Overhead Press":"Overhead Press","Lateral Raise":"Lateral Raise","Barbell Curl":"Barbell Curl","Hammer Curl":"Hammer Curl","Wrist Curl":"Wrist Curl","Reverse Curl":"Reverse Curl","Cable Crunch":"Cable Crunch","Hanging Leg Raise":"Hanging Leg Raise","Barbell Squat":"Barbell Squat","Standing Calf Raise":"Standing Calf Raise","Seated Calf Raise":"Seated Calf Raise","Barbell Shrug":"Barbell Shrug","Dumbbell Shrug":"Dumbbell Shrug","Barbell Row":"Barbell Row","Seated Cable Row":"Seated Cable Row","Lat Pulldown":"Lat Pulldown","Pull-ups":"Pull-ups","Triceps Pushdown":"Triceps Pushdown","Skull Crusher":"Skull Crusher","Back Extension":"Back Extension","Good Morning":"Good Morning","Hip Thrust":"Hip Thrust","Romanian Deadlift":"Romanian Deadlift","Lying Leg Curl":"Lying Leg Curl","Stiff-Leg Deadlift":"Stiff-Leg Deadlift"}}</script>
-  <script src="/script.js?v=5.4"></script>
+  <script src="/script.js?v=5.5"></script>
 </body>
 </html>
