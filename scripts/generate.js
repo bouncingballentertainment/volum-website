@@ -20,6 +20,14 @@ const LOCALES = [
   { code: 'pt', htmlLang: 'pt-BR', ogLocale: 'pt_BR', urlPath: '/pt/', outFile: path.join(ROOT, 'pt', 'index.html') },
 ];
 
+// Creators page: same three languages, its own template and copy (i18n/cr.*.json).
+const CREATORS_TEMPLATE_PATH = path.join(ROOT, 'creators.template.html');
+const CREATORS_LOCALES = LOCALES.map((l) => ({
+  ...l,
+  urlPath: `${l.urlPath}creators/`,
+  outFile: path.join(path.dirname(l.outFile), 'creators', 'index.html'),
+}));
+
 function escapeHtml(str) {
   // Escapes for both text-node and attribute-value contexts (some {{key}}
   // placeholders land inside content="..."/placeholder="..." attributes),
@@ -94,10 +102,25 @@ function writeSitemap() {
     alternates,
     '  </url>',
   ].join('\n')).join('\n');
+  const creatorDate = new Date(Math.max(...[CREATORS_TEMPLATE_PATH, ...LOCALES.map((l) => path.join(ROOT, 'i18n', `cr.${l.code}.json`))]
+    .map((f) => fs.statSync(f).mtimeMs))).toISOString().slice(0, 10);
+  const creatorAlternates = [
+    ...CREATORS_LOCALES.map((l) => `    <xhtml:link rel="alternate" hreflang="${l.htmlLang}" href="${base}${l.urlPath}"/>`),
+    `    <xhtml:link rel="alternate" hreflang="x-default" href="${base}/creators/"/>`,
+  ].join('\n');
+  const creatorUrls = CREATORS_LOCALES.map((l) => [
+    '  <url>',
+    `    <loc>${base}${l.urlPath}</loc>`,
+    `    <lastmod>${creatorDate}</lastmod>`,
+    '    <changefreq>monthly</changefreq>',
+    '    <priority>0.6</priority>',
+    creatorAlternates,
+    '  </url>',
+  ].join('\n')).join('\n');
   const xml =
     '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
-    urls + '\n</urlset>\n';
+    urls + '\n' + creatorUrls + '\n</urlset>\n';
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), xml, 'utf8');
   console.log('Wrote sitemap.xml (lastmod ' + lastmod + ')');
 }
@@ -116,6 +139,13 @@ function main() {
     const html = renderTemplate(template, data, locale);
     fs.mkdirSync(path.dirname(locale.outFile), { recursive: true });
     fs.writeFileSync(locale.outFile, html, 'utf8');
+    console.log(`Wrote ${path.relative(ROOT, locale.outFile)}`);
+  }
+  const creatorsTemplate = fs.readFileSync(CREATORS_TEMPLATE_PATH, 'utf8');
+  for (const locale of CREATORS_LOCALES) {
+    const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'i18n', `cr.${locale.code}.json`), 'utf8'));
+    fs.mkdirSync(path.dirname(locale.outFile), { recursive: true });
+    fs.writeFileSync(locale.outFile, renderTemplate(creatorsTemplate, data, locale), 'utf8');
     console.log(`Wrote ${path.relative(ROOT, locale.outFile)}`);
   }
   writeSitemap();

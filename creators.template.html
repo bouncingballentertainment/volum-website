@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="{{__html_lang}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>{{meta_title}}</title>
+  <meta name="description" content="{{meta_description}}">
+  <script>
+  /* First visit to the English page: send Portuguese/Spanish browsers to theirs. A manual choice (volum_lang) wins. */
+  (function () {
+    try {
+      if (location.pathname !== '/creators/') return;
+      var saved = localStorage.getItem('volum_lang');
+      var l = saved || String((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase().slice(0, 2);
+      if (l === 'es' || l === 'pt') location.replace('/' + l + '/creators/' + location.search + location.hash);
+    } catch (e) {}
+  })();
+  </script>
+  <meta property="og:title"       content="{{meta_title}}">
+  <meta property="og:description" content="{{meta_description}}">
+  <meta property="og:image"       content="https://app-volum.com/assets/og-image-v2.jpg">
+  <meta property="og:type"        content="website">
+  <meta property="og:url"         content="{{__canonical_url}}">
+  <meta property="og:locale"      content="{{__og_locale}}">
+  <meta name="twitter:card"       content="summary_large_image">
+  <link rel="canonical"           href="{{__canonical_url}}">
+  <link rel="alternate" hreflang="en" href="https://app-volum.com/creators/">
+  <link rel="alternate" hreflang="es" href="https://app-volum.com/es/creators/">
+  <link rel="alternate" hreflang="pt-BR" href="https://app-volum.com/pt/creators/">
+  <link rel="alternate" hreflang="x-default" href="https://app-volum.com/creators/">
+  <!-- Plausible only (cookieless). No Meta Pixel on this page, so no consent banner. -->
+  <script defer data-domain="app-volum.com" src="https://plausible.io/js/script.js"></script>
+  <script>window.plausible=window.plausible||function(){(window.plausible.q=window.plausible.q||[]).push(arguments)}</script>
+  <meta name="theme-color" content="#0A121E">
+  <link rel="icon" href="/assets/icon-192.png">
+  <link rel="stylesheet" href="/style.css?v=4.5">
+  <link rel="stylesheet" href="/creators.css?v=1">
+</head>
+<body class="cr">
+  <header class="cr-top">
+    <div class="container cr-top-inner">
+      <a href="{{home_url}}" class="nav-logo" aria-label="Volum">
+        <img src="/assets/icon-96.png" alt="" class="nav-logo-mark" width="30" height="30">
+        <span class="nav-logo-text">Volum</span>
+      </a>
+      <nav class="cr-langs" aria-label="{{lang_label}}">
+        <a href="/creators/" hreflang="en" lang="en" data-lang="en">EN</a>
+        <a href="/es/creators/" hreflang="es" lang="es" data-lang="es">ES</a>
+        <a href="/pt/creators/" hreflang="pt-BR" lang="pt-BR" data-lang="pt">PT</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="cr-hero">
+      <div class="container cr-hero-inner">
+        <div>
+          <p class="eyebrow">{{hero_eyebrow}}</p>
+          <h1>{{hero_line1}}<br><span>{{hero_line2}}</span></h1>
+          <p class="cr-lead">{{hero_sub}}</p>
+          <a class="btn btn-accent cr-apply" href="{{form_url}}" target="_blank" rel="noopener">{{cta}}</a>
+          <p class="cr-note">{{cta_note}}</p>
+        </div>
+        <figure class="cr-phone">
+          <div class="cr-screen" aria-hidden="true">
+            <p class="cr-ex">{{mock_exercise}}</p>
+            <div class="cr-video"><i></i></div>
+            <div class="cr-credit">
+              <b>{{mock_initials}}</b>
+              <div><strong>{{mock_channel}}</strong><small>YouTube · Instagram</small></div>
+              <em>›</em>
+            </div>
+          </div>
+          <figcaption>{{mock_caption}}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="cr-section">
+      <div class="container">
+        <h2>{{trade_title}}</h2>
+        <div class="cr-trade">
+          <div class="cr-card">
+            <h3>{{give_title}}</h3>
+            <ul><li>{{give_1}}</li><li>{{give_2}}</li></ul>
+          </div>
+          <div class="cr-card cr-card-hot">
+            <h3>{{get_title}}</h3>
+            <ul><li>{{get_1}}</li><li>{{get_2}}</li><li>{{get_3}}</li><li>{{get_4}}</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cr-section">
+      <div class="container">
+        <h2>{{steps_title}}</h2>
+        <ol class="cr-steps">
+          <li><strong>{{step1_t}}</strong><span>{{step1_d}}</span></li>
+          <li><strong>{{step2_t}}</strong><span>{{step2_d}}</span></li>
+          <li><strong>{{step3_t}}</strong><span>{{step3_d}}</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="cr-section">
+      <div class="container cr-founding">
+        <h2>{{founding_title}}</h2>
+        <p>{{founding_text}}</p>
+        <ul><li>{{founding_1}}</li><li>{{founding_2}}</li><li>{{founding_3}}</li></ul>
+      </div>
+    </section>
+
+    <section class="cr-section">
+      <div class="container cr-narrow">
+        <h2>{{rules_title}}</h2>
+        <ul class="cr-rules"><li>{{rule_1}}</li><li>{{rule_2}}</li><li>{{rule_3}}</li><li>{{rule_4}}</li></ul>
+      </div>
+    </section>
+
+    <section class="cr-section">
+      <div class="container cr-narrow">
+        <h2>{{faq_title}}</h2>
+        <details><summary>{{q1}}</summary><p>{{a1}}</p></details>
+        <details><summary>{{q2}}</summary><p>{{a2}}</p></details>
+        <details><summary>{{q3}}</summary><p>{{a3}}</p></details>
+        <details><summary>{{q4}}</summary><p>{{a4}}</p></details>
+        <details><summary>{{q5}}</summary><p>{{a5}}</p></details>
+      </div>
+    </section>
+
+    <section class="cr-section cr-final">
+      <div class="container">
+        <h2>{{final_title}}</h2>
+        <a class="btn btn-accent cr-apply" href="{{form_url}}" target="_blank" rel="noopener">{{cta}}</a>
+        <p class="cr-note">{{privacy_note}} <a href="https://bouncingballentertainment.github.io/volum-legal/privacy-policy.html" target="_blank" rel="noopener">{{privacy_link}}</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cr-foot">
+    <div class="container">
+      <p><a href="{{home_url}}">{{foot_home}}</a> · <a href="https://www.instagram.com/app.volum/" target="_blank" rel="noopener">Instagram</a></p>
+      <p>{{foot_disclaimer}}</p>
+    </div>
+  </footer>
+
+  <script>
+  document.querySelectorAll('[data-lang]').forEach(function (a) {
+    if (a.dataset.lang === document.documentElement.lang.slice(0, 2)) a.setAttribute('aria-current', 'page');
+    a.addEventListener('click', function () { try { localStorage.setItem('volum_lang', a.dataset.lang); } catch (e) {} });
+  });
+  document.querySelectorAll('.cr-apply').forEach(function (a) {
+    a.addEventListener('click', function () { window.plausible('Creator Apply', { props: { lang: document.documentElement.lang } }); });
+  });
+  </script>
+</body>
+</html>
