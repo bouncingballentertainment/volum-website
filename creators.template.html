@@ -34,7 +34,7 @@
   <meta name="theme-color" content="#0A121E">
   <link rel="icon" href="/assets/icon-192.png">
   <link rel="stylesheet" href="/style.css?v=4.5">
-  <link rel="stylesheet" href="/creators.css?v=1">
+  <link rel="stylesheet" href="/creators.css?v=5">
 </head>
 <body class="cr">
   <header class="cr-top">
@@ -54,7 +54,7 @@
   <main>
     <section class="cr-hero">
       <div class="container cr-hero-inner">
-        <div>
+        <div class="cr-hero-copy">
           <p class="eyebrow">{{hero_eyebrow}}</p>
           <h1>{{hero_line1}}<br><span>{{hero_line2}}</span></h1>
           <p class="cr-lead">{{hero_sub}}</p>
@@ -62,33 +62,38 @@
           <p class="cr-note">{{cta_note}}</p>
         </div>
         <figure class="cr-phone">
-          <div class="cr-screen" aria-hidden="true">
-            <p class="cr-ex">{{mock_exercise}}</p>
-            <div class="cr-video"><i></i></div>
-            <div class="cr-credit">
-              <b>{{mock_initials}}</b>
-              <div><strong>{{mock_channel}}</strong><small>YouTube · Instagram</small></div>
-              <em>›</em>
-            </div>
+          <div class="cr-frame">
+            <img src="{{shot_src}}" alt="{{shot_alt}}" width="600" height="1100" fetchpriority="high">
           </div>
+          <div class="cr-chip" aria-hidden="true"><strong>{{chip_a}}</strong><span>{{chip_b}}</span></div>
           <figcaption>{{mock_caption}}</figcaption>
         </figure>
       </div>
     </section>
 
     <section class="cr-section">
-      <div class="container">
+      <div class="container cr-together">
         <h2>{{trade_title}}</h2>
-        <div class="cr-trade">
-          <div class="cr-card">
-            <h3>{{give_title}}</h3>
-            <ul><li>{{give_1}}</li><li>{{give_2}}</li></ul>
-          </div>
-          <div class="cr-card cr-card-hot">
-            <h3>{{get_title}}</h3>
-            <ul><li>{{get_1}}</li><li>{{get_2}}</li><li>{{get_3}}</li><li>{{get_4}}</li></ul>
+        <p class="cr-sub">{{grow_sub}}</p>
+        <div class="cr-panel">
+          <ol class="cr-bars" aria-label="{{grow_alt}}">
+            <li><i></i><span>{{grow_1}}</span></li>
+            <li><i></i><span>{{grow_2}}</span></li>
+            <li><i></i><span>{{grow_3}}</span></li>
+            <li><i></i><span>{{grow_4}}</span></li>
+          </ol>
+          <div class="cr-trade">
+            <div>
+              <h3>{{give_title}}</h3>
+              <ul><li>{{give_1}}</li><li>{{give_2}}</li><li>{{give_3}}</li></ul>
+            </div>
+            <div class="cr-get">
+              <h3>{{get_title}}</h3>
+              <ul><li>{{get_1}}</li><li>{{get_2}}</li><li>{{get_3}}</li><li>{{get_4}}</li></ul>
+            </div>
           </div>
         </div>
+        <p class="cr-note">{{grow_note}}</p>
       </div>
     </section>
 
@@ -99,6 +104,7 @@
           <li><strong>{{step1_t}}</strong><span>{{step1_d}}</span></li>
           <li><strong>{{step2_t}}</strong><span>{{step2_d}}</span></li>
           <li><strong>{{step3_t}}</strong><span>{{step3_d}}</span></li>
+          <li><strong>{{step4_t}}</strong><span>{{step4_d}}</span></li>
         </ol>
       </div>
     </section>
@@ -108,13 +114,14 @@
         <h2>{{founding_title}}</h2>
         <p>{{founding_text}}</p>
         <ul><li>{{founding_1}}</li><li>{{founding_2}}</li><li>{{founding_3}}</li></ul>
+        <p class="cr-note">{{founding_future}}</p>
       </div>
     </section>
 
     <section class="cr-section">
       <div class="container cr-narrow">
         <h2>{{rules_title}}</h2>
-        <ul class="cr-rules"><li>{{rule_1}}</li><li>{{rule_2}}</li><li>{{rule_3}}</li><li>{{rule_4}}</li></ul>
+        <ul class="cr-rules"><li>{{rule_1}}</li><li>{{rule_2}}</li><li>{{rule_3}}</li><li>{{rule_4}}</li><li>{{rule_5}}</li><li>{{rule_6}}</li><li>{{rule_7}}</li></ul>
       </div>
     </section>
 
@@ -138,6 +145,10 @@
     </section>
   </main>
 
+  <div class="cr-sticky" aria-hidden="true">
+    <a class="btn btn-accent cr-apply" href="{{form_url}}" target="_blank" rel="noopener" tabindex="-1">{{cta}}</a>
+  </div>
+
   <footer class="cr-foot">
     <div class="container">
       <p><a href="{{home_url}}">{{foot_home}}</a> · <a href="https://www.instagram.com/app.volum/" target="_blank" rel="noopener">Instagram</a></p>
@@ -153,6 +164,18 @@
   document.querySelectorAll('.cr-apply').forEach(function (a) {
     a.addEventListener('click', function () { window.plausible('Creator Apply', { props: { lang: document.documentElement.lang } }); });
   });
+  // Draw the chart when it scrolls into view; show the sticky button only when no other Apply button is visible.
+  if ('IntersectionObserver' in window) {
+    var chart = document.querySelector('.cr-bars');
+    chart.classList.add('wait');
+    new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { chart.classList.remove('wait'); o.disconnect(); } }, { threshold: 0.35 }).observe(chart);
+    var seen = new Set(), sticky = document.querySelector('.cr-sticky');
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); });
+      sticky.classList.toggle('on', seen.size === 0);
+    });
+    document.querySelectorAll('main .cr-apply').forEach(function (a) { io.observe(a); });
+  }
   </script>
 </body>
 </html>
