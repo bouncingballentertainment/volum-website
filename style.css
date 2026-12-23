@@ -15,6 +15,7 @@
 
 /* ─── CSS CUSTOM PROPERTIES ─────────────────────── */
 :root {
+  color-scheme: only dark; /* already dark: stop browser dark modes repainting it (lime turned forest green) */
   --bg-primary:     #0A121E;
   --bg-card:        #101D2E;
   --bg-surface:     #1A1A2E;
