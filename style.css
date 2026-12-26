@@ -1398,7 +1398,8 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 @media (prefers-reduced-motion: reduce) { .pillar-chip { transition: none; } }
 
 /* ═══ HERO PILLARS (swipeable capsules that drive the hero phone) ═══ */
-.hero-pillars { display: flex; align-items: center; gap: 8px; margin-top: 16px; max-width: 460px; }
+/* z-index: the phone preview below has a negative top margin and would swallow taps on the capsules */
+.hero-pillars { position: relative; z-index: 3; display: flex; align-items: center; gap: 8px; margin-top: 16px; max-width: 460px; }
 .hero-pbtns {
   flex: 1; min-width: 0; display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
   -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; padding: 2px 2px 4px;
