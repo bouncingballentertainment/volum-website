@@ -150,7 +150,7 @@
   <meta name="color-scheme" content="only dark">
   <meta name="theme-color" content="#0A121E">
   <link rel="icon" href="/assets/icon-192.png">
-  <link rel="stylesheet" href="/style.css?v=5.1">
+  <link rel="stylesheet" href="/style.css?v=5.2">
   <link rel="preload" href="/assets/pillars/build.webp?v=4" as="image" type="image/webp" fetchpriority="high">
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 </head>
@@ -188,7 +188,7 @@
         <div class="nav-pop" id="navPop" hidden role="dialog" aria-label="{{nav_download}}">
           <img class="ap-end-qr" src="/assets/qr-get.svg" alt="{{qr_alt}}" width="120" height="120" loading="lazy">
           <span class="ap-end-cap">{{qr_caption}}</span>
-          <div class="ap-end-stores"><a class="play-cta" data-slot="navpop" href="https://play.google.com/store/apps/details?id=com.volum.app&amp;referrer=utm_source%3Dapp-volum.com%26utm_medium%3Dwebsite%26utm_campaign%3Dnavpop" target="_blank" rel="noopener"><img src="{{play_badge_src}}" alt="{{play_badge_alt}}" width="646" height="250" loading="lazy"></a><a class="play-cta appstore-cta" data-slot="navpop" href="https://apps.apple.com/app/id6759938940?ct=navpop" target="_blank" rel="noopener"><img src="{{appstore_badge_src}}" alt="{{appstore_badge_alt}}" width="120" height="40" loading="lazy"></a></div>
+          <div class="ap-end-stores"><a class="play-cta" data-slot="navpop" href="https://play.google.com/store/apps/details?id=com.volum.app&amp;referrer=utm_source%3Dapp-volum.com%26utm_medium%3Dwebsite%26utm_campaign%3Dnavpop" target="_blank" rel="noopener"><img src="{{play_badge_src}}" alt="{{play_badge_alt}}" width="564" height="168" loading="lazy"></a><a class="play-cta appstore-cta" data-slot="navpop" href="https://apps.apple.com/app/id6759938940?ct=navpop" target="_blank" rel="noopener"><img src="{{appstore_badge_src}}" alt="{{appstore_badge_alt}}" width="403" height="120" loading="lazy"></a></div>
           <span class="ap-end-trial">{{hero_trial}}</span>
         </div>
       </span>
@@ -224,10 +224,10 @@
         <p class="hero-sub">{{hero_sub}}</p>
         <div class="store-ctas" id="download">
             <a class="play-cta" data-slot="hero" href="https://play.google.com/store/apps/details?id=com.volum.app&amp;referrer=utm_source%3Dapp-volum.com%26utm_medium%3Dwebsite%26utm_campaign%3Dhero_v2" target="_blank" rel="noopener">
-          <img src="{{play_badge_src}}" alt="{{play_badge_alt}}" width="646" height="250">
+          <img src="{{play_badge_src}}" alt="{{play_badge_alt}}" width="564" height="168">
           </a>
           <a class="play-cta appstore-cta" data-slot="hero" href="https://apps.apple.com/app/id6759938940?ct=hero_v2" target="_blank" rel="noopener">
-            <img src="{{appstore_badge_src}}" alt="{{appstore_badge_alt}}" width="120" height="40">
+            <img src="{{appstore_badge_src}}" alt="{{appstore_badge_alt}}" width="403" height="120">
           </a>
           <div class="qr-desktop">
             <img src="/assets/qr-get.svg" alt="{{qr_alt}}" width="84" height="84" loading="lazy">
@@ -280,7 +280,7 @@
             <p class="ap-end-t" id="apEndT"></p>
             <img class="ap-end-qr" src="/assets/qr-get.svg" alt="{{qr_alt}}" width="104" height="104" loading="lazy">
             <span class="ap-end-cap">{{qr_caption}}</span>
-            <div class="ap-end-stores"><a class="play-cta" data-slot="endcard" href="https://play.google.com/store/apps/details?id=com.volum.app&amp;referrer=utm_source%3Dapp-volum.com%26utm_medium%3Dwebsite%26utm_campaign%3Dendcard" target="_blank" rel="noopener"><img src="{{play_badge_src}}" alt="{{play_badge_alt}}" width="646" height="250" loading="lazy"></a><a class="play-cta appstore-cta" data-slot="endcard" href="https://apps.apple.com/app/id6759938940?ct=endcard" target="_blank" rel="noopener"><img src="{{appstore_badge_src}}" alt="{{appstore_badge_alt}}" width="120" height="40" loading="lazy"></a></div>
+            <div class="ap-end-stores"><a class="play-cta" data-slot="endcard" href="https://play.google.com/store/apps/details?id=com.volum.app&amp;referrer=utm_source%3Dapp-volum.com%26utm_medium%3Dwebsite%26utm_campaign%3Dendcard" target="_blank" rel="noopener"><img src="{{play_badge_src}}" alt="{{play_badge_alt}}" width="564" height="168" loading="lazy"></a><a class="play-cta appstore-cta" data-slot="endcard" href="https://apps.apple.com/app/id6759938940?ct=endcard" target="_blank" rel="noopener"><img src="{{appstore_badge_src}}" alt="{{appstore_badge_alt}}" width="403" height="120" loading="lazy"></a></div>
             <span class="ap-end-trial">{{hero_trial}}</span>
             <button type="button" class="ap-end-next" id="apEndNext"></button>
           </div>
@@ -292,8 +292,8 @@
     <!-- Phone only: the hero phone turns into a tappable app preview; this block appears under it (filled by initAppPreview) -->
     <div class="container ap-after" id="apAfter">
       <div class="ap-stores ap-stores-top">
-        <a class="play-cta" data-slot="previewtop" href="https://play.google.com/store/apps/details?id=com.volum.app&amp;referrer=utm_source%3Dapp-volum.com%26utm_medium%3Dwebsite%26utm_campaign%3Dpreviewtop" target="_blank" rel="noopener"><img src="{{play_badge_src}}" alt="{{play_badge_alt}}" width="646" height="250" loading="lazy"></a>
-        <a class="play-cta appstore-cta" data-slot="previewtop" href="https://apps.apple.com/app/id6759938940?ct=previewtop" target="_blank" rel="noopener"><img src="{{appstore_badge_src}}" alt="{{appstore_badge_alt}}" width="120" height="40" loading="lazy"></a>
+        <a class="play-cta" data-slot="previewtop" href="https://play.google.com/store/apps/details?id=com.volum.app&amp;referrer=utm_source%3Dapp-volum.com%26utm_medium%3Dwebsite%26utm_campaign%3Dpreviewtop" target="_blank" rel="noopener"><img src="{{play_badge_src}}" alt="{{play_badge_alt}}" width="564" height="168" loading="lazy"></a>
+        <a class="play-cta appstore-cta" data-slot="previewtop" href="https://apps.apple.com/app/id6759938940?ct=previewtop" target="_blank" rel="noopener"><img src="{{appstore_badge_src}}" alt="{{appstore_badge_alt}}" width="403" height="120" loading="lazy"></a>
       </div>
       <p class="ap-chips-h" id="apChipsH"></p>
       <div class="ap-chips" id="apChips" role="tablist" aria-label="{{pillars_chips_label}}"></div>
@@ -307,10 +307,10 @@
           <p id="apCtaText"></p>
           <div class="ap-stores">
             <a class="play-cta" data-slot="preview" href="https://play.google.com/store/apps/details?id=com.volum.app&amp;referrer=utm_source%3Dapp-volum.com%26utm_medium%3Dwebsite%26utm_campaign%3Dpreview" target="_blank" rel="noopener">
-              <img src="{{play_badge_src}}" alt="{{play_badge_alt}}" width="646" height="250" loading="lazy">
+              <img src="{{play_badge_src}}" alt="{{play_badge_alt}}" width="564" height="168" loading="lazy">
             </a>
             <a class="play-cta appstore-cta" data-slot="preview" href="https://apps.apple.com/app/id6759938940?ct=preview" target="_blank" rel="noopener">
-              <img src="{{appstore_badge_src}}" alt="{{appstore_badge_alt}}" width="120" height="40" loading="lazy">
+              <img src="{{appstore_badge_src}}" alt="{{appstore_badge_alt}}" width="403" height="120" loading="lazy">
             </a>
           </div>
           <span class="ap-trial">{{hero_trial}}</span>
@@ -398,10 +398,10 @@
       </div>
       <div class="store-ctas pillars-cta">
         <a class="play-cta" data-slot="pillars" href="https://play.google.com/store/apps/details?id=com.volum.app&amp;referrer=utm_source%3Dapp-volum.com%26utm_medium%3Dwebsite%26utm_campaign%3Dpillars" target="_blank" rel="noopener">
-          <img src="{{play_badge_src}}" alt="{{play_badge_alt}}" width="646" height="250" loading="lazy">
+          <img src="{{play_badge_src}}" alt="{{play_badge_alt}}" width="564" height="168" loading="lazy">
         </a>
         <a class="play-cta appstore-cta" data-slot="pillars" href="https://apps.apple.com/app/id6759938940?ct=pillars" target="_blank" rel="noopener">
-          <img src="{{appstore_badge_src}}" alt="{{appstore_badge_alt}}" width="120" height="40" loading="lazy">
+          <img src="{{appstore_badge_src}}" alt="{{appstore_badge_alt}}" width="403" height="120" loading="lazy">
         </a>
       </div>
     </div>
@@ -492,10 +492,10 @@
         <div class="mid-cta-right">
           <div class="store-ctas">
               <a class="play-cta" data-slot="mid" href="https://play.google.com/store/apps/details?id=com.volum.app&amp;referrer=utm_source%3Dapp-volum.com%26utm_medium%3Dwebsite%26utm_campaign%3Dmid" target="_blank" rel="noopener">
-            <img src="{{play_badge_src}}" alt="{{play_badge_alt}}" width="646" height="250" loading="lazy">
+            <img src="{{play_badge_src}}" alt="{{play_badge_alt}}" width="564" height="168" loading="lazy">
             </a>
             <a class="play-cta appstore-cta" data-slot="mid" href="https://apps.apple.com/app/id6759938940?ct=mid" target="_blank" rel="noopener">
-              <img src="{{appstore_badge_src}}" alt="{{appstore_badge_alt}}" width="120" height="40" loading="lazy">
+              <img src="{{appstore_badge_src}}" alt="{{appstore_badge_alt}}" width="403" height="120" loading="lazy">
             </a>
           </div>
         </div>
@@ -638,10 +638,10 @@
       <p>{{cta_p}}</p>
       <div class="store-ctas">
           <a class="play-cta" data-slot="bottom" href="https://play.google.com/store/apps/details?id=com.volum.app&amp;referrer=utm_source%3Dapp-volum.com%26utm_medium%3Dwebsite%26utm_campaign%3Dbottom" target="_blank" rel="noopener">
-        <img src="{{play_badge_src}}" alt="{{play_badge_alt}}" width="646" height="250" loading="lazy">
+        <img src="{{play_badge_src}}" alt="{{play_badge_alt}}" width="564" height="168" loading="lazy">
         </a>
         <a class="play-cta appstore-cta" data-slot="bottom" href="https://apps.apple.com/app/id6759938940?ct=bottom" target="_blank" rel="noopener">
-          <img src="{{appstore_badge_src}}" alt="{{appstore_badge_alt}}" width="120" height="40" loading="lazy">
+          <img src="{{appstore_badge_src}}" alt="{{appstore_badge_alt}}" width="403" height="120" loading="lazy">
         </a>
       </div>
       <p class="region-note">{{region_note}}</p>

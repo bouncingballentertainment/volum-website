@@ -1271,19 +1271,18 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 }
 
 /* ─── STORE BADGES (Google Play + App Store) ───────────────────── */
-.play-cta { display: inline-block; margin: 14px 0 4px -8px; line-height: 0; }
-.play-cta img { width: 200px; height: auto; display: block; }
+.play-cta { display: inline-block; margin: 14px 0 4px; line-height: 0; }
+/* Store badges: same height everywhere. The Play images are trimmed (no built-in padding). */
+.play-cta img { height: 52px; width: auto; display: block; }
 .play-cta:hover img { filter: brightness(1.08); }
 .region-note { font-size: 12px; color: var(--text-muted); margin: 0 0 18px; }
 .store-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
-.store-ctas .play-cta { margin: 14px 0 4px -8px; }
+.store-ctas .play-cta { margin: 14px 0 4px; }
 .store-ctas .appstore-cta { margin: 14px 0 4px; }
-.store-ctas .appstore-cta img { width: 151px; }
 .download-inner .store-ctas { justify-content: center; }
 .download-inner .store-ctas .play-cta { margin: 18px 0 4px; }
-.download-inner .store-ctas .play-cta img { width: 220px; }
+.download-inner .store-ctas .play-cta img { height: 58px; }
 .download-inner .store-ctas .appstore-cta { margin: 18px 0 4px; }
-.download-inner .store-ctas .appstore-cta img { width: 166px; }
 .download-inner .region-note { text-align: center; }
 .mid-cta-right .store-ctas .play-cta { margin-left: 0; }
 .footer-disclaimer { font-size: 12px; color: var(--text-muted); margin-top: 6px; text-align: center; }
@@ -1291,8 +1290,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .badge-play.active { text-decoration: none; }
 @media (max-width: 767px) {
   .store-ctas .play-cta { margin-left: 0; }
-  .play-cta img { width: 170px; }
-  .store-ctas .appstore-cta img { width: 128px; }
+  .play-cta img { height: 46px; }
 }
 
 /* ─── STORE ORDER + DESKTOP QR ───────────────────── */
@@ -1320,8 +1318,6 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .hero-proof-wrap { position: relative; z-index: 1; }
 .hero-proof-below { display: block; width: fit-content; max-width: 100%; margin: 28px auto 0; text-align: center; align-self: auto; }
 .hero-chip { white-space: nowrap; }
-/* Store badges: a light ring so the black App Store badge stays visible on the dark page. */
-.store-ctas .appstore-cta img { border-radius: 8px; box-shadow: 0 0 0 1px rgba(255,255,255,0.45); }
 .sticky-cta { display: none; }
 @media (max-width: 768px) {
   .sticky-cta {
@@ -1451,8 +1447,6 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   .hero-sub { font-size: 15px; line-height: 1.45; margin: 0; max-width: 340px; text-wrap: balance; }
   .store-ctas { flex-wrap: nowrap; gap: 10px; margin-top: 14px; }
   .store-ctas .play-cta, .store-ctas .appstore-cta { margin: 0; }
-  .store-ctas .play-cta img { width: 158px; }
-  .store-ctas .appstore-cta img { width: 122px; }
   .hero-trial { font-size: 12.5px; line-height: 1.4; margin: 8px 0 0; white-space: nowrap; }
   .hero-sub { display: none; } /* phone stays short; desktop keeps the sub */
   .hero-pillars { margin-top: 14px; }
@@ -1471,8 +1465,6 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 }
 @media (max-width: 360px) {
   .hero-headline { font-size: 28px; }
-  .store-ctas .play-cta img { width: 150px; }
-  .store-ctas .appstore-cta img { width: 116px; }
 
 }
 
@@ -1815,8 +1807,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   .ap-stores { display: flex; gap: 10px; justify-content: center; align-items: center; }
   .ap-stores-top { margin: 0 0 10px; }
   .ap-stores .play-cta { margin: 0; }
-  .ap-stores .play-cta img { width: 158px; }
-  .ap-stores .appstore-cta img { width: 122px; }
+  .ap-stores .play-cta img { height: 46px; }
   .ap-ctab.pop .ap-stores { animation: apNudge .6s ease; }
   .ap-trial { display: block; margin-top: 8px; color: var(--text-muted); font-size: 12px; }
   .ap-next { margin-top: 12px; color: var(--accent); font-weight: 700; font-size: 14px; padding: 10px 12px; min-height: 44px; }
@@ -1825,8 +1816,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 }
 @media (max-width: 360px) {
   .hero { --fw: 226px; --lw: 280px; --sw: 280px; --fs: .55; --ls: .681; }
-  .ap-stores .play-cta img { width: 150px; }
-  .ap-stores .appstore-cta img { width: 116px; }
+  .ap-stores .play-cta img { height: 42px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-stage, .hero-screen-front, .ap-screen, .ap-live, .hero-visual { transition: none !important; }
@@ -1865,12 +1855,10 @@ html { scroll-padding-top: 72px; -webkit-tap-highlight-color: rgba(167,255,65,0.
   .hero { padding-top: 64px; }
   .hero-headline { font-size: min(30px, 7vw); margin: 0 0 10px; text-wrap: nowrap; }
 
-  /* Store buttons: both the same visible size, side by side (own store first via order).
-     The Play PNG has built-in padding, so it is sized wider than the App Store SVG to look equal. */
+  /* Store buttons side by side (own store first via order) */
   .store-ctas { flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 6px; }
   .store-ctas .play-cta, .store-ctas .appstore-cta { flex: 0 0 auto; margin: 0; }
-  .store-ctas .play-cta img { width: min(182px, 45vw); height: auto; }
-  .store-ctas .appstore-cta img { width: min(144px, 35.5vw); height: auto; }
+  .store-ctas .play-cta img { height: min(46px, 11.5vw); }
 
   /* Trial line as an app-style pill */
   .hero-trial {
@@ -2002,8 +1990,7 @@ html { scroll-padding-top: 72px; -webkit-tap-highlight-color: rgba(167,255,65,0.
 .ap-end-cap { font-size: 12px; color: var(--text-muted); line-height: 1.35; }
 .ap-end-stores { display: flex; gap: 8px; align-items: center; justify-content: center; }
 .ap-end-stores .play-cta { margin: 0; }
-.ap-end-stores .play-cta img { width: 102px; height: auto; }
-.ap-end-stores .appstore-cta img { width: 80px; height: auto; }
+.ap-end-stores .play-cta img { height: 30px; }
 .ap-end-trial { font-size: 12px; color: var(--text-secondary); }
 .ap-end-trial::before { content: "\2713\00a0"; color: var(--accent); font-weight: 800; }
 @media (max-width: 768px) { .nav-cta-wrap { display: none; } }
@@ -2086,3 +2073,7 @@ main:focus { outline: none; }
             mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 28px), transparent);
   }
 }
+
+/* Text store buttons (footer, sticky bar): same width for both */
+.footer-badges .badge { width: 250px; justify-content: center; }
+@media (max-width: 768px) { .sticky-cta-btn { min-width: 96px; justify-content: center; text-align: center; } }
