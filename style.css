@@ -2079,3 +2079,7 @@ main:focus { outline: none; }
 /* Text store buttons (footer, sticky bar): same width for both */
 .footer-badges .badge { width: 250px; justify-content: center; }
 @media (max-width: 768px) { .sticky-cta-btn { min-width: 112px; justify-content: center; text-align: center; } }
+
+/* Phone: no step dots or step caption under the demo tabs (owner request) */
+.ap-dots, .ap-cap { display: none; }
+.ap-chips { margin-bottom: 14px; }
