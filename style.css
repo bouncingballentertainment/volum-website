@@ -2038,7 +2038,7 @@ main:focus { outline: none; }
 @media (min-width: 769px) {
   /* computer hero mirrors the phone: headline follows the demo, the capsule caption replaces the sub line */
   .hero-desk-live .hero-sub { display: none; }
-  .from-gym .hero-desk-live .hero-sub { display: block; }
+  .from-campaign .hero-desk-live .hero-sub { display: block; }
 }
 @media (max-width: 768px) {
   .footer-social a { min-height: 44px; }

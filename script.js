@@ -444,39 +444,44 @@ function initStoreLinks() {
 }
 
 
-// Gym-sign visitors (QR on the building gym sign, ?utm_campaign=building_gym): lead with the
-// "lost / new to the gym" message and tag every store link so installs trace back to the sign.
-function isGymVisitor() {
-  try { return new URLSearchParams(location.search).get('utm_campaign') === 'building_gym'; } catch (e) { return false; }
-}
-function initGymVisitor() {
-  if (!isGymVisitor()) return;
-  document.documentElement.classList.add('from-gym');
+// Campaign visitors (?utm_campaign=...): lead with a beginner message and tag every store
+// link so installs trace back to the source. The value is the data-* prefix on .hero.
+//   building_gym: QR on the building gym sign.
+//   newyear27:    New Year 2027 Meta ads.
+const HERO_CAMPAIGNS = { building_gym: 'gym', newyear27: 'ny' };
+function initCampaignVisitor() {
+  let campaign, prefix;
+  try {
+    campaign = new URLSearchParams(location.search).get('utm_campaign');
+    prefix = Object.prototype.hasOwnProperty.call(HERO_CAMPAIGNS, campaign) && HERO_CAMPAIGNS[campaign];
+  } catch (e) { return; }
+  if (!prefix) return;
+  document.documentElement.classList.add('from-campaign');
   const hero = document.querySelector('.hero');
   if (hero) {
-    const d = hero.dataset;
+    const text = (name) => hero.dataset[prefix + name];
     const eyebrow = hero.querySelector('.hero-eyebrow');
-    if (eyebrow && d.gymEyebrow) eyebrow.textContent = d.gymEyebrow;
+    if (eyebrow && text('Eyebrow')) eyebrow.textContent = text('Eyebrow');
     const sub = hero.querySelector('.hero-sub');
-    if (sub && d.gymSub) sub.textContent = d.gymSub;
-    if (d.gymH1 && d.gymH2) {
+    if (sub && text('Sub')) sub.textContent = text('Sub');
+    if (text('H1') && text('H2')) {
       hero.querySelectorAll('.hero-headline .hh-desk, .hero-headline .hh-phone').forEach(h => {
         h.textContent = '';
-        h.appendChild(document.createTextNode(d.gymH1));
+        h.appendChild(document.createTextNode(text('H1')));
         h.appendChild(document.createElement('br'));
         const hl = document.createElement('span');
         hl.className = 'hl';
-        hl.textContent = d.gymH2;
+        hl.textContent = text('H2');
         h.appendChild(hl);
       });
     }
   }
   document.querySelectorAll('a[href*="play.google.com"]').forEach(a => {
-    a.href = a.href.replace(/utm_campaign%3D[A-Za-z0-9_]+/, 'utm_campaign%3Dbuilding_gym');
+    a.href = a.href.replace(/utm_campaign%3D[A-Za-z0-9_]+/, 'utm_campaign%3D' + campaign);
   });
   document.querySelectorAll('a[href*="apps.apple.com"]').forEach(a => {
     const u = new URL(a.href);
-    u.searchParams.set('ct', 'building_gym');
+    u.searchParams.set('ct', campaign);
     a.href = u.toString();
   });
 }
@@ -493,7 +498,7 @@ function swapHeroText(btn, i) {
     el.style.opacity = '0';
     setTimeout(() => { fn(); el.style.opacity = '1'; }, reduceMotion ? 0 : 160);
   };
-  if (btn.dataset.h1 && h && !document.documentElement.classList.contains('from-gym')) {
+  if (btn.dataset.h1 && h && !document.documentElement.classList.contains('from-campaign')) {
     fade(h, () => {
       h.textContent = '';
       h.appendChild(document.createTextNode(btn.dataset.h1));
@@ -543,7 +548,7 @@ function initHeroPillars() {
   let active = CAP_ORDER[0], userTouched = false, paused = reduceMotion, passDone = false, heroVisible = false;
   // Desktop without the live phone: capsules are hidden, so the hero stays on one static phone (no auto pass).
   if (window.matchMedia('(min-width: 769px)').matches && !document.querySelector('.hero').classList.contains('hero-desk-live')) userTouched = true;
-  if (document.documentElement.classList.contains('from-gym')) userTouched = true; // keep the gym headline: no auto pass
+  if (document.documentElement.classList.contains('from-campaign')) userTouched = true; // keep the campaign headline: no auto pass
   let timer = null, loaded = false, viewTimer = null;
   const baseAlt = base.getAttribute('alt');
   btns.forEach((b, i) => {
@@ -1416,7 +1421,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initEngagement();
   initConsentBanner();
 
-  initGymVisitor();
+  initCampaignVisitor();
   initStoreOrder();
   initStoreLinks();
   initStickyCta();
