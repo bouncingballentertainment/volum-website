@@ -524,17 +524,15 @@ function swapHeroText(btn, i) {
   }
 }
 
-// Hero pillars: 6 buttons under the CTAs drive the hero phone + caption.
+// Hero pillars: 6 buttons under the CTAs drive the hero phone.
 // One slow auto pass (only while visible, never after any touch), then it waits for the visitor.
 function initHeroPillars() {
   const wrap = document.querySelector('.hero-pillars');
   const frame = document.querySelector('.hero-screen-front');
   if (!wrap || !frame) return;
   const btns = Array.from(wrap.querySelectorAll('.hero-pbtn')).sort((a, b) => a.dataset.i - b.dataset.i); // indexed by capsule id; the page shows them in CAP_ORDER
-  const cap = wrap.querySelector('.hero-pcap');
   const pauseBtn = wrap.querySelector('.hero-ppause');
-  if (btns.length !== 6 || !cap) return;
-  const capStrong = cap.querySelector('strong'), capNote = cap.querySelector('span');
+  if (btns.length !== 6) return;
   const names = ['ai-coach', 'programs', 'privacy', 'build-your-own', 'watch', 'clean-design'];
   const lang = document.documentElement.lang || 'en';
   const shots = [];
@@ -594,12 +592,7 @@ function initHeroPillars() {
     }
     const stage = frame.parentElement;
     if (stage) stage.classList.toggle('is-other', i !== 0);
-    cap.dataset.i = String(i);
     swapHeroText(btns[i], i);
-    capStrong.textContent = btns[i].dataset.cap;
-    capNote.textContent = btns[i].dataset.note;
-    cap.classList.remove('is-swap'); void cap.offsetWidth; cap.classList.add('is-swap');
-    if (via !== 'auto') { /* announce only after a real tap */ cap.setAttribute('aria-live', 'polite'); }
     markViewed(i, via);
   }
 
