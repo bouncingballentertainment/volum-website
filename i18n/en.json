@@ -154,7 +154,7 @@
   "faq_q13": "Does Volum support kg and lbs?",
   "faq_a13": "Yes. Volum works in kg or lbs, and the AI Coach picks weight steps that suit the unit you use.",
   "faq_q14": "What do deload and RIR mean?",
-  "faq_a14": "A deload is a planned lighter week or session to recover. RIR (reps in reserve) is how many more reps you could have done at the end of a set. Volum looks at your recent sets to estimate fatigue and can flag when a deload may help.",
+  "faq_a14": "A deload is a planned lighter week or session to recover. RIR (reps in reserve) is how many more reps you could have done at the end of a set. Volum's PDF report uses your logged sets to show how urgent a deload looks for each exercise.",
   "cta_h2": "Stop guessing. Start growing.",
   "cta_p": "Download Volum today on Android or iPhone.",
   "testimonials_eyebrow": "Real users",
