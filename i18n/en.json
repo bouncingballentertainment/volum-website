@@ -170,6 +170,7 @@
   "footer_ios": "Download on the App Store",
   "footer_copy": "© 2026 Bouncing Ball Entertainment. All rights reserved.",
   "consent_text": "We use cookies to measure how visitors use this site and to power ad campaigns (Meta Pixel). Read our <a href=\"https://bouncingballentertainment.github.io/volum-legal/privacy-policy.html\" target=\"_blank\" rel=\"noopener\">Privacy Policy</a>.",
+  "consent_text_short": "We use cookies for site statistics and our ads (Meta Pixel). <a href=\"https://bouncingballentertainment.github.io/volum-legal/privacy-policy.html\" target=\"_blank\" rel=\"noopener\">Privacy Policy</a>.",
   "consent_accept": "Accept",
   "consent_decline": "Decline",
   "footer_trademark": "Google Play and the Google Play logo are trademarks of Google LLC. App Store is a service mark of Apple Inc.",

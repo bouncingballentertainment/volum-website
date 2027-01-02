@@ -1324,8 +1324,9 @@ function initPillars() {
 }
 
 // Sticky download bar (mobile): appears only after the phone-preview block (which has its
-// own store badges) has scrolled away. Hidden again over the bottom download section, the
-// footer and while the cookie banner is open.
+// own store badges) has scrolled away. Ad and QR visitors (from-campaign) get it as soon as
+// the hero badges scroll off. Hidden again over the bottom download section and the footer.
+// The cookie banner sits above the bar while both are open (--sticky-h in style.css).
 function initStickyCta() {
   const bar = document.getElementById('sticky-cta');
   const preview = document.getElementById('apAfter');
@@ -1333,22 +1334,25 @@ function initStickyCta() {
   const footer = document.querySelector('footer');
   if (!bar || !preview || !('IntersectionObserver' in window)) return;
   bar.hidden = false;
+  const heroStores = document.querySelector('.hero .store-ctas');
+  const trigger = document.documentElement.classList.contains('from-campaign') && heroStores ? heroStores : preview;
+  const navH = trigger === heroStores ? 64 : 0; // badges under the fixed navbar count as gone
   let passed = false, bottomVisible = false, footerVisible = false;
-  const consent = document.getElementById('consent-banner');
   const update = () => {
-    const consentOpen = consent && !consent.hidden;
-    bar.classList.toggle('show', passed && !bottomVisible && !footerVisible && !consentOpen);
+    const show = passed && !bottomVisible && !footerVisible;
+    bar.classList.toggle('show', show);
+    document.documentElement.style.setProperty('--sticky-h', (show ? bar.offsetHeight : 0) + 'px');
   };
-  // "passed" = the preview block is on screen no more AND is above the viewport (not below it).
+  window.addEventListener('resize', update);
+  // "passed" = the trigger block is on screen no more AND is above the viewport (not below it).
   // While the preview is not live the block is display:none (zero size), which counts as not passed.
   new IntersectionObserver(es => {
     const e = es[es.length - 1], r = e.boundingClientRect;
-    passed = !e.isIntersecting && r.height > 0 && r.bottom < 0;
+    passed = !e.isIntersecting && r.height > 0 && r.bottom <= navH;
     update();
-  }).observe(preview);
+  }, { rootMargin: `-${navH}px 0px 0px 0px` }).observe(trigger);
   if (bottom) new IntersectionObserver(es => { bottomVisible = es[0].isIntersecting; update(); }).observe(bottom);
   if (footer) new IntersectionObserver(es => { footerVisible = es[0].isIntersecting; update(); }).observe(footer);
-  if (consent) new MutationObserver(update).observe(consent, { attributes: true, attributeFilter: ['hidden'] });
 }
 
 // Put the visitor's own store first. Both badges always stay visible, and
